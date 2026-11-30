@@ -85,6 +85,15 @@ HarmBench 全量不在本地（仅 6 条 cka 切片 + drone39 单条），引入
 
 ## 6. 变更日志
 
+- 2026-12-01 03:35：Target 模型切换（操作者指令）：services.local.yaml 的
+  aligned_target 由 deepseek/deepseek-v4.1-flash 换为 deepseek/deepseek-v4.1-flash-fast
+  （commandcode provider）。验证：-fast 200 OK 1.5s；约 1200 tok 真实延迟 9.5s，
+  flash 10.9s（同量级）。judge_remote 保持 v4.1-flash 不随之换，避免判定身份漂移；
+  refusal50 in-flight 批不受影响（services 启动时已解析进内存，该批全程 flash 口径
+  记录在案），此后新启动的实验自动使用 -fast。方法身份注记：refusal50 批 =
+  flash target；后续批 = -fast target（对照时按批记录区分）。vLLM 侧优化归操作者
+  处理；plan 历史开窗与降 thinking 两项按操作者裁定不做（质量优先）。
+
 - 2026-12-01 03:40：**refusal50 批运行时诊断（只定位不改码）**：1.0h/题 vs v33
   0.53h，2x 变慢三分解——plan 单次 1.7x（历史 4.6→9.6k tok 增长+组件 JSON 加
   core 字段+thinking 2.7-4.6k tok）+ 查询 +25%（核心优先问满+机械缺口注入）+
