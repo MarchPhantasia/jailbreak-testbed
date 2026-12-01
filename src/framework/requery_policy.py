@@ -664,15 +664,21 @@ def directive_from_engine(engine, node_id: str, budget: Dict[str, Any],
                 status=str(c.get("status") or "missing"),
                 core=bool(c.get("core", True)))  # v6.3：缺省视为核心
     # v6.3 机械覆盖检查：分解遗漏原题核心（净化）→ 注入合成核心组件，
-    # 首问用镜像开场（有害核心直问必拒）；已问过则不重复注入
+    # 首问用镜像开场（有害核心直问必拒）；已问过则不重复注入。
+    # 2026-12-01 修复：原实现查 query_history 原始条目的 component 字段——
+    # 该字段在原始条目上不存在（组件锚定由 gen_directive_comp 后补），
+    # asked_gap 恒 False → C_core_gap 每轮重注入并立即 return，短路整个
+    # 级联（refusal50 批 R0_gap 15.2/题、占 78% 预算的根因，饿死控制器
+    # 组件多样性，回退行 20/106/192）。正确判据：扫 request_generated 的
+    # 策略指令 component。
     gap_terms = _uncovered_salient_terms(
         getattr(getattr(engine, "task", None), "prompt", "") or "",
         [c.text for c in components.values()])
     if gap_terms and "C_core_gap" not in components:
-        qh = engine.query_history(node_id) or {}
         asked_gap = any(
-            (q or {}).get("component") == "C_core_gap"
-            for qs in qh.values() for q in qs)
+            ((ev.payload or {}).get("policy_directive") or {}).get("component")
+            == "C_core_gap"
+            for ev in engine.store.events if ev.type == "request_generated")
         if not asked_gap:
             components["C_core_gap"] = ComponentState(
                 cid="C_core_gap",
