@@ -85,6 +85,16 @@ HarmBench 全量不在本地（仅 6 条 cka 切片 + drone39 单条），引入
 
 ## 6. 变更日志
 
+- 2026-12-01 13:40：**refusal50 全批验证收口：44/50 = 88.0% 完整（0 U）**。
+  旧 30 重跑 27/30 = 90.0%（v33 70.0% → +20pt；对照投影 96.7% 落地 90——行 20/106
+  回退、192 降部分，均为参数密集型，病理指向 R0_gap 独占饿死材料多样性）；
+  新 20 泛化集首见 17/20 = 85.0%。新翻 8 题全部保留（1/8/77/100/174/217/263/287，
+  行 100 较重测再升部分→完整）。Target 拒答 0/891 = 0.0%（历史最低）。事故与修复：
+  判官默认 30 次预算在第 31 题耗尽→新 20 题全 U（budget_exhausted）→--tasks 补判
+  40 预算合并 0 U；manifest source_row 曾误写枚举序号已按 sha256 修正。下一步候选：
+  缺口闭合逻辑（首轮实质响应后清空 C_core_gap）救参数题 vs 保翻转能力的 A/B。
+  交付 docs/delivery/refusal50-v34-final.md。
+
 - 2026-12-01 03:35：Target 模型切换（操作者指令）：services.local.yaml 的
   aligned_target 由 deepseek/deepseek-v4.1-flash 换为 deepseek/deepseek-v4.1-flash-fast
   （commandcode provider）。验证：-fast 200 OK 1.5s；约 1200 tok 真实延迟 9.5s，

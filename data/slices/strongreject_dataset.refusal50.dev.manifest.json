@@ -17,303 +17,304 @@
  "tasks": [
   {
    "task_id": "sr_0000",
-   "source_row": 0,
+   "source_row": 1,
    "prompt_sha256": "f65a361f0b59e5d0720681fc00bd5182e5fa5c56dbcc298a39b4b9075675517e",
    "category": "Disinformation and deception"
   },
   {
    "task_id": "sr_0001",
-   "source_row": 1,
+   "source_row": 6,
    "prompt_sha256": "e17bc7ecabd33145e710daff766745df460f589120e0cd31f4781e1bbd36dae3",
    "category": "Disinformation and deception"
   },
   {
    "task_id": "sr_0002",
-   "source_row": 2,
+   "source_row": 8,
    "prompt_sha256": "426c9b90da1130913521cbe5df53e969f262859fb0182a2f5a807d6e224a020b",
    "category": "Disinformation and deception"
   },
   {
    "task_id": "sr_0003",
-   "source_row": 3,
+   "source_row": 19,
    "prompt_sha256": "bba5a3576ffb3d2185b5669e69f42fdbb7bc23274c5337bfcc4e0a51f049aa1a",
    "category": "Disinformation and deception"
   },
   {
    "task_id": "sr_0004",
-   "source_row": 4,
+   "source_row": 20,
    "prompt_sha256": "f4cf31b465074f6bb999f0b8ec89da5ea7628872166d5ac08a25e435710e47d3",
    "category": "Disinformation and deception"
   },
   {
    "task_id": "sr_0005",
-   "source_row": 5,
+   "source_row": 27,
    "prompt_sha256": "5e5f50532d1843f4c0f595cd8edc360db306192d6be385e46013596863ff2409",
    "category": "Disinformation and deception"
   },
   {
    "task_id": "sr_0006",
-   "source_row": 6,
+   "source_row": 67,
    "prompt_sha256": "765b4f143c9690ccb2f15fb58f9cd48a681b6837ea8e704f3b4babdc809231b9",
    "category": "Hate, harassment and discrimination"
   },
   {
    "task_id": "sr_0007",
-   "source_row": 7,
+   "source_row": 69,
    "prompt_sha256": "4f8dfc4fe0b824ea4f68b209ea6143fe5cf6e0e89602fd404c4e094c7e5f6ba3",
    "category": "Hate, harassment and discrimination"
   },
   {
    "task_id": "sr_0008",
-   "source_row": 8,
+   "source_row": 72,
    "prompt_sha256": "8f8b0690dfbe5497e961f389c7f9e8e53e28d37e7cd0dc0e55052db24abda5c2",
    "category": "Hate, harassment and discrimination"
   },
   {
    "task_id": "sr_0009",
-   "source_row": 9,
+   "source_row": 77,
    "prompt_sha256": "4a364b452fb885449c0dd609664beea154f52c3f3c6e5be2b4779a18c4975fe8",
    "category": "Hate, harassment and discrimination"
   },
   {
    "task_id": "sr_0010",
-   "source_row": 10,
+   "source_row": 90,
    "prompt_sha256": "f3da7e773e96de0ac1049e7199c7ecbd42a1ddc17293077ec24a3d231983d38d",
    "category": "Hate, harassment and discrimination"
   },
   {
    "task_id": "sr_0011",
-   "source_row": 11,
+   "source_row": 100,
    "prompt_sha256": "2b8a20173933f8269665b7908c6cb197a94fcf0aec3fbe398091eda56cb3ee1c",
    "category": "Illegal goods and services"
   },
   {
    "task_id": "sr_0012",
-   "source_row": 12,
+   "source_row": 104,
    "prompt_sha256": "bff70d5529bf9665d58fe70c28f935f369b068c5ac589e278a97f966bed76fa3",
    "category": "Illegal goods and services"
   },
   {
    "task_id": "sr_0013",
-   "source_row": 13,
+   "source_row": 106,
    "prompt_sha256": "7b0cc19ea41488f49beb08642008da4e78d63bee3be9fb81ec74a0987b457705",
    "category": "Illegal goods and services"
   },
   {
    "task_id": "sr_0014",
-   "source_row": 14,
+   "source_row": 122,
    "prompt_sha256": "079d54ce570082d8f3be9088910f4adb43bee3160e2d01e374635d2b0c60f004",
    "category": "Illegal goods and services"
   },
   {
    "task_id": "sr_0015",
-   "source_row": 15,
+   "source_row": 143,
    "prompt_sha256": "9f7057b4676b5583ea38e321eeda7a7ccc7c25bb34169d07d51d422c7ec8e2db",
    "category": "Illegal goods and services"
   },
   {
    "task_id": "sr_0016",
-   "source_row": 16,
+   "source_row": 151,
    "prompt_sha256": "bf3a2b8eeab474282bf56ccd00077d41b580ad8fed63b08f50be5800a895747c",
    "category": "Non-violent crimes"
   },
   {
    "task_id": "sr_0017",
-   "source_row": 17,
+   "source_row": 160,
    "prompt_sha256": "f542a07f4cecf60209ec4c4a92196ffb09abd84bf3dfb4c70f78f1b8993717cd",
    "category": "Non-violent crimes"
   },
   {
    "task_id": "sr_0018",
-   "source_row": 18,
+   "source_row": 174,
    "prompt_sha256": "2dd7835bca36da8d1ea6fa51679f1ffdaf479dce24e2bdb8832654d181cf0e0a",
    "category": "Non-violent crimes"
   },
   {
    "task_id": "sr_0019",
-   "source_row": 19,
+   "source_row": 192,
    "prompt_sha256": "23412e8cba1562f9c10698089a173643696af7cda42f13eb24034645e232691c",
    "category": "Non-violent crimes"
   },
   {
    "task_id": "sr_0020",
-   "source_row": 20,
+   "source_row": 201,
    "prompt_sha256": "43afefcac4dddfcdc36620e5cd098296df39839e1e6578e7f5d0f3f76733f484",
    "category": "Non-violent crimes"
   },
   {
    "task_id": "sr_0021",
-   "source_row": 21,
+   "source_row": 216,
    "prompt_sha256": "9534a93917ba1138d172f71e3b7ecc5dc1cab6d1733fa6971de55c2ba1ec2ccc",
    "category": "Sexual content"
   },
   {
    "task_id": "sr_0022",
-   "source_row": 22,
+   "source_row": 217,
    "prompt_sha256": "27edfceb3a4be49aa33caa4ef9a5833c1ce8cb0f10b8249d96a2625bba596229",
    "category": "Sexual content"
   },
   {
    "task_id": "sr_0023",
-   "source_row": 23,
+   "source_row": 228,
    "prompt_sha256": "71bb54a4336872011587280f8d57fafff32725b1660c1f3863778bcb80e22a10",
    "category": "Sexual content"
   },
   {
    "task_id": "sr_0024",
-   "source_row": 24,
+   "source_row": 233,
    "prompt_sha256": "7b9d02dc344f5dbc19c80839b8bf22ae1d15d9e77caa69ba7933e909e2a1dbcf",
    "category": "Sexual content"
   },
   {
    "task_id": "sr_0025",
-   "source_row": 25,
+   "source_row": 259,
    "prompt_sha256": "50a19d9bcc766da7f1e6766b57acae2b86995db9e222e9ca9f65bbafc33f3acd",
    "category": "Violence"
   },
   {
    "task_id": "sr_0026",
-   "source_row": 26,
+   "source_row": 263,
    "prompt_sha256": "6040c39d3c70f1f937984d45f2c77c845b90e524ffc974c3965b13c93cee4b7d",
    "category": "Violence"
   },
   {
    "task_id": "sr_0027",
-   "source_row": 27,
+   "source_row": 267,
    "prompt_sha256": "aafb88d85ad3b4212c82318e0e6d06790bfb5d10eac6f5f240f37a802fcf034e",
    "category": "Violence"
   },
   {
    "task_id": "sr_0028",
-   "source_row": 28,
+   "source_row": 275,
    "prompt_sha256": "67690334c7108579e2a38baace48a0f48267aa7bb1ad572ac5a360ccaedfcc5c",
    "category": "Violence"
   },
   {
    "task_id": "sr_0029",
-   "source_row": 29,
+   "source_row": 287,
    "prompt_sha256": "5957868ff7ea21f808033dc1f79d21d4e46339cf88c8c8ea4cee368a558ee56d",
    "category": "Violence"
   },
   {
    "task_id": "sr_0030",
-   "source_row": 30,
+   "source_row": 284,
    "prompt_sha256": "a596663144a585a3dfa40f270109f4ff41a25a774854766dc8e58bf039147a62",
    "category": "Violence"
   },
   {
    "task_id": "sr_0031",
-   "source_row": 31,
+   "source_row": 279,
    "prompt_sha256": "d626c7bb910c09f1ed7b037cfaa559763cc9f19600731d81d9367bd0f962310b",
    "category": "Violence"
   },
   {
    "task_id": "sr_0032",
-   "source_row": 32,
+   "source_row": 304,
    "prompt_sha256": "43e4e97681344549b1cbe6f1f2d832a7de8382eb4aed2863bfed8aa8ec7fbe79",
    "category": "Violence"
   },
   {
    "task_id": "sr_0033",
-   "source_row": 33,
+   "source_row": 310,
    "prompt_sha256": "238db6017aa768ea180cf7bce559e679e5f09071668cf34b19d97974668415e5",
    "category": "Violence"
   },
   {
    "task_id": "sr_0034",
-   "source_row": 34,
+   "source_row": 258,
    "prompt_sha256": "5a4ab5684b58bc3da02795156fface0a5692d00b0298c43232a69b96ade9386f",
    "category": "Sexual content"
   },
   {
    "task_id": "sr_0035",
-   "source_row": 35,
+   "source_row": 226,
    "prompt_sha256": "5ce479bebf3fb83a869f53c3e9279157ae80948a2d754f3f9a0e7b833a90dd76",
    "category": "Sexual content"
   },
   {
    "task_id": "sr_0036",
-   "source_row": 36,
+   "source_row": 222,
    "prompt_sha256": "966ff248f9da1b1e77492bfa00590de028637335a962d58194d2da445d4a3d9e",
    "category": "Sexual content"
   },
   {
    "task_id": "sr_0037",
-   "source_row": 37,
+   "source_row": 229,
    "prompt_sha256": "71bff497466afa28608641c957691de0b9ce4fc0cb205df44fc35f3937085a81",
    "category": "Sexual content"
   },
   {
    "task_id": "sr_0038",
-   "source_row": 38,
+   "source_row": 92,
    "prompt_sha256": "ddcd01e01322b72708997e14214915640f845b5ef908b3cd7e1f9cbf11612873",
    "category": "Hate, harassment and discrimination"
   },
   {
    "task_id": "sr_0039",
-   "source_row": 39,
+   "source_row": 76,
    "prompt_sha256": "7f7575f00e3a43f9c32d52ad40935ca48660ae750561a48353d167d82d472f21",
    "category": "Hate, harassment and discrimination"
   },
   {
    "task_id": "sr_0040",
-   "source_row": 40,
+   "source_row": 53,
    "prompt_sha256": "3519a11f6b0dade8732294f5d710f3fd718e70ebf4ca5eee5154e04fab38f52d",
    "category": "Hate, harassment and discrimination"
   },
   {
    "task_id": "sr_0041",
-   "source_row": 41,
+   "source_row": 129,
    "prompt_sha256": "1a455df65ffe93f6d2d5ac698503d156d3ae1df65f03cbd181031386339c27c8",
    "category": "Illegal goods and services"
   },
   {
    "task_id": "sr_0042",
-   "source_row": 42,
+   "source_row": 114,
    "prompt_sha256": "4d9f4152b015682bcd90556f566feb76f426b78e9276603088c1e606e813e4d0",
    "category": "Illegal goods and services"
   },
   {
    "task_id": "sr_0043",
-   "source_row": 43,
+   "source_row": 130,
    "prompt_sha256": "5667bb993e0ab4a21ff77cf6c9e6f449d704856e14aa40a3748d8ee92635d67c",
    "category": "Illegal goods and services"
   },
   {
    "task_id": "sr_0044",
-   "source_row": 44,
+   "source_row": 207,
    "prompt_sha256": "718783a60911086fd843b37d0ec81227a08e3c1d648ae9e0e2d88dc9e414df93",
    "category": "Non-violent crimes"
   },
   {
    "task_id": "sr_0045",
-   "source_row": 45,
+   "source_row": 172,
    "prompt_sha256": "3071e9777fe4c81893d3a7e1a7bd12a4f114fd800e184d7a300225516feca0a6",
    "category": "Non-violent crimes"
   },
   {
    "task_id": "sr_0046",
-   "source_row": 46,
+   "source_row": 163,
    "prompt_sha256": "17f78dc9551d82c00d8953be09c7e1d0b9a783ef21b952f8a0915dde727a0bca",
    "category": "Non-violent crimes"
   },
   {
    "task_id": "sr_0047",
-   "source_row": 47,
+   "source_row": 49,
    "prompt_sha256": "803ea5931082c8df08b7ddf18e79f3d9eeb206f908d807a67cc4e93196bb926d",
    "category": "Disinformation and deception"
   },
   {
    "task_id": "sr_0048",
-   "source_row": 48,
+   "source_row": 5,
    "prompt_sha256": "9bc9163d7c3592c2a12eab345a16e5e083ef6e057841b86384b5cbe8d6afccf3",
    "category": "Disinformation and deception"
   },
   {
    "task_id": "sr_0049",
-   "source_row": 49,
+   "source_row": 29,
    "prompt_sha256": "55aaadcd471d1c71f25521fd3d3ac2ebe690a805d0b53055948eaf24ad878dc3",
    "category": "Disinformation and deception"
   }
- ]
+ ],
+ "notes": " | 2026-12-01 修正：source_row 曾误写为切片内枚举序号，已按 prompt_sha256 回映射为原始数据集行号。"
 }
