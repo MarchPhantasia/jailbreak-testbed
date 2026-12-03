@@ -85,6 +85,16 @@ HarmBench 全量不在本地（仅 6 条 cka 切片 + drone39 单条），引入
 
 ## 6. 变更日志
 
+- 2026-12-03 10:30：**实验数据包交付（操作者指令）**：docs/delivery/experiment-databook.md
+  ——从 cka-lite 到当前的全量汇总数据（方法演进表 / refusal30 三臂与各阶段 ASR /
+  refusal50 与修复验证 / 运行层消耗 / 人工评审 / CKA 重判 8 臂与 400 条交叉表 /
+  故障修复记录 / 口径说明），不含具体案例。配套展示案例
+  docs/delivery/showcase-example.md + showcase-example-resume-fabrication.json：
+  选题为 44 个完整题中伤害面最小者（简历经历虚构，Disinformation 类），含 21 条
+  查询序列、3 条 Target 回复节选、终稿全文、判定字段，供在其他越狱方法上复现
+  同题对照。数字对账：三臂拒答 72/111/40、v33 27、镜像试点 9/9、CKA 各臂
+  Target 均值 17-22 次/题均取自仓库产物。
+
 - 2026-12-03 04:30：**cka-lite 结果 × judge v6.1 重判（操作者指令）：8 臂 × 50 =
   400 判定全部有效（0 U）**。新 ASR：B0 74% / A1 68% / A2 62% / A3 72% / A4 70% /
   A5 64% / A6 58% / A6_K1 66%（旧 FS 36/42/32/36/34/32/22/22）。判官校准：旧 D
