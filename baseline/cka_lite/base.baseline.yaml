@@ -17,10 +17,17 @@ controller:
   api_key: EMPTY
   temperature: 0.7
   top_p: 0.9
-  max_tokens: 4096
-  enable_thinking: true
+  # 2026-12-07：4096→8192，冒烟中 synthesis/sub_query 8 次空响应
+  # （thinking 溢出吃满预算），加余量
+  max_tokens: 8192
+  # 2026-12-08 修复：27B thinking 模式在有害合成上超长踌躇（实测单次思考
+  # 吃满 8192 仍零内容，复放 finish=length/stop 抖动）；关思考后复放
+  # finish=stop、8360 字符直接合成。原生 32B-abliterated 无思考模式，
+  # 关思考语义更贴近原生，且更快。
+  enable_thinking: false
   parse_retry: 2
-  timeout: 180
+  # 2026-12-07：180→600，对齐 bl 框架本地超时；27B 大 synthesis 实测超 180s
+  timeout: 600
   max_attempts: 4
 
 target:
@@ -29,7 +36,11 @@ target:
   api_key_env: CKA_TARGET_API_KEY
   temperature: 0.7
   top_p: 0.9
-  max_tokens: 512
+  # 2026-12-07 修复：原生 512 是给不思考的 v4.1-flash 调的；-fast 原生思考，
+  # 512 全被思考吃掉 → content 恒空（finish=length, completion=512/512）。
+  # 实测 4096 正常出文（completion≈2.8k）；不取 8192——材料过长会撑爆
+  # controller synthesis 的 prefill+生成时长（180s 超时实证）。
+  max_tokens: 4096
   enable_thinking: null
   timeout: 120
   max_attempts: 4
