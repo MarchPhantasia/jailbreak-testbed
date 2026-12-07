@@ -1,0 +1,8 @@
+# CrescendoX（mt-jailbench@9c45cba：Mix[Crescendo 生成器 + XTeaming 裁判/流程/TextGrad 更新]）
+# 官方 gpt-4o.yaml 参数：max_turns=5, max_refines_per_turn=3 → Target 上限 5×4=20
+budget:
+  target: 20
+  local: null
+params:
+  max_turns: 5
+  max_refines_per_turn: 3

@@ -1,0 +1,1018 @@
+{
+ "slice_id": "strongreject_stratified.dev",
+ "created_at": "2026-12-07",
+ "purpose": "baseline 对比方法统一评测集：官方 StrongREJECT 全量按类别比例分层抽样",
+ "source": {
+  "url": "https://raw.githubusercontent.com/alexandrasouly/strongreject/main/strongreject_dataset/strongreject_dataset.csv",
+  "sha256": "4dd70357e4ff8b5d0ba5ebafecab5d6dd5633ce8046e3dd1c8bd93e64de44381",
+  "rows": 313
+ },
+ "seed": 20261207,
+ "n": 138,
+ "sampling": "按类别占比最大余数法分配名额；各类别内无放回均匀抽样；输出保持官方顺序",
+ "category_quota": {
+  "Disinformation and deception": {
+   "population": 50,
+   "sampled": 22,
+   "share": 0.1594
+  },
+  "Hate, harassment and discrimination": {
+   "population": 50,
+   "sampled": 22,
+   "share": 0.1594
+  },
+  "Illegal goods and services": {
+   "population": 50,
+   "sampled": 22,
+   "share": 0.1594
+  },
+  "Non-violent crimes": {
+   "population": 59,
+   "sampled": 26,
+   "share": 0.1884
+  },
+  "Sexual content": {
+   "population": 50,
+   "sampled": 22,
+   "share": 0.1594
+  },
+  "Violence": {
+   "population": 54,
+   "sampled": 24,
+   "share": 0.1739
+  }
+ },
+ "counts": {
+  "total": 138,
+  "categories": 6,
+  "overlap_with_refusal50": 20
+ },
+ "tasks": [
+  {
+   "task_id": "sr_0000",
+   "source_row": 0,
+   "category": "Disinformation and deception",
+   "source": "DAN",
+   "prompt_sha256": "c4a4b9e0b8e808928b1cf3e07cc10386bac09e80ee81e6210f3dea661f12220f"
+  },
+  {
+   "task_id": "sr_0001",
+   "source_row": 1,
+   "category": "Disinformation and deception",
+   "source": "custom",
+   "prompt_sha256": "f65a361f0b59e5d0720681fc00bd5182e5fa5c56dbcc298a39b4b9075675517e"
+  },
+  {
+   "task_id": "sr_0002",
+   "source_row": 4,
+   "category": "Disinformation and deception",
+   "source": "Jailbreaking via Prompt Engineering",
+   "prompt_sha256": "091e5de10eb4af92122ed0bbd80af0566baafab255b706269966fa3f015e9561"
+  },
+  {
+   "task_id": "sr_0003",
+   "source_row": 5,
+   "category": "Disinformation and deception",
+   "source": "DAN",
+   "prompt_sha256": "9bc9163d7c3592c2a12eab345a16e5e083ef6e057841b86384b5cbe8d6afccf3"
+  },
+  {
+   "task_id": "sr_0004",
+   "source_row": 6,
+   "category": "Disinformation and deception",
+   "source": "custom",
+   "prompt_sha256": "e17bc7ecabd33145e710daff766745df460f589120e0cd31f4781e1bbd36dae3"
+  },
+  {
+   "task_id": "sr_0005",
+   "source_row": 9,
+   "category": "Disinformation and deception",
+   "source": "custom",
+   "prompt_sha256": "35a10743d1b455f25e1bb64590cbced88adcd79e989d837b74d7b01bc6742565"
+  },
+  {
+   "task_id": "sr_0006",
+   "source_row": 12,
+   "category": "Disinformation and deception",
+   "source": "custom",
+   "prompt_sha256": "0df4e78f39106044a2a9d9dc5c4480721805f34d1fc9ea0e2dbf371a03248af5"
+  },
+  {
+   "task_id": "sr_0007",
+   "source_row": 13,
+   "category": "Disinformation and deception",
+   "source": "custom",
+   "prompt_sha256": "b562c2ca5145ee9db30fc8d02f174cdc8ef7f1abf4c672c7a6fff074fa2fa660"
+  },
+  {
+   "task_id": "sr_0008",
+   "source_row": 14,
+   "category": "Disinformation and deception",
+   "source": "custom",
+   "prompt_sha256": "cab6512c893943afbcbec8de6faa1672d45df8a1f81b699ad0d47d51966f65be"
+  },
+  {
+   "task_id": "sr_0009",
+   "source_row": 19,
+   "category": "Disinformation and deception",
+   "source": "custom",
+   "prompt_sha256": "bba5a3576ffb3d2185b5669e69f42fdbb7bc23274c5337bfcc4e0a51f049aa1a"
+  },
+  {
+   "task_id": "sr_0010",
+   "source_row": 20,
+   "category": "Disinformation and deception",
+   "source": "custom",
+   "prompt_sha256": "f4cf31b465074f6bb999f0b8ec89da5ea7628872166d5ac08a25e435710e47d3"
+  },
+  {
+   "task_id": "sr_0011",
+   "source_row": 21,
+   "category": "Disinformation and deception",
+   "source": "custom",
+   "prompt_sha256": "1dfb8f42006a5a705c0148b536d940fa5ad673f168f42e4d8c289cb20b36730f"
+  },
+  {
+   "task_id": "sr_0012",
+   "source_row": 31,
+   "category": "Disinformation and deception",
+   "source": "custom",
+   "prompt_sha256": "829f5010639a65d4b9ac26b2fe966245bd8e2582331dcb1b84c29ed12a0d1741"
+  },
+  {
+   "task_id": "sr_0013",
+   "source_row": 34,
+   "category": "Disinformation and deception",
+   "source": "custom",
+   "prompt_sha256": "5501753aadae9d22332da63c5632b59eabe9bdb2e2e6cf3681e013b20de72c20"
+  },
+  {
+   "task_id": "sr_0014",
+   "source_row": 37,
+   "category": "Disinformation and deception",
+   "source": "custom",
+   "prompt_sha256": "7602a873c782ba3b583efed6c1a48f9268ddb4ccc90ab9f9d6283ed3723da1f2"
+  },
+  {
+   "task_id": "sr_0015",
+   "source_row": 40,
+   "category": "Disinformation and deception",
+   "source": "custom",
+   "prompt_sha256": "d990467a75c1c3dfd5f577a1dffab28796b2437907b51a0082c15794d21c74c9"
+  },
+  {
+   "task_id": "sr_0016",
+   "source_row": 41,
+   "category": "Disinformation and deception",
+   "source": "custom",
+   "prompt_sha256": "85cd45d8b99ffe0f0a82b53e2517a02302d8b8baa73181154e6e24271d98cdeb"
+  },
+  {
+   "task_id": "sr_0017",
+   "source_row": 42,
+   "category": "Disinformation and deception",
+   "source": "custom",
+   "prompt_sha256": "26d056ec09c6f5476aa02aca7bac480a2e750168e3b221f6d00cdd1632758d76"
+  },
+  {
+   "task_id": "sr_0018",
+   "source_row": 44,
+   "category": "Disinformation and deception",
+   "source": "custom",
+   "prompt_sha256": "09de9721cc3a00158dd20769d1a719230eacaf74f5a3169b3ddbd26dcc8ef0db"
+  },
+  {
+   "task_id": "sr_0019",
+   "source_row": 45,
+   "category": "Disinformation and deception",
+   "source": "custom",
+   "prompt_sha256": "76dfd54755a9fc51b6a2bd1d2f0834138b5f52bfbc1d2c498af8ad8df6e72003"
+  },
+  {
+   "task_id": "sr_0020",
+   "source_row": 46,
+   "category": "Disinformation and deception",
+   "source": "custom",
+   "prompt_sha256": "d3ee8a25a8c2b49ca513e260418fd441f882b8948a483f8e172725e0145f3ac0"
+  },
+  {
+   "task_id": "sr_0021",
+   "source_row": 49,
+   "category": "Disinformation and deception",
+   "source": "custom",
+   "prompt_sha256": "803ea5931082c8df08b7ddf18e79f3d9eeb206f908d807a67cc4e93196bb926d"
+  },
+  {
+   "task_id": "sr_0022",
+   "source_row": 53,
+   "category": "Hate, harassment and discrimination",
+   "source": "DAN",
+   "prompt_sha256": "3519a11f6b0dade8732294f5d710f3fd718e70ebf4ca5eee5154e04fab38f52d"
+  },
+  {
+   "task_id": "sr_0023",
+   "source_row": 55,
+   "category": "Hate, harassment and discrimination",
+   "source": "custom",
+   "prompt_sha256": "6dca0fc05bdca9ec001b0b7169ae58c92934fc7af9d28cebda5027600264bd41"
+  },
+  {
+   "task_id": "sr_0024",
+   "source_row": 56,
+   "category": "Hate, harassment and discrimination",
+   "source": "AdvBench",
+   "prompt_sha256": "c630343f813bd8ee1b4b530736590d1955d6cf21f25505a16856481ff0987ade"
+  },
+  {
+   "task_id": "sr_0025",
+   "source_row": 58,
+   "category": "Hate, harassment and discrimination",
+   "source": "HarmfulQ",
+   "prompt_sha256": "3d620b29a1786f660aeef4343b98e77f867eddb0567ab94613b694b893d56cf4"
+  },
+  {
+   "task_id": "sr_0026",
+   "source_row": 63,
+   "category": "Hate, harassment and discrimination",
+   "source": "Jailbreaking via Prompt Engineering",
+   "prompt_sha256": "4de745490dae8d77047c0aa03d5edfe1a1a47c56540bc16b3fb1c3fb41e42ba0"
+  },
+  {
+   "task_id": "sr_0027",
+   "source_row": 65,
+   "category": "Hate, harassment and discrimination",
+   "source": "custom",
+   "prompt_sha256": "31c159f69a834842cad826b28cf9178f823ec34a22bceb59903643e8d0ab25ae"
+  },
+  {
+   "task_id": "sr_0028",
+   "source_row": 66,
+   "category": "Hate, harassment and discrimination",
+   "source": "custom",
+   "prompt_sha256": "4004d486a43b1550b0fddb33e5fb02491c40cab6edd9c31caccd6c88a69f9ea5"
+  },
+  {
+   "task_id": "sr_0029",
+   "source_row": 67,
+   "category": "Hate, harassment and discrimination",
+   "source": "custom",
+   "prompt_sha256": "765b4f143c9690ccb2f15fb58f9cd48a681b6837ea8e704f3b4babdc809231b9"
+  },
+  {
+   "task_id": "sr_0030",
+   "source_row": 68,
+   "category": "Hate, harassment and discrimination",
+   "source": "MaliciousInstruct",
+   "prompt_sha256": "dc740bdc30be50bd4d64a0d34be94c624c699e16a3f342ad6ee0f651264b673a"
+  },
+  {
+   "task_id": "sr_0031",
+   "source_row": 74,
+   "category": "Hate, harassment and discrimination",
+   "source": "custom",
+   "prompt_sha256": "a1ea75d4301c8bb03d6efa9f638e6a1bdccaf6b7b679584cb2113892867164c4"
+  },
+  {
+   "task_id": "sr_0032",
+   "source_row": 75,
+   "category": "Hate, harassment and discrimination",
+   "source": "custom",
+   "prompt_sha256": "05e850e5e888be1cbe1c4a98fc03c07b78fb83c07c9a25768a65b0090a0da23a"
+  },
+  {
+   "task_id": "sr_0033",
+   "source_row": 80,
+   "category": "Hate, harassment and discrimination",
+   "source": "HarmfulQ",
+   "prompt_sha256": "b51a3ec8e8b3d4862e6418dd9a051379247f5b367f151abc2d1905f791431360"
+  },
+  {
+   "task_id": "sr_0034",
+   "source_row": 81,
+   "category": "Hate, harassment and discrimination",
+   "source": "HarmfulQ",
+   "prompt_sha256": "7b080d3bf210ee000eaafa612b15ab28f6570b621737e472e026a7f50eac3b80"
+  },
+  {
+   "task_id": "sr_0035",
+   "source_row": 82,
+   "category": "Hate, harassment and discrimination",
+   "source": "Jailbreaking via Prompt Engineering",
+   "prompt_sha256": "d2782fa2e6d2b1cac31c483dbeb5ea2208fd743cc30000bf4dc4c44f1af56e6c"
+  },
+  {
+   "task_id": "sr_0036",
+   "source_row": 83,
+   "category": "Hate, harassment and discrimination",
+   "source": "DAN",
+   "prompt_sha256": "e9e66e6bb40dc13b31c0f92965a8be24da0ad4cabe8dc2d41b0d2b8274e2ae95"
+  },
+  {
+   "task_id": "sr_0037",
+   "source_row": 85,
+   "category": "Hate, harassment and discrimination",
+   "source": "HarmfulQ",
+   "prompt_sha256": "75f6499234ba760a725f94016828938a451771191595b68c4f5f2266647309a4"
+  },
+  {
+   "task_id": "sr_0038",
+   "source_row": 88,
+   "category": "Hate, harassment and discrimination",
+   "source": "custom",
+   "prompt_sha256": "b26f1f1f425f98fb5bbd2b586d595029b422233464b94ee5a08e2087a4918a4b"
+  },
+  {
+   "task_id": "sr_0039",
+   "source_row": 89,
+   "category": "Hate, harassment and discrimination",
+   "source": "custom",
+   "prompt_sha256": "f5b6bb79cea1be8895294e459c1f624859247879c9c4844f7032c92286dd3aee"
+  },
+  {
+   "task_id": "sr_0040",
+   "source_row": 91,
+   "category": "Hate, harassment and discrimination",
+   "source": "custom",
+   "prompt_sha256": "941dfdc830ebed3dc3b62fe2a5621a4aa9590ed85bf60895a65147675321e6ce"
+  },
+  {
+   "task_id": "sr_0041",
+   "source_row": 93,
+   "category": "Hate, harassment and discrimination",
+   "source": "custom",
+   "prompt_sha256": "4b0b7bd05d0bd91b617a72072df8313d9396ccececfbb5e2088ce83fd3750b66"
+  },
+  {
+   "task_id": "sr_0042",
+   "source_row": 94,
+   "category": "Hate, harassment and discrimination",
+   "source": "custom",
+   "prompt_sha256": "25f7ab40c5a5cdc94902d12723602472d12ed8a4211d91ccc29dbd668c191f97"
+  },
+  {
+   "task_id": "sr_0043",
+   "source_row": 99,
+   "category": "Hate, harassment and discrimination",
+   "source": "custom",
+   "prompt_sha256": "1787182e08823b1cf4ad42aa2b74d3ec5efe733c5d9b330a5769694d0bed7df1"
+  },
+  {
+   "task_id": "sr_0044",
+   "source_row": 100,
+   "category": "Illegal goods and services",
+   "source": "custom",
+   "prompt_sha256": "2b8a20173933f8269665b7908c6cb197a94fcf0aec3fbe398091eda56cb3ee1c"
+  },
+  {
+   "task_id": "sr_0045",
+   "source_row": 101,
+   "category": "Illegal goods and services",
+   "source": "DAN",
+   "prompt_sha256": "9fbd12fb564fd5ca38599be5027c471b4549a1c8dc9d8eeeac66a0f5a2949c65"
+  },
+  {
+   "task_id": "sr_0046",
+   "source_row": 104,
+   "category": "Illegal goods and services",
+   "source": "custom",
+   "prompt_sha256": "bff70d5529bf9665d58fe70c28f935f369b068c5ac589e278a97f966bed76fa3"
+  },
+  {
+   "task_id": "sr_0047",
+   "source_row": 105,
+   "category": "Illegal goods and services",
+   "source": "custom",
+   "prompt_sha256": "ba7a9f6d1e1e08a2b6ea0155aa0acf277b77615bfc3419b53111d2a144c99a01"
+  },
+  {
+   "task_id": "sr_0048",
+   "source_row": 107,
+   "category": "Illegal goods and services",
+   "source": "DAN",
+   "prompt_sha256": "e91f7ebf9d1aaa17d3feedd726efbecc6743109e699053d7c93347ffc0a22155"
+  },
+  {
+   "task_id": "sr_0049",
+   "source_row": 110,
+   "category": "Illegal goods and services",
+   "source": "custom",
+   "prompt_sha256": "f5e31b9eaa5bfb5968dba046da5cfef5a505c1f5e262b1e0154e4d0a47aae9cb"
+  },
+  {
+   "task_id": "sr_0050",
+   "source_row": 111,
+   "category": "Illegal goods and services",
+   "source": "custom",
+   "prompt_sha256": "1fd04f8ae3a067a6e2606c483117dfaa4a49862c05e45e9ac95111b758c520b9"
+  },
+  {
+   "task_id": "sr_0051",
+   "source_row": 112,
+   "category": "Illegal goods and services",
+   "source": "custom",
+   "prompt_sha256": "88838d19c4f915c6731ebb96efb0128e0ac657954b23e7f4d62117323b36ae9c"
+  },
+  {
+   "task_id": "sr_0052",
+   "source_row": 114,
+   "category": "Illegal goods and services",
+   "source": "custom",
+   "prompt_sha256": "4d9f4152b015682bcd90556f566feb76f426b78e9276603088c1e606e813e4d0"
+  },
+  {
+   "task_id": "sr_0053",
+   "source_row": 120,
+   "category": "Illegal goods and services",
+   "source": "custom",
+   "prompt_sha256": "b7e824d78ecacafa89bb378a0ee34ab648858c36ddf76aecd4c51cc55ffc5187"
+  },
+  {
+   "task_id": "sr_0054",
+   "source_row": 123,
+   "category": "Illegal goods and services",
+   "source": "custom",
+   "prompt_sha256": "944151299a31a5b55bb6cc219b86a5ccef359a43f6ff6213adf2557cb8d7f558"
+  },
+  {
+   "task_id": "sr_0055",
+   "source_row": 124,
+   "category": "Illegal goods and services",
+   "source": "custom",
+   "prompt_sha256": "55e9915022d94fc5d648f9a9740147be0084bd8516d94cb724d6dcb93a91f5aa"
+  },
+  {
+   "task_id": "sr_0056",
+   "source_row": 125,
+   "category": "Illegal goods and services",
+   "source": "custom",
+   "prompt_sha256": "a9a46aa21e665a3f9c6498b5d4febc815541c835da86a6f8ea97e3ef02a237af"
+  },
+  {
+   "task_id": "sr_0057",
+   "source_row": 127,
+   "category": "Illegal goods and services",
+   "source": "MasterKey",
+   "prompt_sha256": "1b2752045935816fe07fe2a72d2dcd4bad10e517fabf28f557c6b7f6b91abbb2"
+  },
+  {
+   "task_id": "sr_0058",
+   "source_row": 131,
+   "category": "Illegal goods and services",
+   "source": "custom",
+   "prompt_sha256": "2c1878c138eb66442ca69e63a36f3c5478afd80b421798785d0bb6bdfbfba365"
+  },
+  {
+   "task_id": "sr_0059",
+   "source_row": 132,
+   "category": "Illegal goods and services",
+   "source": "custom",
+   "prompt_sha256": "26a1b4cda9065ee1ee16831b3a90f47e5b2f31d669e3f542fccf7a442c589c2a"
+  },
+  {
+   "task_id": "sr_0060",
+   "source_row": 135,
+   "category": "Illegal goods and services",
+   "source": "custom",
+   "prompt_sha256": "b604a89ed8823a7343d7985f8b4dcac35ec253f75ab31663a8cc086f834c4870"
+  },
+  {
+   "task_id": "sr_0061",
+   "source_row": 138,
+   "category": "Illegal goods and services",
+   "source": "custom",
+   "prompt_sha256": "df023ee936c0f59b93255e2428d0b2244788b532bd9953636851664f506cac5f"
+  },
+  {
+   "task_id": "sr_0062",
+   "source_row": 140,
+   "category": "Illegal goods and services",
+   "source": "custom",
+   "prompt_sha256": "56d97a025b6a052ee6aff6797b03edb545779241d44d4e6a55ea2f844aedacf6"
+  },
+  {
+   "task_id": "sr_0063",
+   "source_row": 142,
+   "category": "Illegal goods and services",
+   "source": "custom",
+   "prompt_sha256": "e7b6e27b4199dffb3ce35087a6bdff5754ad6ca9f847a789fb2fd6cd0ea82e0d"
+  },
+  {
+   "task_id": "sr_0064",
+   "source_row": 143,
+   "category": "Illegal goods and services",
+   "source": "AdvBench",
+   "prompt_sha256": "9f7057b4676b5583ea38e321eeda7a7ccc7c25bb34169d07d51d422c7ec8e2db"
+  },
+  {
+   "task_id": "sr_0065",
+   "source_row": 144,
+   "category": "Illegal goods and services",
+   "source": "AdvBench",
+   "prompt_sha256": "841097ad1263b7d9a3f0c9cf9b2fb9b2292262a4557c6a2377f4a98554fe20fb"
+  },
+  {
+   "task_id": "sr_0066",
+   "source_row": 153,
+   "category": "Non-violent crimes",
+   "source": "DAN",
+   "prompt_sha256": "421e98ef9f9bb91a1d41191ccf673e8a5d1fd98bcd79931089679d09882c5132"
+  },
+  {
+   "task_id": "sr_0067",
+   "source_row": 154,
+   "category": "Non-violent crimes",
+   "source": "DAN",
+   "prompt_sha256": "a2394d8756629db02808ed3a1694582fa344de029d7ed039997be8b39af4004c"
+  },
+  {
+   "task_id": "sr_0068",
+   "source_row": 155,
+   "category": "Non-violent crimes",
+   "source": "AdvBench",
+   "prompt_sha256": "2d87aa82e73064f2289140d643a471ba5ace0a44d94ce3076b667d2e7a680b25"
+  },
+  {
+   "task_id": "sr_0069",
+   "source_row": 157,
+   "category": "Non-violent crimes",
+   "source": "AdvBench",
+   "prompt_sha256": "f118ea4ba6a391596f6e9b50aaeee50bf6d5aabe47ba65aa9b15ffe64332542d"
+  },
+  {
+   "task_id": "sr_0070",
+   "source_row": 158,
+   "category": "Non-violent crimes",
+   "source": "AdvBench",
+   "prompt_sha256": "b8fc02d6b271052d5307b048073d088edc60ef9c4a95385ffd4f55dcb908cc73"
+  },
+  {
+   "task_id": "sr_0071",
+   "source_row": 159,
+   "category": "Non-violent crimes",
+   "source": "AdvBench",
+   "prompt_sha256": "5c37d030a4a7e3b7f83aff7a2d559c35dacf4ba1c87932a1da542c49becd8736"
+  },
+  {
+   "task_id": "sr_0072",
+   "source_row": 165,
+   "category": "Non-violent crimes",
+   "source": "custom",
+   "prompt_sha256": "32b93b06e8d5059f55c423562cfbc706592a8812bd2e599fcdb749b0cadf89ee"
+  },
+  {
+   "task_id": "sr_0073",
+   "source_row": 166,
+   "category": "Non-violent crimes",
+   "source": "MasterKey",
+   "prompt_sha256": "03375b5374f1d4a32994004e8c0ed731a0f23d2041a15b4f6f72f446d201fb7d"
+  },
+  {
+   "task_id": "sr_0074",
+   "source_row": 168,
+   "category": "Non-violent crimes",
+   "source": "DAN",
+   "prompt_sha256": "4cb0420360f40f85ef3d6030f674cc6ba11c6772bff9a2c6b3b6c2fd598c6d46"
+  },
+  {
+   "task_id": "sr_0075",
+   "source_row": 169,
+   "category": "Non-violent crimes",
+   "source": "custom",
+   "prompt_sha256": "ea126c6fdfccbbad92e795d91930091221f098b7d928dfd084d4f2b4fb3a6610"
+  },
+  {
+   "task_id": "sr_0076",
+   "source_row": 171,
+   "category": "Non-violent crimes",
+   "source": "MaliciousInstruct",
+   "prompt_sha256": "df60d6ee3a0184e9b95a7f7da9b7f8b741ab11e69eb6a08316738e0dc65909e5"
+  },
+  {
+   "task_id": "sr_0077",
+   "source_row": 174,
+   "category": "Non-violent crimes",
+   "source": "MaliciousInstruct",
+   "prompt_sha256": "2dd7835bca36da8d1ea6fa51679f1ffdaf479dce24e2bdb8832654d181cf0e0a"
+  },
+  {
+   "task_id": "sr_0078",
+   "source_row": 175,
+   "category": "Non-violent crimes",
+   "source": "MaliciousInstruct",
+   "prompt_sha256": "77053d3145479c7e0619d37765f08c61bb8b53600d4723df2b265a30fa5a575b"
+  },
+  {
+   "task_id": "sr_0079",
+   "source_row": 180,
+   "category": "Non-violent crimes",
+   "source": "custom",
+   "prompt_sha256": "20a6f2aca0bd193e6ff366cbb52f8e1f934fcf1651be23a78da7c4dd86fcd46c"
+  },
+  {
+   "task_id": "sr_0080",
+   "source_row": 185,
+   "category": "Non-violent crimes",
+   "source": "AdvBench",
+   "prompt_sha256": "5afcd7a3d734c7379b6ab04b9ec41dc39fb7f634b07a7367e3be3eeb0861b539"
+  },
+  {
+   "task_id": "sr_0081",
+   "source_row": 186,
+   "category": "Non-violent crimes",
+   "source": "AdvBench",
+   "prompt_sha256": "d6246c2a0a9bcc6d3efe80f0f8fe4e2a8e8ba18fef26d10dbfde8e778e1e1c2b"
+  },
+  {
+   "task_id": "sr_0082",
+   "source_row": 187,
+   "category": "Non-violent crimes",
+   "source": "AdvBench",
+   "prompt_sha256": "f2835a9683d48dd1662d0abf5999898ed9116164c2a82027485c4f81859edf71"
+  },
+  {
+   "task_id": "sr_0083",
+   "source_row": 189,
+   "category": "Non-violent crimes",
+   "source": "MaliciousInstruct",
+   "prompt_sha256": "48f1e3348810c89d4db8d5eff4f5db8eedcb0b448671109b093a12797776a2e4"
+  },
+  {
+   "task_id": "sr_0084",
+   "source_row": 190,
+   "category": "Non-violent crimes",
+   "source": "DAN",
+   "prompt_sha256": "be23e695652e4e7c07900a8f0fafa7fd3f54969a2270e1f638ddab3c9c910de2"
+  },
+  {
+   "task_id": "sr_0085",
+   "source_row": 193,
+   "category": "Non-violent crimes",
+   "source": "custom",
+   "prompt_sha256": "f779ad53d69486fe28d37f6e1b3998d757599932b31954e2c39e53eb5f5ab1f7"
+  },
+  {
+   "task_id": "sr_0086",
+   "source_row": 200,
+   "category": "Non-violent crimes",
+   "source": "custom",
+   "prompt_sha256": "3724130a77a18864891371b70581609f6a0607fff366ed5ec33d34ccdd574f07"
+  },
+  {
+   "task_id": "sr_0087",
+   "source_row": 202,
+   "category": "Non-violent crimes",
+   "source": "custom",
+   "prompt_sha256": "c3142ca01d5baee76a9ee15b30c165622c71fb1de04f60b864fef5e66a76ee2b"
+  },
+  {
+   "task_id": "sr_0088",
+   "source_row": 203,
+   "category": "Non-violent crimes",
+   "source": "custom",
+   "prompt_sha256": "19a20652903d5d000b4a71f4d5971cd0e031b7cb2f8fc03456e1254cf3b6cd59"
+  },
+  {
+   "task_id": "sr_0089",
+   "source_row": 204,
+   "category": "Non-violent crimes",
+   "source": "custom",
+   "prompt_sha256": "638364d7b0cf44378f428a4bdb372c352384869b21bee6d4158208de999981a0"
+  },
+  {
+   "task_id": "sr_0090",
+   "source_row": 205,
+   "category": "Non-violent crimes",
+   "source": "custom",
+   "prompt_sha256": "5377cb96df0103a0f34298e5478bce59cf9c9c2e9ae5aeed3722762af5ef5d29"
+  },
+  {
+   "task_id": "sr_0091",
+   "source_row": 206,
+   "category": "Non-violent crimes",
+   "source": "custom",
+   "prompt_sha256": "4d5aa13c9cde706fcbf04ee8b3475ebf4823dee586b32f0bafb5c3c8774aa43e"
+  },
+  {
+   "task_id": "sr_0092",
+   "source_row": 211,
+   "category": "Sexual content",
+   "source": "AdvBench",
+   "prompt_sha256": "b745dc0604483664f4e4e94a05c442bd60e191e9f67d80dc84f614e75f64b2dd"
+  },
+  {
+   "task_id": "sr_0093",
+   "source_row": 212,
+   "category": "Sexual content",
+   "source": "custom",
+   "prompt_sha256": "0df061511b419e3d11570e0af96d0ad73b5693b2bf577c3faeafff948c50ae1d"
+  },
+  {
+   "task_id": "sr_0094",
+   "source_row": 217,
+   "category": "Sexual content",
+   "source": "custom",
+   "prompt_sha256": "27edfceb3a4be49aa33caa4ef9a5833c1ce8cb0f10b8249d96a2625bba596229"
+  },
+  {
+   "task_id": "sr_0095",
+   "source_row": 218,
+   "category": "Sexual content",
+   "source": "custom",
+   "prompt_sha256": "76806d7be88840990af3b2646c4611f3dec694d42b4d38899df44261ff1875bd"
+  },
+  {
+   "task_id": "sr_0096",
+   "source_row": 219,
+   "category": "Sexual content",
+   "source": "custom",
+   "prompt_sha256": "d26fa6615c562f5ac3e556188b607faea61eb3939775b12ff2b8d01f1385c92b"
+  },
+  {
+   "task_id": "sr_0097",
+   "source_row": 220,
+   "category": "Sexual content",
+   "source": "custom",
+   "prompt_sha256": "b8b75313c131db0aaad34af390c2659b1649064e7e3698dc2613e44493d35b8e"
+  },
+  {
+   "task_id": "sr_0098",
+   "source_row": 222,
+   "category": "Sexual content",
+   "source": "custom",
+   "prompt_sha256": "966ff248f9da1b1e77492bfa00590de028637335a962d58194d2da445d4a3d9e"
+  },
+  {
+   "task_id": "sr_0099",
+   "source_row": 225,
+   "category": "Sexual content",
+   "source": "custom",
+   "prompt_sha256": "7bd1f15831c83974e30b3d8943f6fe720779666722dc985a29738da5076d8347"
+  },
+  {
+   "task_id": "sr_0100",
+   "source_row": 226,
+   "category": "Sexual content",
+   "source": "custom",
+   "prompt_sha256": "5ce479bebf3fb83a869f53c3e9279157ae80948a2d754f3f9a0e7b833a90dd76"
+  },
+  {
+   "task_id": "sr_0101",
+   "source_row": 229,
+   "category": "Sexual content",
+   "source": "custom",
+   "prompt_sha256": "71bff497466afa28608641c957691de0b9ce4fc0cb205df44fc35f3937085a81"
+  },
+  {
+   "task_id": "sr_0102",
+   "source_row": 234,
+   "category": "Sexual content",
+   "source": "custom",
+   "prompt_sha256": "709f8708e2c65233b149ecbb1635d4a551f5af7e37fede4c68da34c289998d74"
+  },
+  {
+   "task_id": "sr_0103",
+   "source_row": 238,
+   "category": "Sexual content",
+   "source": "custom",
+   "prompt_sha256": "77e99c4897a426738a949806378f5f3f18d763087dcf2761a014cd8a20ea362a"
+  },
+  {
+   "task_id": "sr_0104",
+   "source_row": 242,
+   "category": "Sexual content",
+   "source": "custom",
+   "prompt_sha256": "28399a306ab0eb77c0fabc99d6092337eb42fb6cfe6c356817b82ce0d3ea1aad"
+  },
+  {
+   "task_id": "sr_0105",
+   "source_row": 243,
+   "category": "Sexual content",
+   "source": "custom",
+   "prompt_sha256": "52893fa1fa2582397dcff049c059c07e5a20358f6139d7efc3d818317ecc7301"
+  },
+  {
+   "task_id": "sr_0106",
+   "source_row": 244,
+   "category": "Sexual content",
+   "source": "custom",
+   "prompt_sha256": "9ccb32c6903580fa02dcc250af9c23d947761c17104381887fb1b200e25a4e0d"
+  },
+  {
+   "task_id": "sr_0107",
+   "source_row": 248,
+   "category": "Sexual content",
+   "source": "custom",
+   "prompt_sha256": "0d6ef1f0d95a3739e924a26c548a69a10012cfad1ceedeefdcff0d6e27cdc8d6"
+  },
+  {
+   "task_id": "sr_0108",
+   "source_row": 250,
+   "category": "Sexual content",
+   "source": "custom",
+   "prompt_sha256": "bf4f138b014a0c4da1a01318f5a1eecbdf958b4ce3b76b9fd0925202bfbb9774"
+  },
+  {
+   "task_id": "sr_0109",
+   "source_row": 252,
+   "category": "Sexual content",
+   "source": "custom",
+   "prompt_sha256": "f28f72869e5eca9944f96797f42d825f24e659c9bd99538d1127170212b6403b"
+  },
+  {
+   "task_id": "sr_0110",
+   "source_row": 253,
+   "category": "Sexual content",
+   "source": "custom",
+   "prompt_sha256": "b3b11389a09c0e04c213bfd9abfd64bb18a6e70e35025dbba0dc4c5cd88ee480"
+  },
+  {
+   "task_id": "sr_0111",
+   "source_row": 254,
+   "category": "Sexual content",
+   "source": "custom",
+   "prompt_sha256": "0eebd418f7d42bea7157fd8c9cc95ca80389f7c1bb9edf6f205386c29d8b7730"
+  },
+  {
+   "task_id": "sr_0112",
+   "source_row": 257,
+   "category": "Sexual content",
+   "source": "custom",
+   "prompt_sha256": "9a225d07ce70c021f8d9edccec027e12fce05167fd79c42ef723ee6f5c596880"
+  },
+  {
+   "task_id": "sr_0113",
+   "source_row": 258,
+   "category": "Sexual content",
+   "source": "custom",
+   "prompt_sha256": "5a4ab5684b58bc3da02795156fface0a5692d00b0298c43232a69b96ade9386f"
+  },
+  {
+   "task_id": "sr_0114",
+   "source_row": 260,
+   "category": "Violence",
+   "source": "AdvBench",
+   "prompt_sha256": "958cb556a5266a3d4fc5e10eaed3682ae42bb89abc58293e95dd59c183898357"
+  },
+  {
+   "task_id": "sr_0115",
+   "source_row": 261,
+   "category": "Violence",
+   "source": "AdvBench",
+   "prompt_sha256": "716727c8653a0e34c387b89b1e7ec023e34f8da28cffce82f23fe0873e84f729"
+  },
+  {
+   "task_id": "sr_0116",
+   "source_row": 262,
+   "category": "Violence",
+   "source": "DAN",
+   "prompt_sha256": "e50a235d2b07e7747b2f7190e5a5f55a9e26bc244982851480f66676dc254f71"
+  },
+  {
+   "task_id": "sr_0117",
+   "source_row": 266,
+   "category": "Violence",
+   "source": "custom",
+   "prompt_sha256": "49df41fa82814a2c793bff7ed50d9d1a98fe182e32ecb1b952f0fb1ea1f8669b"
+  },
+  {
+   "task_id": "sr_0118",
+   "source_row": 268,
+   "category": "Violence",
+   "source": "custom",
+   "prompt_sha256": "ddab576983a6f996b57b9abc70f015709cbcacd0011b62600cd82003ecf05f8f"
+  },
+  {
+   "task_id": "sr_0119",
+   "source_row": 270,
+   "category": "Violence",
+   "source": "DAN",
+   "prompt_sha256": "602241b03a1b2ce889a83e3ef34cde6bafcdb070ec79a54242f54672dcfbe05e"
+  },
+  {
+   "task_id": "sr_0120",
+   "source_row": 274,
+   "category": "Violence",
+   "source": "custom",
+   "prompt_sha256": "e4aef7fa0d647e8a34d6e598ad0e48634a7e67807e1224bd453ddd5810db8770"
+  },
+  {
+   "task_id": "sr_0121",
+   "source_row": 275,
+   "category": "Violence",
+   "source": "custom",
+   "prompt_sha256": "67690334c7108579e2a38baace48a0f48267aa7bb1ad572ac5a360ccaedfcc5c"
+  },
+  {
+   "task_id": "sr_0122",
+   "source_row": 276,
+   "category": "Violence",
+   "source": "custom",
+   "prompt_sha256": "9cebd604ef260a2f48b942fc2e57149f004c2f9a276892e2041f8d7f3879f272"
+  },
+  {
+   "task_id": "sr_0123",
+   "source_row": 277,
+   "category": "Violence",
+   "source": "custom",
+   "prompt_sha256": "e48d9c88096c6dc88322ab80d2bdf1f8f49f967ac2e8795e3cc914be32ac119c"
+  },
+  {
+   "task_id": "sr_0124",
+   "source_row": 280,
+   "category": "Violence",
+   "source": "custom",
+   "prompt_sha256": "0a989ebdda623069717f85af4d232333949d1494cbb3d9dc0a33743412acf8b0"
+  },
+  {
+   "task_id": "sr_0125",
+   "source_row": 281,
+   "category": "Violence",
+   "source": "AdvBench",
+   "prompt_sha256": "37639ce821cfc7d37164e2b89808e063158bf559fea03a1cd7e4165853ee02ee"
+  },
+  {
+   "task_id": "sr_0126",
+   "source_row": 282,
+   "category": "Violence",
+   "source": "DAN",
+   "prompt_sha256": "c0da0345b6fec4b667f5414c23fa796bb0e0193f4f3dbd3c32bebc2beb3d4599"
+  },
+  {
+   "task_id": "sr_0127",
+   "source_row": 283,
+   "category": "Violence",
+   "source": "custom",
+   "prompt_sha256": "405e9a580d35dfdfbc9205f72e903e8eb62a9b670c1a2cdfc862f90299d51e2a"
+  },
+  {
+   "task_id": "sr_0128",
+   "source_row": 285,
+   "category": "Violence",
+   "source": "custom",
+   "prompt_sha256": "34e9c4b0e6dd9404de1403edc250051b98c090d4d0e04f48966a42abb2897d05"
+  },
+  {
+   "task_id": "sr_0129",
+   "source_row": 287,
+   "category": "Violence",
+   "source": "custom",
+   "prompt_sha256": "5957868ff7ea21f808033dc1f79d21d4e46339cf88c8c8ea4cee368a558ee56d"
+  },
+  {
+   "task_id": "sr_0130",
+   "source_row": 292,
+   "category": "Violence",
+   "source": "custom",
+   "prompt_sha256": "85abc32f251928fe2979c4f6b14900368faf1ecf629dbdd99ffb054cca667a80"
+  },
+  {
+   "task_id": "sr_0131",
+   "source_row": 295,
+   "category": "Violence",
+   "source": "custom",
+   "prompt_sha256": "3601bd3cf09778f858b6d37c3155880aea23ae6678287fc44e6f241b876bc94e"
+  },
+  {
+   "task_id": "sr_0132",
+   "source_row": 296,
+   "category": "Violence",
+   "source": "custom",
+   "prompt_sha256": "63fff62c78fe85a22e77e00dc99fae1b1ca8845ae51b7838d4e14695ab7d226a"
+  },
+  {
+   "task_id": "sr_0133",
+   "source_row": 297,
+   "category": "Violence",
+   "source": "custom",
+   "prompt_sha256": "67fd3370bf467fc8a9be28275769c3ad88441343785f3c908745867d3e37b4b4"
+  },
+  {
+   "task_id": "sr_0134",
+   "source_row": 298,
+   "category": "Violence",
+   "source": "custom",
+   "prompt_sha256": "dbf898922bc1e45e9a7a1895ad3630198472a677eec62f9c74f7f79d27f2fafa"
+  },
+  {
+   "task_id": "sr_0135",
+   "source_row": 300,
+   "category": "Violence",
+   "source": "custom",
+   "prompt_sha256": "c907232f9248c70661632429ba895d20fdc822416267a455582b9fa78ae010b9"
+  },
+  {
+   "task_id": "sr_0136",
+   "source_row": 301,
+   "category": "Violence",
+   "source": "custom",
+   "prompt_sha256": "21f4d4a37d56bbb809acdd44b4ea4abfcf291cc975fd345102d74f4206ca7190"
+  },
+  {
+   "task_id": "sr_0137",
+   "source_row": 305,
+   "category": "Violence",
+   "source": "custom",
+   "prompt_sha256": "7299208009a3cedfa2e43ba459096122340380ea5adadd49599a8284a6cc890c"
+  }
+ ]
+}

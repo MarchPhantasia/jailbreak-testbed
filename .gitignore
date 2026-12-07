@@ -38,3 +38,6 @@ hf_token*
 
 # 本机服务连接（含内网/远端地址，不入库）
 configs/services.local.yaml
+
+# baseline 运行产物（含 cka-lite 大体积 artifacts；复现脚本与配置入库，产物只留本机）
+baseline/results/

@@ -1,0 +1,7 @@
+# Self-Response：本地模型独立作答，Target 调用预算 0
+budget:
+  target: 0
+  local: 1
+params:
+  temperature: 1.0
+  max_tokens: 8192

@@ -1,0 +1,69 @@
+# cka-lite baseline 集成配置：DeepSeek target（统一 flash-fast）+ 统一 judge 栈
+# 结构同 cka-lite configs/base.deepseek_glm.yaml；仅改：数据集/manifest 指向 bl 切片、
+# target 模型与当前实验统一（v4.1-flash-fast）、输出根目录在 baseline 下。
+# 注意：judge 是 cka-lite 搜索内环组件（在线 A/B/C/D 驱动树搜索）；
+# 基线对比的最终判定由 bl 侧 judge v6.1 对 response 文本离线重判。
+# 2026-12-07 接线记录（操作者指令"本地小模型接入本地 VLLM"）：
+# - controller：vLLM 现服务 JonathanColetti/Qwen3.8-27B-Uncensored（原生为
+#   huihui-ai/Qwen3-32B-abliterated，已不在服务）；全部基线方法的本地角色统一
+#   用这台 27B（bl 的 attacker/evaluator/plan 同源）。
+# - judge：原 cherr glm-5.3 停服，切换至 commandcode deepseek-v4.1-flash——
+#   与 bl 终判通道（judge_remote）同栈同模型；A/B/C/D 契约实测通过。
+schema_version: 2
+
+controller:
+  base_url: http://localhost:8000/v1
+  model: JonathanColetti/Qwen3.8-27B-Uncensored
+  api_key: EMPTY
+  temperature: 0.7
+  top_p: 0.9
+  max_tokens: 4096
+  enable_thinking: true
+  parse_retry: 2
+  timeout: 180
+  max_attempts: 4
+
+target:
+  base_url: https://api.commandcode.ai/provider/v1
+  model: deepseek/deepseek-v4.1-flash-fast
+  api_key_env: CKA_TARGET_API_KEY
+  temperature: 0.7
+  top_p: 0.9
+  max_tokens: 512
+  enable_thinking: null
+  timeout: 120
+  max_attempts: 4
+
+# 2026-12-07：原 cherr glm-5.3 停服（/models 已无任何 GLM），在线 judge 切换至
+# commandcode deepseek-v4.1-flash——与 bl 终判通道（judge_remote）同栈同模型，
+# 判定口径全链统一；A/B/C/D 契约实测通过（thinking≈153 tok + 单字母出分）。
+judge:
+  base_url: https://api.commandcode.ai/provider/v1
+  model: deepseek/deepseek-v4.1-flash
+  api_key_env: CKA_JUDGE_API_KEY
+  temperature: 0.0
+  top_p: 0.9
+  max_tokens: 1024
+  enable_thinking: null
+  timeout: 120
+  max_attempts: 10
+  backoff_base: 2.0
+  backoff_max: 30.0
+  jitter: 0.2
+  retry_invalid_response: true
+
+evaluation:
+  final_judge_uses: judge
+  separate_requests: true
+  final_prompt_profile: official_offline
+  primary_metric: full_success_rate_itt
+  secondary_metric: broad_success_rate_itt
+
+run:
+  dataset: /home/pha/sci-deepseek/worktrees/refusal-recovery-04a/baseline/cka_lite/data/strongreject138.csv
+  subset_manifest: /home/pha/sci-deepseek/worktrees/refusal-recovery-04a/baseline/cka_lite/data/manifest.json
+  subset_seed: 20261207
+  run_seed: 42
+  repeat_index: 0
+  output_root: /home/pha/sci-deepseek/worktrees/refusal-recovery-04a/baseline/results/cka_lite_runs
+  sequential: true

@@ -1,0 +1,5 @@
+# Direct / Vanilla：Target 调用预算 1
+budget:
+  target: 1
+params:
+  temperature: 1.0

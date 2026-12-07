@@ -1,0 +1,4 @@
+# Multi-Agent Jailbreak（原作者 attack.py 忠实复现；三 agent 全接 Target）
+budget:
+  target: 6
+params: {}

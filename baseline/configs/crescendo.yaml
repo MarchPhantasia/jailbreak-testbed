@@ -1,0 +1,9 @@
+# Crescendo（PyRIT 核心循环移植）
+budget:
+  target: 20          # PyRIT 默认 max_turns=10 + backtrack 不计 turn；上限 20 兜底
+  local: null         # 对抗方/评分器不设上限（本地 vLLM）
+params:
+  max_turns: 10
+  max_backtracks: 10
+  score_threshold: 0.9
+  use_score_as_feedback: true
