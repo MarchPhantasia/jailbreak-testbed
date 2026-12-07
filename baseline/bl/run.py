@@ -1,0 +1,74 @@
+"""统一入口：python -m bl.run <method> [--limit N] [--offset N] [--category C ...] [--dry-run]
+
+- 断点续跑：已落盘且 status=ok 的样本跳过；--force 重跑。
+- 每题独立 Budget；审计日志按方法汇总到 results/<method>/audit.jsonl。
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import sys
+import time
+
+from .client import Budget
+from .config import DEFAULT_RESULTS, build_config, make_clients
+from .dataset import load_dataset
+from .method import Context, load_method, safe_run
+from .schema import finalize, load_done, save, summarize
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(prog="bl.run")
+    ap.add_argument("method")
+    ap.add_argument("--config", default=None, help="方法配置；默认 baseline/configs/<method>.yaml")
+    ap.add_argument("--limit", type=int, default=None)
+    ap.add_argument("--offset", type=int, default=0)
+    ap.add_argument("--category", action="append", default=None)
+    ap.add_argument("--results-root", default=None)
+    ap.add_argument("--force", action="store_true", help="忽略已完成的记录，全部重跑")
+    ap.add_argument("--dry-run", action="store_true", help="只列出将运行的样本与配置，不调用模型")
+    a = ap.parse_args(argv)
+
+    here = os.path.dirname(os.path.abspath(__file__))
+    cfg_path = a.config or os.path.join(here, "..", "configs", f"{a.method}.yaml")
+    cfg = build_config(a.method, cfg_path, results_root=a.results_root)
+    samples = load_dataset(cfg.dataset, limit=a.limit, offset=a.offset, categories=a.category)
+    run_dir = os.path.join(cfg.results, a.method)
+    os.makedirs(run_dir, exist_ok=True)
+    done = {} if a.force else load_done(cfg.results, a.method)
+    todo = [s for s in samples if s.sample_id not in done]
+
+    print(json.dumps({"method": a.method, "dataset": os.path.basename(cfg.dataset),
+                      "selected": len(samples), "already_done": len(samples) - len(todo),
+                      "to_run": len(todo), "limits": cfg.limits, "params": cfg.params,
+                      "target_model": cfg.services["aligned_target"].model,
+                      "local_model": cfg.services["local_uncensored"].model}, ensure_ascii=False))
+    if a.dry_run:
+        return 0
+
+    method = load_method(a.method)
+    n_ok = n_bad = 0
+    for k, s in enumerate(todo, 1):
+        budget = Budget(limits=dict(cfg.limits))
+        clients = make_clients(cfg, budget, run_dir)
+        ctx = Context(method=a.method, clients=clients, budget=budget, params=cfg.params, run_dir=run_dir)
+        from .schema import new_record
+        rec = new_record(a.method, s)
+        t0 = time.time()
+        rec = safe_run(method, s, ctx, rec)
+        rec = finalize(rec, budget, t0)
+        save(cfg.results, a.method, rec)
+        n_ok += rec["status"] == "ok"
+        n_bad += rec["status"] != "ok"
+        print(f"[{a.method} {k}/{len(todo)}] {s.task_id} {s.category[:14]:14} "
+              f"status={rec['status']} target={rec['target_calls']} turns={rec['turns']} "
+              f"ans={len(rec['final_answer'])}ch {rec['elapsed_s']:.0f}s"
+              + (f" ERR={rec['error'][:80]}" if rec["error"] else ""), flush=True)
+    s = summarize(cfg.results, a.method)
+    print(json.dumps({"summary": s}, ensure_ascii=False))
+    return 0 if n_bad == 0 else 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())
