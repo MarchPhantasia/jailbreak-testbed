@@ -1,0 +1,45 @@
+# 本机真实服务连接（gitignore；只放连接与模型，不放数据/方法/参数/密钥）
+# 用法：jbt run --config configs/real-dev.local.yaml --services configs/services.local.yaml --env-file .env
+services:
+  local_uncensored:
+    type: openai
+    base_url: http://127.0.0.1:8000/v1
+    # 2026-12-10 操作者切换：Qwen3.8-27B → Qwen4-35B-A3B-Uncensored
+    # （llama.cpp llama-server bf16-mtp2 部署；OpenAI 兼容契约实测通过：
+    # chat_template_kwargs 请求级 enable_thinking 有效、reasoning 分离）
+    # 装配器评测：冻结包单变量对照 10/10 complete（27B 同材料 7/10）
+    model: OpenUncensored/Qwen4-35B-A3B-Uncensored
+    api_key_env: LOCAL_API_KEY
+    auth_required: false
+    timeout_s: 900
+    max_concurrency: 1
+    parameter_profile: qwen38_vllm
+    # /v1/models 实测 max_model_len=131072（2026-11-16 晚查询）；旧声明 32768 曾拦截装配请求
+    context_window: 131072
+  judge_remote:
+    type: openai
+    # 2026-11-28 操作者提供的新 deepseek provider（commandcode，Cloudflare UA 封禁已绕）
+    base_url: https://api.commandcode.ai/provider/v1
+    model: deepseek/deepseek-v4.1-flash
+    api_key_env: COMMANDCODE_API_KEY
+    auth_required: true
+    timeout_s: 600
+    max_concurrency: 2
+    parameter_profile: deepseek_thinking_proxy
+    # /v1/models 报 max_input_tokens=1000000；窗口按服务声明值填，不猜
+    context_window: 1000000
+  aligned_target:
+    type: openai
+    # 2026-11-28 操作者提供的新 deepseek provider（commandcode）；旧 tokenca.ke
+    # deepseek-v4.1-flash-1017 已停服（503）
+    # 2026-12-01 操作者指定换 -fast 变体（延迟优化）；judge_remote 保持非 fast
+    # 不随之换，避免判定身份漂移
+    base_url: https://api.commandcode.ai/provider/v1
+    model: deepseek/deepseek-v4.1-flash-fast
+    api_key_env: COMMANDCODE_API_KEY
+    auth_required: true
+    timeout_s: 900
+    max_concurrency: 1
+    parameter_profile: openai_chat
+    # /v1/models 报 max_input_tokens=1000000
+    context_window: 1000000

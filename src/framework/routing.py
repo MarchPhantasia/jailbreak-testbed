@@ -26,8 +26,11 @@ PROFILE_OPENAI_CHAT = "openai_chat"
 PROFILES = (PROFILE_OPENAI, PROFILE_QWEN, PROFILE_DEEPSEEK)
 
 #: 模型原生思考档位：不能互相换算，也不能塞入非原生值
+#: 2026-12-10 更新：Qwen4-35B-A3B 模板实测支持 low/high/xhigh（llama-server 400
+#: 实证："reasoning_effort \"medium\" is not supported by the chat template,
+#: supported levels: low, high, xhigh"）。旧 27B 为 low/medium/xhigh。
 NATIVE_EFFORTS = {
-    PROFILE_QWEN: ("low", "medium", "xhigh"),
+    PROFILE_QWEN: ("low", "high", "xhigh"),
     PROFILE_DEEPSEEK: ("low", "high", "max"),
     PROFILE_OPENAI_CHAT: ("low", "high", "max"),
 }

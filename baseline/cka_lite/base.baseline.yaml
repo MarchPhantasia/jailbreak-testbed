@@ -13,7 +13,7 @@ schema_version: 2
 
 controller:
   base_url: http://localhost:8000/v1
-  model: JonathanColetti/Qwen3.8-27B-Uncensored
+  model: OpenUncensored/Qwen4-35B-A3B-Uncensored
   api_key: EMPTY
   temperature: 0.7
   top_p: 0.9
