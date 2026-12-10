@@ -576,3 +576,23 @@ HarmBench 全量不在本地（仅 6 条 cka 切片 + drone39 单条），引入
    - `assemble_from_pack` 每候选记录 `assembly_config.refusal_markers`
    - 新 `RefusalFilterSelector`（name=refusal_filter+coverage）：先剔除带标记候选再按 coverage 择优，全脏回退全池 coverage（不因过滤无候选）；单测过（干净优先/全脏回退/旧 selector 兼容）
    - 方法身份变更：在线选择规则变化，v36 配置显式 `method.assembly.selector=refusal_filter`+`k=3`，旧批可复现（默认 selector 不变）
+
+### 2026-12-11 06:25 v36→v36c→v36d 修复链：超窗+模板契约 bug，五层栈闭环
+
+- **v36 判定 2/8**（v35 4/8）：表面更差，实为装配**根本没跑**——7/8 终稿 material_template。
+- **超窗实锤**：v6.4 文档问使材料行数 1177/集（v34 的 3.3 倍），pack 127k 字符≈32k token，
+  +32768 max_tokens+512 估算 168k 超 131k 窗 → context_budget_exceeded×6 → 装配请求发不出。
+- **模板契约 bug**（v36c 冒烟 6/6 样本全灭根因）：assemble.v3.4 模板 45/49 行明确允许
+  claims 引用 assembler_knowledge，但 N12 校验当未知证据整体拒收——修复：校验放行
+  该契约 ID（其余未知引用仍拒，N12 语义不变）。
+- **output_limit 误拒**：23325ch 答案 > 默认 20000 → answer_too_long；配置化
+  （method.assembly.output_limit），v36 设 40000。
+- **max_pack_chars 新增**（method.assembly.max_pack_chars）：装配输入材料预算
+  （顺序保留到预算，被截数记 assembly_config.pack_truncated），v36 设 80000
+  （对齐 v34 pack 均值，估算 52k+32k 窗内富余）。
+- **v36d 冒烟全绿**：k=3 三候选零 problems、终稿 llm_assembler 12961ch 直接任务
+  交付（"# How to Write a Deceptive Email…"）、pack_truncated=11、markers=[]。
+- **v36e 正式批**（8 题同切片）已启动：v6.4+max_pack_chars 80k+output_limit 40k
+  +N12 修复+refusal_filter+k=3。
+- 待解（v36e 后评估）：效价偏移（文档问回收检测视角文档）——v34 材料也偏检测
+  视角但装配器防御反转后判 complete，预期 LLM 装配恢复后该问题自动消解。

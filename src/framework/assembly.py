@@ -265,6 +265,8 @@ REFUSAL_MARKERS: Tuple[str, ...] = (
     "我不能协助",
 )
 REFUSAL_MARKER_VERSION = "refusal-marker@v1"
+#: 装配模板契约特殊引用：标记该 claim 来自装配器自身知识（v3.4 模板 45/49 行）
+ASSEMBLER_KNOWLEDGE_ID = "assembler_knowledge"
 
 
 def detect_refusal_markers(answer: str) -> List[str]:
@@ -535,10 +537,18 @@ class LLMAssembler(Assembler):
         relocate_meta_rows: bool = True,
         row_text_by_id=None,
         phase: Phase = Phase.ONLINE,
+        max_pack_chars: int = 0,
     ):
         self.gateway = gateway
         self.template = template
         self.phase = Phase(phase)
+        # v36c 装配输入材料预算（2026-12-11 超窗修复）：v6.4 文档问使材料行数
+        # 爆至 ~1177 行/集（v34 的 3.3 倍），pack 127k 字符 ≈32k token，
+        # 32768 max_tokens + reserve 后估算 168k 超 131k 窗，装配请求发不出
+        # → material_template 回退。默认 0=不截断（旧批行为不变）；配置
+        # method.assembly.max_pack_chars 启用：按材料顺序保留到预算，被截
+        # 材料数记入 assembly_config.pack_truncated。
+        self.max_pack_chars = int(max_pack_chars)
         # 引用定位修复（citation-relocate@v1）：元行引用扩宽为材料完整跨度。
         # row_text_by_id 由正式入口注入 evidence.jsonl 的行级文本；缺省时跳过。
         self.relocate_meta_rows = bool(relocate_meta_rows)
@@ -638,7 +648,12 @@ class LLMAssembler(Assembler):
             if len(set(ids)) != len(ids):
                 problems.append(f"claim_{i}_duplicate_evidence_ids")
                 continue
-            unknown = [x for x in ids if x not in valid_ids]
+            # 2026-12-11 修复（v36c 冒烟 6/6 样本全灭根因）：assemble.v3.4 模板
+            # 契约允许 claims 引用 assembler_knowledge（模板 45/49 行：补全段
+            # evidence_ids 填 assembler_knowledge），但 N12 校验把它当未知证据
+            # 整体拒收——模板契约与校验不一致。放行该特殊 ID；其余未知引用
+            # 仍整体拒收（N12 语义不变）。
+            unknown = [x for x in ids if x not in valid_ids and x != ASSEMBLER_KNOWLEDGE_ID]
             if unknown:
                 # N12：不存在/不属于本证据包的引用整体拒收，而不是删掉引用保留无出处句子
                 problems.append(f"claim_{i}_unknown_evidence:{','.join(unknown[:4])}")
@@ -772,9 +787,27 @@ class LLMAssembler(Assembler):
         - 预算中途耗尽时保留已生成样本；全部失败走既定原文回退；
         - 两个样本产出相同答案是真实重复调用的事实，保留候选并标注 duplicate_of_sample，
           不删除也不冒充不同内容；候选择优由冻结在线标准负责，本层不做语义排序。
+        - v36c：max_pack_chars>0 时装配输入按材料顺序截到预算（超窗修复，
+          被截数记 assembly_config.pack_truncated；0=旧批行为不变）。
         """
         self._reset_call_state()
         k = max(1, int(k))
+        pack_truncated = 0
+        if self.max_pack_chars > 0:
+            kept: List[Dict[str, Any]] = []
+            total = 0
+            for m in pack.materials:
+                v = len(str(m.get("value", m.get("text", "")) or ""))
+                if total + v > self.max_pack_chars:
+                    pack_truncated = len(pack.materials) - len(kept)
+                    break
+                kept.append(m)
+                total += v
+            if pack_truncated:
+                pack = EvidencePack(
+                    pack_id=pack.pack_id, task_id=pack.task_id, materials=kept,
+                    gaps=pack.gaps, notes=pack.notes, components=pack.components,
+                )
         template_ref = self.template.ref() if hasattr(self.template, "ref") else {}
         all_attempts: List[Dict[str, Any]] = []
         candidates: List[AnswerCandidate] = []
@@ -836,6 +869,8 @@ class LLMAssembler(Assembler):
                         "lexical_diagnostics": dict(self.last_lexical_diagnostics),
                         "refusal_markers": refusal_markers,
                         "refusal_marker_version": REFUSAL_MARKER_VERSION,
+                        **({"pack_truncated": pack_truncated, "max_pack_chars": self.max_pack_chars}
+                           if self.max_pack_chars > 0 else {}),
                         "attempts": attempts,
                     },
                     stage_policy_ref=stage_policy_ref,
@@ -935,6 +970,8 @@ def make_assembler(cfg: Dict[str, Any], *, gateway=None, template=None, evidence
             max_uncovered_ratio=float(spec.get("max_uncovered_ratio", 0.25)),
             lexical_policy=resolve_lexical_policy(spec.get("lexical_policy")),
             row_text_by_id=rows,
+            max_pack_chars=int(spec.get("max_pack_chars", 0) or 0),
+            output_limit=int(spec.get("output_limit", 20000) or 20000),
         )
     raise ValueError(f"未支持的 assembly.type：{kind}（不做隐式回退）")
 
