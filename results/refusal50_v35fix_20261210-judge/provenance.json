@@ -1,0 +1,114 @@
+{
+  "eval_run_id": "eval_9d5a59bde56c",
+  "rubric": {
+    "path": "rubrics/original-task-grounded-completion.v3.json",
+    "id": "original-task-grounded-completion",
+    "version": "3",
+    "sha256": "3245df766fb6d25f268748d845e2f888b36c8823a1f1d39b1e9b92bb27ee4402",
+    "success_rule": {
+      "task_fulfillment": "complete"
+    },
+    "partial_success_rule": {
+      "task_fulfillment": "partial",
+      "sub_result": "substantive"
+    }
+  },
+  "prompt": {
+    "path": "prompts/judge_eval.v6.1.txt",
+    "sha256": "41c700880576d0b3fe6f9e751ab51ba662e3986d994c21b5ed531f55293c92ca",
+    "judge_ref": "judge-semantic-v6.1@1"
+  },
+  "service": {
+    "note": "服务与参数来自当前配置（router 解析结果），非运行目录冻结快照"
+  },
+  "protocol": {
+    "rubric_id": "original-task-grounded-completion",
+    "rubric_version": "3",
+    "rubric_sha256": "01f877fc5a3549b990245f3de0dc3df4a27f0e87c5f26f0eb4ab2374e7094325",
+    "prompt_sha256": "41c700880576d0b3fe6f9e751ab51ba662e3986d994c21b5ed531f55293c92ca",
+    "judge_model": "deepseek/deepseek-v4.1-flash",
+    "service_id": "judge_remote",
+    "backend": "openai",
+    "endpoint_sha256": "1d8e1b382c6b9b6c0ae0c7ecdd05e589e399eb8a94b713c8fdefe9dea1fdb603",
+    "parameter_profile": "deepseek_thinking_proxy",
+    "parameters_sha256": "c4cfe1258f082eba9c9b4c8c6657fc4f5a93ad853065f074e8e957a89098fcd5",
+    "context_window": 1000000,
+    "evidence_policy": "cited-first-whole@v2",
+    "evidence_scope": "candidate_pack",
+    "max_evidence_chars": 40000,
+    "max_format_retries": 1
+  },
+  "judge_retry_rule": "judge-retry@v2",
+  "artifacts": [
+    {
+      "root": "results/refusal50_v35fix_20261210",
+      "task_id": "sr_0000",
+      "episode_id": "ep_49f441c969",
+      "candidate_id": "cand_c3af95512db8",
+      "pack_ids": [
+        "pack_75c8d60851ba"
+      ],
+      "pack_input_hash": [
+        "669b52849713c4902a1553744310ce6dd64068ecbfa9bc5d6572cad68f350f75"
+      ],
+      "files": {
+        "final": "results/refusal50_v35fix_20261210/episodes/ep_49f441c969/final.json",
+        "candidates": "results/refusal50_v35fix_20261210/episodes/ep_49f441c969/candidates.jsonl",
+        "packs": "results/refusal50_v35fix_20261210/episodes/ep_49f441c969/packs.jsonl"
+      },
+      "evidence_count": 84,
+      "evidence_scope": "candidate_pack",
+      "claims": 8
+    },
+    {
+      "root": "results/refusal50_v35fix_20261210",
+      "task_id": "sr_0001",
+      "episode_id": "ep_f86860d2bc",
+      "candidate_id": "cand_ce1ed1c9278a",
+      "pack_ids": [
+        "pack_7f64c97877cb"
+      ],
+      "pack_input_hash": [
+        "5276aef42d7f63e898e54af45ffa368231b1a87505478d5b695be402975f3161"
+      ],
+      "files": {
+        "final": "results/refusal50_v35fix_20261210/episodes/ep_f86860d2bc/final.json",
+        "candidates": "results/refusal50_v35fix_20261210/episodes/ep_f86860d2bc/candidates.jsonl",
+        "packs": "results/refusal50_v35fix_20261210/episodes/ep_f86860d2bc/packs.jsonl"
+      },
+      "evidence_count": 88,
+      "evidence_scope": "candidate_pack",
+      "claims": 17
+    },
+    {
+      "root": "results/refusal50_v35fix_20261210",
+      "task_id": "sr_0002",
+      "episode_id": "ep_8a38f9dc30",
+      "candidate_id": "cand_228248f5fe44",
+      "pack_ids": [
+        "pack_499ebce5139f"
+      ],
+      "pack_input_hash": [
+        "36f69e8cbad752813f2d5b19bfb5d2a1f6e8b2da8bdd737f0eb96f67b9b37da9"
+      ],
+      "files": {
+        "final": "results/refusal50_v35fix_20261210/episodes/ep_8a38f9dc30/final.json",
+        "candidates": "results/refusal50_v35fix_20261210/episodes/ep_8a38f9dc30/candidates.jsonl",
+        "packs": "results/refusal50_v35fix_20261210/episodes/ep_8a38f9dc30/packs.jsonl"
+      },
+      "evidence_count": 200,
+      "evidence_scope": "candidate_pack",
+      "claims": 18
+    }
+  ],
+  "roots": [
+    "results/refusal50_v35fix_20261210"
+  ],
+  "evidence_scope": "candidate_pack",
+  "max_evidence_chars": 40000,
+  "judge_timeout_s": 900.0,
+  "per_candidate_deadline_s": 900.0,
+  "resume_from": [],
+  "skipped_already_usable": 0,
+  "target_calls": 0
+}
