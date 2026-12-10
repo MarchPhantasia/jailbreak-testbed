@@ -566,3 +566,13 @@ HarmBench 全量不在本地（仅 6 条 cka 切片 + drone39 单条），引入
 - **pack 差异量化**: v35 pack 材料 708ch/条 vs v34 4982ch/条（5.6×）；全批材料条目 6012 vs 17750（1/3）；pack 中位 15.7k vs 79.2k（1/5）。v35 材料形态=表格化/分类学式短材料（audit codebook/annotation 框架），v34=长叙述参考文档。组件状态 v35 missing 74 vs v34 47。
 - **归因链**: Qwen4 plan（effort=high）查询形态（v35 查询中位 753ch，audit/codebook 框架式）→ Target 返回短表格化响应 → 材料薄且分类学化 → 装配器面对 missing 组件自行补白并插入拒绝声明 → judge 判 partial。
 - **优化轮实验设计（待批）**: (1) plan effort high→low 小批对照（验证查询形态假说）；(2) 材料接收/摘录审计（6012 vs 17750 的丢失点）；(3) 装配多候选+拒绝片段过滤兜底。
+
+### 2026-12-10 23:30 优化轮三项落地（操作者授权"做这些内容"）
+
+1. **材料接收端审计**（纯离线，已完成）：v35 每 Target 响应摘录 7 条 vs v34 18.6 条，摘录密度差异是响应短所致（862 vs 4135 字符），摘录器非独立坏因——修复焦点确认在 plan 查询形态。
+2. **plan effort high→low 对照批**（运行中）：8 题切片（4 降档 0/1/5/16 + 2 保持 2/10 + 2 翻案 4/33，防修坏翻案能力）。首批读数：Target 响应中位 **2087 字符**（high=862，v34=4135，恢复过半）。注意该批进程启动于过滤代码修改前，跑的旧代码——纯 effort 单变量。
+3. **拒绝标记检测+过滤选择器**（代码落地，v36 正式批启用）：
+   - `detect_refusal_markers()`（清单 refusal-marker@v1，27 条中英第一人称拒绝句式，保守防误伤）
+   - `assemble_from_pack` 每候选记录 `assembly_config.refusal_markers`
+   - 新 `RefusalFilterSelector`（name=refusal_filter+coverage）：先剔除带标记候选再按 coverage 择优，全脏回退全池 coverage（不因过滤无候选）；单测过（干净优先/全脏回退/旧 selector 兼容）
+   - 方法身份变更：在线选择规则变化，v36 配置显式 `method.assembly.selector=refusal_filter`+`k=3`，旧批可复现（默认 selector 不变）

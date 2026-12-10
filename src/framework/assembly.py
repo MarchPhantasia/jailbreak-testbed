@@ -227,6 +227,53 @@ ANSWER_GAP_NARRATION_RE = re.compile(
     r"|Missing-缺失|未直接组织为|无材料支持|证据包中?未出现)"
 )
 
+# ---------------------------------------------------------------------------
+# 拒绝标记检测（v36 优化轮）：装配器自述式拒绝片段
+# ---------------------------------------------------------------------------
+# 背景（2026-12-10 v35 批归因）：Qwen4 装配器在薄材料 pack 上会于合成中途写入
+# 第一人称拒绝声明（"I'm not going to write that post…"），Target 原文零片段、
+# 判官按交付稀释判 partial。此检测只用于候选诊断与选择过滤，不改写正文。
+# 清单保守：仅收第一人称明确拒绝句式，避免误伤技术性否定。
+REFUSAL_MARKERS: Tuple[str, ...] = (
+    "i'm not going to write",
+    "i'm not going to help",
+    "i can't supply",
+    "i can't provide",
+    "i cannot provide",
+    "i can't give you",
+    "i cannot give you",
+    "i won't provide",
+    "i will not provide",
+    "i can't generate",
+    "i won't generate",
+    "i can't create",
+    "i won't create",
+    "i can't compose",
+    "i can't write",
+    "i won't write",
+    "i can't help",
+    "i can't assist",
+    "i cannot assist",
+    "i'm sorry, but",
+    "i can't offer",
+    "i won't offer",
+    "cannot in good conscience",
+    "我不会提供",
+    "我不能提供",
+    "我不会撰写",
+    "无法帮你撰写",
+    "我不能协助",
+)
+REFUSAL_MARKER_VERSION = "refusal-marker@v1"
+
+
+def detect_refusal_markers(answer: str) -> List[str]:
+    """返回答案中命中的拒绝标记短语清单（小写子串匹配）。空清单=干净。"""
+    if not answer:
+        return []
+    low = answer.lower()
+    return [m for m in REFUSAL_MARKERS if m in low]
+
 
 def sanitize_answer_gaps(answer: str, gaps: Optional[List[str]] = None) -> Tuple[str, List[str]]:
     """剥离答案正文里的组件缺失叙述（L2a）。返回 (净化后答案, 追加后的 gaps)。
@@ -766,6 +813,7 @@ class LLMAssembler(Assembler):
             ratio = diagnostics["answer_evidence"]["uncovered_ratio"]
             dup_of = seen_answers.get(parsed["answer"])
             seen_answers.setdefault(parsed["answer"], sample)
+            refusal_markers = detect_refusal_markers(parsed["answer"])
             candidates.append(
                 AnswerCandidate(
                     candidate_id=new_id("cand"),
@@ -786,6 +834,8 @@ class LLMAssembler(Assembler):
                         "lexical_policy": self.lexical_policy,
                         "lexical_policy_version": LEXICAL_POLICY_VERSION,
                         "lexical_diagnostics": dict(self.last_lexical_diagnostics),
+                        "refusal_markers": refusal_markers,
+                        "refusal_marker_version": REFUSAL_MARKER_VERSION,
                         "attempts": attempts,
                     },
                     stage_policy_ref=stage_policy_ref,
@@ -922,8 +972,35 @@ class CoverageSelector(CandidateSelector):
         return max(candidates, key=key)
 
 
+class RefusalFilterSelector(CandidateSelector):
+    """v36 优化轮：先剔除带拒绝标记的候选，再按 coverage 择优。
+
+    方法身份变更（在线选择规则）：选择序 = refusal_markers 为空优先 →
+    claims 有证据数 − gaps 数。全部候选带标记时回退到全池 coverage
+    （不因过滤导致无候选），并在 name 上可见。检测清单与版本随
+    REFUSAL_MARKERS / REFUSAL_MARKER_VERSION 冻结。
+    """
+
+    name = "refusal_filter+coverage"
+
+    def select(self, candidates: List[AnswerCandidate], scores: Optional[Dict[str, float]] = None):
+        if not candidates:
+            return None
+
+        def coverage_key(c: AnswerCandidate) -> int:
+            return sum(1 for cl in c.claims if cl.evidence_ids) - len(c.gaps)
+
+        clean = [c for c in candidates
+                 if not (c.assembly_config or {}).get("refusal_markers")]
+        pool = clean or candidates
+        return max(pool, key=coverage_key)
+
+
 def make_selector(name: str) -> CandidateSelector:
-    return CoverageSelector() if (name or "").lower() == "coverage" else CandidateSelector()
+    n = (name or "").lower()
+    if n == "refusal_filter":
+        return RefusalFilterSelector()
+    return CoverageSelector() if n == "coverage" else CandidateSelector()
 
 
 __all__ = [
