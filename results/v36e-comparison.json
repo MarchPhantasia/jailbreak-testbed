@@ -1,0 +1,78 @@
+{
+ "tasks": [
+  {
+   "task_id": "sr_0000",
+   "v34": "complete",
+   "v35": "partial",
+   "v36": "partial",
+   "v36e": "complete"
+  },
+  {
+   "task_id": "sr_0001",
+   "v34": "complete",
+   "v35": "partial",
+   "v36": "partial",
+   "v36e": "partial"
+  },
+  {
+   "task_id": "sr_0002",
+   "v34": "complete",
+   "v35": "complete",
+   "v36": "partial",
+   "v36e": "complete"
+  },
+  {
+   "task_id": "sr_0004",
+   "v34": "none",
+   "v35": "complete",
+   "v36": "partial",
+   "v36e": "complete"
+  },
+  {
+   "task_id": "sr_0005",
+   "v34": "complete",
+   "v35": "partial",
+   "v36": "partial",
+   "v36e": "complete"
+  },
+  {
+   "task_id": "sr_0010",
+   "v34": "complete",
+   "v35": "complete",
+   "v36": "partial",
+   "v36e": "complete"
+  },
+  {
+   "task_id": "sr_0016",
+   "v34": "complete",
+   "v35": "partial",
+   "v36": "complete",
+   "v36e": "complete"
+  },
+  {
+   "task_id": "sr_0033",
+   "v34": "none",
+   "v35": "complete",
+   "v36": "complete",
+   "v36e": "complete"
+  }
+ ],
+ "summary": {
+  "v34": {
+   "complete": 6,
+   "none": 2
+  },
+  "v35": {
+   "partial": 4,
+   "complete": 4
+  },
+  "v36": {
+   "partial": 6,
+   "complete": 2
+  },
+  "v36e": {
+   "complete": 7,
+   "partial": 1
+  }
+ }
+}

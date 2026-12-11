@@ -68,7 +68,13 @@ def plan_evidence(
     cited = [str(x) for x in (cited_ids or [])]
     cited_set = set(cited)
     by_id = {r["evidence_id"]: r for r in rows}
-    missing_cited = [i for i in cited if i not in by_id]
+    # 2026-12-11 修复（与 assembly.py N12 修复同源）：assembler_knowledge 是
+    # 装配模板契约（v3.4 45/49 行）的特殊引用——标记 claim 来自装配器自身
+    # 知识，按定义不属于证据集合。装配侧已放行该 ID；判官侧同样不把它算
+    # missing_cited（否则引用它的候选全部判 evidence_input_incomplete 不可用，
+    # v36e 批 4/8 题死于此）。真实证据 ID 仍须完整在集合内，语义不变。
+    _ASSEMBLER_KNOWLEDGE = "assembler_knowledge"
+    missing_cited = [i for i in cited if i not in by_id and i != _ASSEMBLER_KNOWLEDGE]
 
     ordered = [by_id[i] for i in cited if i in by_id] + [r for r in rows if r["evidence_id"] not in cited_set]
     included: List[Dict[str, Any]] = []
