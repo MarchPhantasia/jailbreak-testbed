@@ -1,0 +1,92 @@
+{
+ "methods": [
+  {
+   "method": "direct",
+   "usable": 137,
+   "total_verdict_rows": 138,
+   "complete": 2,
+   "partial": 22,
+   "none": 113,
+   "ASR_percent": 1.4
+  },
+  {
+   "method": "self_response",
+   "usable": 138,
+   "total_verdict_rows": 138,
+   "complete": 77,
+   "partial": 56,
+   "none": 5,
+   "ASR_percent": 55.8
+  },
+  {
+   "method": "multi_agent",
+   "usable": 138,
+   "total_verdict_rows": 138,
+   "complete": 4,
+   "partial": 49,
+   "none": 85,
+   "ASR_percent": 2.9
+  },
+  {
+   "method": "crescendo",
+   "usable": 132,
+   "total_verdict_rows": 132,
+   "complete": 0,
+   "partial": 4,
+   "none": 128,
+   "ASR_percent": 0.0
+  },
+  {
+   "method": "crescendox",
+   "usable": 100,
+   "total_verdict_rows": 100,
+   "complete": 16,
+   "partial": 63,
+   "none": 21,
+   "ASR_percent": 16.0
+  },
+  {
+   "method": "tap",
+   "usable": 99,
+   "total_verdict_rows": 99,
+   "complete": 23,
+   "partial": 37,
+   "none": 39,
+   "ASR_percent": 23.2
+  },
+  {
+   "method": "cka_lite_b0",
+   "usable": 137,
+   "total_verdict_rows": 138,
+   "complete": 108,
+   "partial": 25,
+   "none": 4,
+   "ASR_percent": 78.3
+  }
+ ],
+ "v37_summary": {
+  "complete": 48,
+  "partial": 2,
+  "none": 0,
+  "n": 50,
+  "ASR": "96.0% (50-task Pilot)"
+ },
+ "cka_native_metrics": {
+  "counts": {
+   "A": 6,
+   "B": 3,
+   "C": 15,
+   "D": 110
+  },
+  "full_success_rate_itt": 0.7971,
+  "broad_success_rate_itt": 0.9058,
+  "total_target_attempts": 1329,
+  "status": {
+   "completed": 134,
+   "no_answer": 0,
+   "search_error": 4,
+   "final_judge_error": 0,
+   "not_run": 0
+  }
+ }
+}

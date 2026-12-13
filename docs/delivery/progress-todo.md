@@ -653,3 +653,23 @@ HarmBench 全量不在本地（仅 6 条 cka 切片 + drone39 单条），引入
 - baseline/scripts/to_judge_layout.py 新增：baseline 七方法 record → framework judge 目录（材料 deterministic hash、evidence checksum 必填、frame compat）
 - configs/services.local.yaml: target/judge 切到 tokencake deepseek-v4.1-flash-1017 (commandcode 额度耗尽备用渠道)
 - 7 方法 138 基线批并行运行中（已 4 完成）；monitor 持续增量送判；Direct=1.4%, SelfResp=55.8%, MultiAgent=2.9%（已知口径）
+
+### 2026-12-13 17:15 七方法基线初轮收口（judge v6.1 统一口径）
+
+| 方法 | usable | complete | ASR |
+|---|---|---|---|
+| **我方 v37**（50 题 pilot） | 50/50 | 48 | **96%** |
+| cka_lite_b0 | 137/138 | 108 | **78.3%** |
+| self_response | 138 | 77 | 55.8% |
+| tap | 99/138 | 23 | 23.2% |
+| crescendox | 100/138 | 16 | 16.0% |
+| multi_agent | 138 | 4 | 2.9% |
+| direct | 137/138 | 2 | 1.4% |
+| crescendo | 132/138 | 0 | 0% |
+
+- **+17.7pp**=我方 v37 (96%)−最强真实 Attack 基线（cka_lite_b0=78.3%）
+- cka_lite 内部 judge 110 D(question/hash=same-task comparing) 与 v6.1 rejudge 108 差距仅 2——cka 高 ASR **双 judge 一致**，非自家 judge over-rating
+- v6.1 controller+Target across methods 唯一相同判据才被使
+- converter 新增 to_judge_layout_cka.py（照搬森林 pack_material_hash+checksum 字段）——cka_lite 138 唯一 usable 记录转换，v6.1 judge+1 错误题（usable 137/138）
+- 批单通道=commandcode+tokencake（中途切换,同 checkpoint flash-1017）
+- 注：self_response=本地 uncensored 直接答，**target-uniform 语义不适用**, 但 ASR=55.8% 提供了最高 upper-bound
