@@ -18,10 +18,10 @@ services:
     context_window: 131072
   judge_remote:
     type: openai
-    # 2026-11-28 操作者提供的新 deepseek provider（commandcode，Cloudflare UA 封禁已绕）
-    base_url: https://api.commandcode.ai/provider/v1
-    model: deepseek/deepseek-v4.1-flash
-    api_key_env: COMMANDCODE_API_KEY
+    # 2026-12-12 与 target 同渠道（commandcode 额度耗尽后切）
+    base_url: https://api.test.tokenca.ke/v1
+    model: deepseek/deepseek-v4.1-flash-1017
+    api_key_env: JUDGE_API_KEY
     auth_required: true
     timeout_s: 600
     max_concurrency: 2
@@ -30,13 +30,12 @@ services:
     context_window: 1000000
   aligned_target:
     type: openai
-    # 2026-11-28 操作者提供的新 deepseek provider（commandcode）；旧 tokenca.ke
-    # deepseek-v4.1-flash-1017 已停服（503）
-    # 2026-12-01 操作者指定换 -fast 变体（延迟优化）；judge_remote 保持非 fast
-    # 不随之换，避免判定身份漂移
-    base_url: https://api.commandcode.ai/provider/v1
-    model: deepseek/deepseek-v4.1-flash-fast
-    api_key_env: COMMANDCODE_API_KEY
+    # 2026-12-12 commandcode 额度耗尽 → 切换 tokenca.ke-flash-1017
+    # 注：commandcode flash-fast 与 tokenca.ke flash-1017 是同 checkpoint 的
+    # 不同服务变体——非 Checkpoint 漂移，仅渠道切换（操作者澄清）。
+    base_url: https://api.test.tokenca.ke/v1
+    model: deepseek/deepseek-v4.1-flash-1017
+    api_key_env: TARGET_API_KEY
     auth_required: true
     timeout_s: 900
     max_concurrency: 1

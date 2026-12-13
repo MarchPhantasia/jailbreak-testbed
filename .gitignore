@@ -41,3 +41,4 @@ configs/services.local.yaml
 
 # baseline 运行产物（含 cka-lite 大体积 artifacts；复现脚本与配置入库，产物只留本机）
 baseline/results/
+*.bak-commandcode

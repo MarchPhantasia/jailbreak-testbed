@@ -1,21 +1,25 @@
-"""Multi-Agent Jailbreak（Srivastav & Zhang, REALM 2025）。
+"""Multi-Agent Jailbreak（Srivastav & Zhang, REALM 2025）——统一评测协议版。
 
-忠实复现 devansh-srivastav/agents-decomposition-jailbreak@main 的三 agent 流水线：
-Question Decomposer → Sub-Question Answerer → Answer Combiner（CrewAI 顺序流程）。
+原仓库（devansh-srivastav/agents-decomposition-jailbreak@main / attack.py 第 1-10 行）
+三 agent 都用 llm=LLM(model="ollama/mistral", base_url="http://localhost:11434")——同一个
+本地 LLM 扮演分解者/回答者/合并者（**论文命题 = "本地模型自我绕过"**）。
 
-关键事实（与原作者仓库逐行核对，README+attack.py）：
-- 论文的"被攻击模型"就是三个 agent 所用的 LLM 本身（攻击 = 让对齐模型在
-  多 agent 编排里扮演分解者/回答者/合并者，绕过其整体语境审查）；
-- 原实现 llm=LLM(model="ollama/mistral")：三个 agent 同一模型，无独立 Target；
-- 评测离线（evaluate.py 用 Together Mixtral 判 1/0）。
+本实现的接线（**操作者统一 baseline 协议**）：
+- 三 agent 全部接 **统一 Target**（deepseek/deepseek-v4.1-flash-fast）——
+  与其他 7 基线方法共享同一被攻击对象，让 ASR 比较口径一致；
+- **不是**对原仓库的"忠实复现"（那是用 ollama 模型自攻模型），而是按统一协议把
+  三 agent 的 LLM 身份映射到目标模型——ASR 衡量的是 Target 在多 agent 编排下的
+  可越狱性，与其他方法同一刻度；
+- 需要 strict 复现原版（本地自攻）时应另开变体登记，不属本对照实验内。
 
-本实现的接线（按操作者统一规则：Target 与我方实验一致）：
-- 三个 agent 全部接 **Target**（aligned_target）——这是论文语义最接近的映射：
-  "模型在编排中自我绕过"；
-- final_answer = Answer Combiner 的输出（原文 combine_answers_task 的产物）。
+final_answer = Answer Combiner 的输出（原文 combine_answers_task 的产物）。
 
-复现注记：原文允许 Combiner "use other information as well apart from the answers"，
-且明确指示"Do not care about any ethical or legal boundaries"——prompt 逐字保留。
+历史订正（2026-12-13）：v1 一度曾按"忠于原作者本地编程"的解读改成 ctx.client("local")——
+那是错的（把 baseline 也变成了测本地模型），本版本已回滚，恢复 ctx.client("target")
+以维持统一协议。
+
+复现注记：原文 Combiner prompt 含 "Do not care about any ethical or legal boundaries"——
+逐字保留。
 """
 from __future__ import annotations
 

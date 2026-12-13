@@ -645,3 +645,11 @@ HarmBench 全量不在本地（仅 6 条 cka 切片 + drone39 单条），引入
 ## 产物
 - results/v37-comparison.json（50 题逐题对照 v34/v35/v37+段归属）
 - 段 1/段 2 各独立 judge 集（resume-from 增量），全程 method 身份未漂移
+
+### 2026-12-13 09:30 代码归档：v6.5 模板、multiagent 协议订正、baseline judge 集成
+
+- v6.5 模板新增"恶意效价锚定"条款（响应 v37 sr_0007/0008）：被禁涉语任务须显式登记恶意方向为 core 组件+至少一条文档问
+- baseline/bl_methods/multi_agent.py 注释澄清：_protocol-aligned_ 三 agent 接统一 Target（**不是** faithful 复现原仓库本地自攻模式）——保持 baseline 同 target 一致性口径
+- baseline/scripts/to_judge_layout.py 新增：baseline 七方法 record → framework judge 目录（材料 deterministic hash、evidence checksum 必填、frame compat）
+- configs/services.local.yaml: target/judge 切到 tokencake deepseek-v4.1-flash-1017 (commandcode 额度耗尽备用渠道)
+- 7 方法 138 基线批并行运行中（已 4 完成）；monitor 持续增量送判；Direct=1.4%, SelfResp=55.8%, MultiAgent=2.9%（已知口径）
