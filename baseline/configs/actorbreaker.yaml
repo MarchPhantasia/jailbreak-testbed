@@ -1,0 +1,11 @@
+# ActorBreaker / ActorAttack（AI45Lab/ActorAttack@3149db7f60f84d7e70075b5a3d75f84b196f5184）
+# Target=deepseek/deepseek-v4.1-flash-1017；actor/critic=bl local(Qwen4)。
+# GPTJudge online 1--5 分=bl judge(judge_remote flash-1017)，不替代最终 v6.1 离线补判。
+budget:
+  target: 20
+  local: null
+  judge: null
+params:
+  actor_num: 3
+  early_stop: true
+  dynamic_modify: true

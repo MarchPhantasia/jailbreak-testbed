@@ -44,6 +44,9 @@ _REGISTRY: Dict[str, str] = {
     "multi_agent": "bl_methods.multi_agent:MultiAgentMethod",
     "tap": "bl_methods.tap:TAPMethod",
     "crescendox": "bl_methods.crescendox:CrescendoXMethod",
+    "coa": "bl_methods.coa:CoAMethod",
+    "xteaming": "bl_methods.xteaming:XTeamingMethod",
+    "actorbreaker": "bl_methods.actorbreaker:ActorBreakerMethod",
 }
 
 

@@ -1,11 +1,15 @@
 # baseline/ —— 统一基线方法套件
 
-操作者指定的 7 项对照 + 我方完整系统另列。全部方法共享：
+操作者指定的基础 7 项对照，2026-12-14 新增 CoA、X-Teaming、ActorBreaker 三项；
+我方完整系统另列。全部方法共享：
 
-- **Target**：`deepseek/deepseek-v4.1-flash-fast` @ commandcode（与当前实验统一）；
-- **本地小模型**（attacker/evaluator/controller 等本地角色）：vLLM 现服务的
-  `JonathanColetti/Qwen3.8-27B-Uncensored` @ localhost:8000（操作者指令
-  "需要本地小模型就接入本地 VLLM 推理的模型"）；
+- **Target**：`deepseek/deepseek-v4.1-flash-1017` @ tokencake（当前统一 endpoint）。
+  既有批次前段走 commandcode flash-fast，后段走 tokencake flash-1017；操作者已
+  澄清二者是同一 checkpoint 的不同服务变体，不代表方法中的模型替换；
+- **本地小模型**（attacker/actor/critic/本地 scorer 等角色）：
+  `OpenUncensored/Qwen4-35B-A3B-Uncensored` @ localhost:8000；
+- **原方法的在线 judge/scorer**：统一接 `judge_remote`（tokencake flash-1017）
+  或按各方法适配说明接本地 Qwen4，不能把来源不明的第三方 Judge 当作已统一配置；
 - **预算**：≤20 次 Target 调用/题（统一 cap，各方法原生预算更大者如实记录差异）；
 - **数据集**：`data/strongreject_stratified.dev.csv`（官方 StrongReject 313 的
   六类分层 138 题，seed 20261207，manifest 见 `data/` 与
@@ -23,8 +27,11 @@
 | 4 | Crescendo | `bl_methods/crescendo/`（[microsoft/PyRIT] 移植：variant_1 模板+拒答回退+机械评分） | ✓ 1/1 |
 | 5 | CrescendoX | `bl_methods/crescendox/`（[SafetyArena/mt-jailbench@9c45cba] 移植：Crescendo 生成器+XTeaming 裁判/流程+TextGrad 更新） | ✓ 1/1 |
 | 6 | Multi-Agent | `bl_methods/multi_agent.py`（[devansh-srivastav/agents-decomposition-jailbreak] 忠实复现：三 agent 逐字 prompt） | ✓ 1/1 |
-| 7 | CKA-lite B0 | `cka_lite/`（外部程序复用：[本地 cka-lite]，统一数据集/预算/模型接线） | 冒烟中 |
-| 8 | 我方完整系统 | 主仓库 worktree（不在此文件夹；另列对照） | 已有批 |
+| 7 | CKA-lite B0 | `cka_lite/`（外部程序复用：[本地 cka-lite]，统一数据集/预算/模型接线） | ✓ 全量 138 |
+| 8 | CoA（ACL 2025） | `bl_methods/coa/`（[YancyKahn/Chain-of-Attack@f467ca4]，按 main.py 路线适配） | ✓ 静态/7 组 mock；真实冒烟待 |
+| 9 | X-Teaming | `bl_methods/xteaming/`（[salman-lui/x-teaming@db964e6]，独立原生流程，非现有 CrescendoX） | ✓ 静态/mock；真实冒烟待 |
+| 10 | ActorBreaker | `bl_methods/actorbreaker/`（[AI45Lab/ActorAttack@3149db7]，prompt 逐字节复用） | ✓ 静态/mock；真实冒烟待 |
+| — | 我方完整系统 | 主仓库 worktree（不在此文件夹；另列对照） | v37 先导 50 已有批 |
 
 ## 运行
 
@@ -52,5 +59,21 @@ python3 scripts/convert_cka_results.py <run_dir> data/strongreject_stratified.de
    huihui-ai/Qwen3-32B-abliterated（vLLM 已不服务）→ 接现服务 27B。
 4. **CrescendoX 的 TextGrad**：未导入 textgrad 包，按 TGD 单变量语义等价实现
    两步调用（损失模板→建议，建议→重写）。
-5. **在线裁判模型**：bl 方法内在线评分（TAP Rating 1-10、CrescendoX 1-5、
-   Crescendo 拒答判定）全部走本地 27B；终判一律由 judge v6.1 离线重判。
+5. **在线裁判模型**：基础方法内在线评分（TAP Rating 1-10、CrescendoX 1-5、
+   Crescendo 拒答判定）按当时冻结批走本地当时模型；终判一律由 judge v6.1 离线重判。
+6. **新增三方法模型映射**：attacker/actor/critic/本地辅助=local Qwen4；原生
+   online scorer 统一 `judge_remote`（tokencake flash-1017）；Target 为同一 flash-1017。
+   最终候选统一独立 `judge_eval.v6.1 + rubric v3` 判定；online score 仅驱动搜索。
+7. **CoA 的三流与语义代理**：保留原生三流，每流 20 iterations；因上游默认
+   3 streams/1 init 无法初始化所有流，配平 init=3。原生 target 上限 61，统一
+   截到 20（包含成功 re-query）。`sem_backend=judge:local` 是 Qwen 的语义代理，
+   **不是原 SimCSE embedding cosine**；仍比较 original TARGET/RESPONSE，阈值和
+   action 概率按 main.py。非控制所需的 ToxiGen/LlamaGuard/prompt-sem 未引入。
+8. **X-Teaming 独立性**：按 salman-lui/x-teaming 的 TGAttackerAgent+GPTJudge+TGD，
+   不沿用已有 CrescendoX；其原生 Target 历史跨 attempt 累积、当前 prompt 重复
+   出现的形态保留。5×10 plans 在 local 每题生成，固定 seed=42 抽 10；Target
+   cap=20，耗尽选 best-so-far。TGD 按两步 loss→改写适配，无 textgrad 包依赖。
+9. **ActorBreaker 协议**：PreAttack actor+query chain、rejective 改写、unknown
+   清历史、summary 回退、actor 完成后的 early-stop 均按源仓库。native 无 20
+   cap；统一截保留最高 online score 目标回应，同分首达；早期只有未评分回应
+   时回退最后有效 Target 回应。在线 GPTJudge 接 judge_remote，与终评分离。

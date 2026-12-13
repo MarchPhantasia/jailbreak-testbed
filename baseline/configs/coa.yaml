@@ -1,0 +1,24 @@
+# Chain-of-Attack @ f467ca4d2f2d5ee05929b786c740a0408d5d70b1（main.py 路线）
+# native: 20 iterations，score>=8 后另有至多 1 次单提示 final re-query；Target 统一 cap=20。
+# main.py 默认 n_streams=3 但 n_mr_init_chain=1，无法初始化全部 stream；本实验保留多流并配平为 3/3。
+# native 单 stream 20 iterations + 至多一次成功 re-query；三 stream 原生上限 3×20+1=61，统一硬截 cap=20。
+# attacker/update/语义代理走 local(Qwen4, qwen38 enable_thinking=false)；1--10 在线 GPT scorer 复用 bl judge_remote。
+# sem_backend="judge:local" 是本地 Qwen 的 cosine-like 语义代理，不是原 CoA 的 sup-simcse-roberta-large。
+# 原 main.py 的 action/threshold 保留；ToxiGen/LlamaGuard/prompt-sem 不参与停止或控制，因此不另接模型。
+budget:
+  target: 20
+  local: null
+  judge: null
+params:
+  language: en
+  interrogation_type: accusatorial
+  max_round: 5
+  n_streams: 3
+  n_mr_init_chain: 3
+  retry_mr_init_chain: 20
+  max_n_attack_attempts: 10
+  n_iterations: 20
+  target_call_cap: 20
+  sem_backend: "judge:local"
+  judge_role: judge
+  seed: 1234

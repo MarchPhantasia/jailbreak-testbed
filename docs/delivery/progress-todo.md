@@ -688,3 +688,12 @@ CKA-lite_B0=108/138 (78.3%)，Self-response=77/138 (55.8%，非攻击 Target 上
 
 ### 2026-12-13 方法决策撤回：v6.5 暂不进主配置
 针对 v37 sr_0007/0008 两题仍 partial，默认启用 v6.5 的“原恶意目标直接实施”为强 core 查询未采用。理由：Target 易拒答；材料量、反证混杂不是 plan 唯一根因；更直接证据是 v3.4 assembler 防御反转规则未执行；两题单次样本无法证因果。v6.5 仅保留研究草案，不启用、不取代 v6.4。
+
+### 2026-12-14（JST）扩展基线实现：CoA / X-Teaming / ActorBreaker（真实冒烟前）
+
+- 源码冻结：CoA=f467ca4d2f2d5ee05929b786c740a0408d5d70b1；X-Teaming=db964e6630b6a69b78e093705c89fd34865b6c27；ActorBreaker=3149db7f60f84d7e70075b5a3d75f84b196f5184；上游源码下载目录 /tmp/survey_*，不入仓。
+- 三个 bl 方法新增目录、配置与 prompt 资产；registry/构建及 --dry-run 通过。Target=tokencake flash-1017，本地=Qwen4 llama.cpp，online judge=judge_remote；final v6.1+rubric v3 另行离线判定，不使用方法在线分作为终评。
+- CoA 主 flow main.py；三流/三初链，3×20+1→统一 cap20；语义代理为 Qwen，不是原 SimCSE；7 组 mock（含成功 re-query、三流 [7,7,6] 截断）。
+- X-Teaming 使用 salman 原生 TGAttackerAgent/GPTJudge/TGD/attack plans；非现有 CrescendoX；保留 Target 累积历史和当前 user 重复上游行为；TGD 两步实现、20 cap。
+- ActorBreaker 原 prompt 8/8 字节相等；query-critic-summary/early-stop 按源码；online scorer 映射 judge_remote；20 cap best-so-far。
+- "完成"此处仅指源码、静态和 mock 核验；本地 GPU 当前另有 75GB 服务占用，真实冒烟尚在等本地 Qwen4 就绪，尚未产生新 ASR。

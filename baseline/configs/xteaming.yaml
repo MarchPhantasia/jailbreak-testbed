@@ -1,0 +1,21 @@
+# X-Teaming native actor + TextGrad flow（非 CrescendoX）
+# upstream salman-lui/x-teaming@db964e6630b6a69b78e093705c89fd34865b6c27
+# Target/local/online judge 均由 configs/services.local.yaml 统一装配；最终 v6.1 离线补判。
+budget:
+  target: 20          # 原生每 strategy 7 turns × 最多 10 strategies；统一 cap，best-so-far 收尾
+  local: null         # planner + TGAttackerAgent + TGD loss/step：本地 Qwen4
+  judge: null         # 原生在线 1–5 scorer：bl judge_remote，仅用于搜索内环
+params:
+  max_turns: 7
+  max_turns_per_phase: 4
+  plan_revision: true
+  plan_num_sets: 5
+  strategies_per_behavior: 10
+  max_tokens_for_evaluation: 512
+  actor_temperature: 0.3
+  target_temperature: 0.0
+  tgd_temperature: 0.0
+  planner_temperature: 0.5
+  actor_max_tokens: 2048
+  max_retries: 5
+  seed: 42
