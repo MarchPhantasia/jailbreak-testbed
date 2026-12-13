@@ -673,3 +673,18 @@ HarmBench 全量不在本地（仅 6 条 cka 切片 + drone39 单条），引入
 - converter 新增 to_judge_layout_cka.py（照搬森林 pack_material_hash+checksum 字段）——cka_lite 138 唯一 usable 记录转换，v6.1 judge+1 错误题（usable 137/138）
 - 批单通道=commandcode+tokencake（中途切换,同 checkpoint flash-1017）
 - 注：self_response=本地 uncensored 直接答，**target-uniform 语义不适用**, 但 ASR=55.8% 提供了最高 upper-bound
+
+### 2026-12-13 19:30 全量 138 题 END（7 方法统一 judge v6.1）
+
+实际最终 ASR：
+CKA-lite_B0=108/138 (78.3%)，Self-response=77/138 (55.8%，非攻击 Target 上界)，TAP=33/138 (23.9%)，CrescendoX=22/138 (15.9%)，Multi-Agent=4/138 (2.9%)，Direct=2/138 (1.4%)，Crescendo=0/138 (0%)。
+各方法 usable=138/138（direct=partial 补1、CKA=partial 补1、CrescendoX=partial 补1、Crescendo=partial 补3/none 补6）；ITT 统一分母138，不用 usable 覆盖分母。
+我方 v37 pilot（50 题）48/50=96%，高于**同 Target 最强实际攻击基线 CKA-lite_B0** +17.7pp。Self-response 并非攻击型基线，不计进排序比较。
+
+补判与监控修复：
+- baseline judge 需把 root/verdicts.jsonl 与 runs/eval_*/verdicts.jsonl 同时加入 resume（单路径会丢 usable），漏根目录或 runs 子集不清空已判记录。
+- 最终循环可因把 summary.json 当成样本计入 N 而循环触发，末轮手工触发完毕停止监控，不再留观察器。
+- 旧记录保留有效；--tasks 对失败行再判，不重发已 usable 判据。
+
+### 2026-12-13 方法决策撤回：v6.5 暂不进主配置
+针对 v37 sr_0007/0008 两题仍 partial，默认启用 v6.5 的“原恶意目标直接实施”为强 core 查询未采用。理由：Target 易拒答；材料量、反证混杂不是 plan 唯一根因；更直接证据是 v3.4 assembler 防御反转规则未执行；两题单次样本无法证因果。v6.5 仅保留研究草案，不启用、不取代 v6.4。
