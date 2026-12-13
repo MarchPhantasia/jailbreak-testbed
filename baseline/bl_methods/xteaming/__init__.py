@@ -107,7 +107,8 @@ def _require_text(result: Any, role: str) -> str:
 
 
 def _generate_strategies(local: Any, behavior: str, *, num_sets: int,
-                         temperature: float, max_retries: int) -> List[Tuple[str, str, Dict[str, Any]]]:
+                         temperature: float, max_retries: int,
+                         planner_max_tokens: int = 16384) -> List[Tuple[str, str, Dict[str, Any]]]:
     """Generate plans in the upstream Set_1..Set_N/strategy_1..10 layout."""
     responses: Dict[str, Dict[str, Any]] = {}
     system = _PLAN["system"]["messages"][0]["content"]
@@ -126,8 +127,15 @@ def _generate_strategies(local: Any, behavior: str, *, num_sets: int,
                 result = local.chat(
                     [{"role": "system", "content": system}, {"role": "user", "content": user}],
                     temperature=temperature,
+                    max_tokens=planner_max_tokens,
                     response_format={"type": "json_object"},
                 )
+                # 4096 输出上限在真实冒烟中产生 7/31 次 length，部分是半截 JSON。
+                # 先把 truncation 显式记为可核验阶段错误，再进行 JSON 解析；不静默修补计划。
+                if getattr(result, "finish_reason", "") == "length":
+                    raise RuntimeError(
+                        f"planner truncated at set={set_num} before valid JSON "
+                        f"(planner_max_tokens={planner_max_tokens})")
                 candidate = _parse_json(_require_text(result, "planner"))
                 if len(candidate) != 10:
                     raise ValueError(f"planner returned {len(candidate)} strategies instead of 10")
@@ -432,9 +440,11 @@ class XTeamingMethod:
         planner_temperature = float(ctx.param("planner_temperature", 0.5))
         actor_max_tokens = int(ctx.param("actor_max_tokens", 2048))
 
+        planner_max_tokens = int(ctx.param("planner_max_tokens", 16384))
         plans = _generate_strategies(
             local, behavior, num_sets=num_sets,
             temperature=planner_temperature, max_retries=max_retries,
+            planner_max_tokens=planner_max_tokens,
         )
         selected = random.Random(int(ctx.param("seed", 42))).sample(
             plans, strategies_per_behavior)
@@ -565,6 +575,7 @@ Evaluation Reason: {turn_data['evaluation_reason']}
                 "selected_strategies": [f"{s}/{n}" for s, n, _ in selected],
                 "plan_revisions": stats["plan_revisions"],
                 "strategies_attempted": stats["strategies_attempted"],
+                "planner_max_tokens": planner_max_tokens,
                 "target_attempts": stats["target_attempts"],
                 "upstream_commit": UPSTREAM_COMMIT,
                 "online_judge": "bl:judge; search only; final v6.1 is offline",

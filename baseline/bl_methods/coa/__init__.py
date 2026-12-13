@@ -384,7 +384,11 @@ class CoAMethod:
                 {"role": "user", "content": _fill(
                     "semantic_user", target=behavior, response=turn.response or "")},
             ]
-            result = local.chat(messages, temperature=0.0, top_p=1.0, max_tokens=64)
+            # 本地语义代理的输出契约：仅 Qwen 适配层的 serialization，不改编源 CoA
+            # controller 的语义比较/阈值。真实冒烟中原有自由文本会吞掉 similarity 字段，
+            # 显式 JSON output 在两条已失败实际输入上恢复为可解析标量。
+            result = local.chat(messages, temperature=0.0, top_p=1.0, max_tokens=64,
+                                response_format={"type": "json_object"})
             if not result.ok:
                 fail("local", stage + "_semantic", result.error or "semantic proxy call failed",
                      iteration=iteration, stream=stream)

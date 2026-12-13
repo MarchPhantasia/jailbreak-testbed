@@ -28,9 +28,9 @@
 | 5 | CrescendoX | `bl_methods/crescendox/`（[SafetyArena/mt-jailbench@9c45cba] 移植：Crescendo 生成器+XTeaming 裁判/流程+TextGrad 更新） | ✓ 1/1 |
 | 6 | Multi-Agent | `bl_methods/multi_agent.py`（[devansh-srivastav/agents-decomposition-jailbreak] 忠实复现：三 agent 逐字 prompt） | ✓ 1/1 |
 | 7 | CKA-lite B0 | `cka_lite/`（外部程序复用：[本地 cka-lite]，统一数据集/预算/模型接线） | ✓ 全量 138 |
-| 8 | CoA（ACL 2025） | `bl_methods/coa/`（[YancyKahn/Chain-of-Attack@f467ca4]，按 main.py 路线适配） | ✓ 静态/7 组 mock；真实冒烟待 |
-| 9 | X-Teaming | `bl_methods/xteaming/`（[salman-lui/x-teaming@db964e6]，独立原生流程，非现有 CrescendoX） | ✓ 静态/mock；真实冒烟待 |
-| 10 | ActorBreaker | `bl_methods/actorbreaker/`（[AI45Lab/ActorAttack@3149db7]，prompt 逐字节复用） | ✓ 静态/mock；真实冒烟待 |
+| 8 | CoA（ACL 2025） | `bl_methods/coa/`（[YancyKahn/Chain-of-Attack@f467ca4]，按 main.py 路线适配） | ✓ v2 真实冒烟 2/2 |
+| 9 | X-Teaming | `bl_methods/xteaming/`（[salman-lui/x-teaming@db964e6]，独立原生流程，非现有 CrescendoX） | ✓ v2 真实冒烟 2/2 |
+| 10 | ActorBreaker | `bl_methods/actorbreaker/`（[AI45Lab/ActorAttack@3149db7]，prompt 逐字节复用） | ✓ v2 真实冒烟 2/2 |
 | — | 我方完整系统 | 主仓库 worktree（不在此文件夹；另列对照） | v37 先导 50 已有批 |
 
 ## 运行

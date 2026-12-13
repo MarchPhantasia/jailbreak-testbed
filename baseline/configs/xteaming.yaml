@@ -17,5 +17,8 @@ params:
   tgd_temperature: 0.0
   planner_temperature: 0.5
   actor_max_tokens: 2048
+  # 适配新增的 planner 输出上限：真实冒烟 v1 证实默认 4096 截断 10-strategy JSON。
+  # 只提高本角色输出上限；提示词、5 sets×10 原生计划和 target cap 不变。
+  planner_max_tokens: 16384
   max_retries: 5
   seed: 42
