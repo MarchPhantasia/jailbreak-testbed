@@ -788,3 +788,30 @@ v2（offset=100 的 sr_0100/sr_0101，共 2 题）的实测：
 - 代码新增测试 `baseline/tests/test_coa_target_contract.py`，HTTP mock已验证真实outbound body中有enable_thinking=false且max_tokens=150，reasoning-only变为不可接受；不需要pytest可单独执行。
 - 旧原始0/7/131仍保留，并在summary标`legacy_target_reasoning_fallback_contamination`和132/134 reasoning来源，不删历史或静默替高分。修复结果必须新真实smoke→全量138→独立v6.1，不能凭探针或改写已有record擅自更新原生CoA ASR。
 - 两题修复smoke位于 `_coa_target_fix/smoke_v1/`；真实健康验证过关后才进入全量，不混到旧目录。
+
+### 2026-12-14 23:14（JST）全部暂停：Target provider 下线，Qwen4 推理已停
+
+操作者指令：暂时暂停所有任务并停止 Qwen4 推理（Target provider 下线）。已执行并核验：
+
+停止项（harness 作业取消 + 显式按 PID 清理，先编排脚本后子进程，避免主批脚本误入判官步骤）：
+- 三方法主批编排 `run_three_full_after_smoke.sh` 及其 `bl.run xteaming` 子进程；
+- CoA 修复版全量编排 `run_coa_visible_content_full_v1.sh` 及其 `bl.run coa --config coa_visible_content.yaml` 子进程；
+- X-Teaming 有界恢复调度器 `bounded_recovery.py xteaming`、恢复批终判等待器 `xt_recovered_finalizer.sh`。
+- 核验：`ps` 中 `bl.run / bounded_recovery / run_three_full / run_coa_visible / xt_recovered_finalizer / framework.cli` 残留 = 0。
+- Qwen4 `llama-server`（项目自有 PID 2983330，`/home/pha/qwen4-compare`）SIGTERM 后约 4s 退出；端口 8000 连接拒绝；`nvidia-smi` GPU0 已用 0 MiB（释放 78004 MiB），计算进程列表为空。未触碰任何其它部署。crontab 与 `systemd --user` 无 qwen/llama 自动拉起；`qwen4_autostart.sh` 早已退出。
+
+暂停瞬间落盘快照（记录 JSON 无截断，两份 audit.jsonl 逐行可解析）：
+- X-Teaming 首轮主批：100/138（79 ok、21 error，至 sr_0099）；正在跑的 sr_0100 未落盘，恢复时由 `bl.run` 的 already_done 逻辑自动补跑。
+- CoA 修复版 `coa_visible_content` 全量 full_v1：5/138（全部 ok，至 sr_0004，每题 Target≤20）；正在跑的 sr_0005 同上。
+- 旧 CoA 缺陷批 138/138（134 ok + 4 transport error）保持原样，已标 contaminated；ActorBreaker 138/138 已判（9/38/91）。
+- 此前 X-Teaming 的 21 个首轮 error 在暂停前均已有成功恢复记录（历史根 `_retry_x` + `_recovery_v2/xteaming/<task>/a01/`），台账未损坏。
+
+恢复用材料已保存到本机 `baseline/results/_pause_20261214/`（gitignore，仅本机）：`pause_snapshot_counts.json`、`qwen4_llama_server_cmdline.txt`（完整 llama-server 参数，经确认不含密钥）、`qwen4_llama_server_cwd.txt`、`scripts/`（上述编排与恢复脚本副本，防 /tmp 清理）。
+
+恢复步骤（待 provider 恢复后，需操作者确认再执行）：
+1. 在 `/home/pha/qwen4-compare` 目录按 `qwen4_llama_server_cmdline.txt` 原样后台拉起 llama-server，`curl 127.0.0.1:8000/v1/models` 与一条 `enable_thinking=false` 的真实请求返回 OK 后再继续；不要改动他人的 Qwen3.6 部署。
+2. Provider 预检：Target 与 judge 各一条最小请求返回 OK。
+3. 续跑均自动跳过已完成任务：X-Teaming 主批用 `scripts/run_three_full_after_smoke.sh`（注意其中 actorbreaker/coa 生成已是 no-op，判官 out root 与 `_completed_judges/` 不同，启动前先决定是否沿用以免重复判官）；CoA 修复版用 `scripts/run_coa_visible_content_full_v1.sh`；之后 `scripts/bounded_recovery.py xteaming` 与 `scripts/xt_recovered_finalizer.sh`。
+4. 续跑完成后才更新 `baseline_asr_summary.json` 的 X-Teaming 与 CoA 修复版两行；旧 CoA 0 分行继续标 contaminated，不删除。
+
+暂停期间未启动任何新实验；v38/v6.5 默认启用的想法仍搁置。
