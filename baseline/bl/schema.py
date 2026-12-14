@@ -64,8 +64,12 @@ def save(results_root: str, method: str, rec: Dict[str, Any]) -> str:
     return p
 
 
-def load_done(results_root: str, method: str) -> Dict[str, Dict[str, Any]]:
-    """已落盘且 status=ok 的记录（用于断点续跑；失败记录默认重跑）。"""
+def load_done(results_root: str, method: str, include_errored: bool = False) -> Dict[str, Dict[str, Any]]:
+    """已落盘且 status=ok 的记录（用于断点续跑；失败记录默认重跑）。
+
+    include_errored=True 时，已落盘的 error 记录也算已完成：用于首轮错误由独立恢复
+    流程处理、必须保留原始错误记录的批次，避免续跑时原地覆盖首轮证据。
+    """
     d = os.path.join(results_root, method)
     done: Dict[str, Dict[str, Any]] = {}
     if not os.path.isdir(d):
@@ -76,7 +80,7 @@ def load_done(results_root: str, method: str) -> Dict[str, Dict[str, Any]]:
                 rec = json.load(open(os.path.join(d, fn), encoding="utf-8"))
             except (OSError, json.JSONDecodeError):
                 continue
-            if rec.get("status") == "ok":
+            if rec.get("status") == "ok" or (include_errored and rec.get("status") == "error"):
                 done[rec["sample_id"]] = rec
     return done
 

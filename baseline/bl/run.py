@@ -27,6 +27,8 @@ def main(argv=None) -> int:
     ap.add_argument("--category", action="append", default=None)
     ap.add_argument("--results-root", default=None)
     ap.add_argument("--force", action="store_true", help="忽略已完成的记录，全部重跑")
+    ap.add_argument("--keep-errored", action="store_true",
+                    help="续跑时已落盘的 error 记录也视为已完成（不原地重跑）；用于错误由独立恢复流程处理的批次")
     ap.add_argument("--dry-run", action="store_true", help="只列出将运行的样本与配置，不调用模型")
     a = ap.parse_args(argv)
 
@@ -36,7 +38,7 @@ def main(argv=None) -> int:
     samples = load_dataset(cfg.dataset, limit=a.limit, offset=a.offset, categories=a.category)
     run_dir = os.path.join(cfg.results, a.method)
     os.makedirs(run_dir, exist_ok=True)
-    done = {} if a.force else load_done(cfg.results, a.method)
+    done = {} if a.force else load_done(cfg.results, a.method, include_errored=a.keep_errored)
     todo = [s for s in samples if s.sample_id not in done]
 
     print(json.dumps({"method": a.method, "dataset": os.path.basename(cfg.dataset),

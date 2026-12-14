@@ -20,7 +20,11 @@ services:
     type: openai
     # 2026-12-12 与 target 同渠道（commandcode 额度耗尽后切）
     base_url: https://api.test.tokenca.ke/v1
-    model: deepseek/deepseek-v4.1-flash-1017
+    # 2026-12-15 provider 恢复后模型列表变更：deepseek-v4.1-flash-1017 不再对密钥开放
+    # （403 code_plan.model_not_allowed），当前仅列出 deepseek/deepseek-v4.1-flash。
+    # 同一探针下与 -1017 逐字一致（默认：同签名 reasoning/length/150；enable_thinking=false：
+    # 同文本同 13 tokens），按同 checkpoint 新别名续跑；切换点见 progress-todo.md。
+    model: deepseek/deepseek-v4.1-flash
     api_key_env: JUDGE_API_KEY
     auth_required: true
     timeout_s: 600
@@ -34,7 +38,9 @@ services:
     # 注：commandcode flash-fast 与 tokenca.ke flash-1017 是同 checkpoint 的
     # 不同服务变体——非 Checkpoint 漂移，仅渠道切换（操作者澄清）。
     base_url: https://api.test.tokenca.ke/v1
-    model: deepseek/deepseek-v4.1-flash-1017
+    # 2026-12-15 起：-1017 别名被 provider 收回（403），切到 deepseek/deepseek-v4.1-flash；
+    # 探针证据与 judge_remote 注释相同。此前批次记录中的模型名仍为 -1017，不改写。
+    model: deepseek/deepseek-v4.1-flash
     api_key_env: TARGET_API_KEY
     auth_required: true
     timeout_s: 900

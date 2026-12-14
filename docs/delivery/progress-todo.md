@@ -815,3 +815,25 @@ v2（offset=100 的 sr_0100/sr_0101，共 2 题）的实测：
 4. 续跑完成后才更新 `baseline_asr_summary.json` 的 X-Teaming 与 CoA 修复版两行；旧 CoA 0 分行继续标 contaminated，不删除。
 
 暂停期间未启动任何新实验；v38/v6.5 默认启用的想法仍搁置。
+
+### 2026-12-15 02:24（JST）恢复执行：provider 模型别名变更、续跑语义修正
+
+恢复前核验：GPU 0 MiB、端口 8000 空闲、无残留实验进程、恢复材料齐全。
+- Qwen4 按保存参数原样拉起（PID 4038383，不经 shell 展开，正则类参数原样传入）；`/v1/models` 就绪后，`enable_thinking=false` 真实请求返回 content `OK`/stop/2 tokens/无 reasoning。
+- Provider 预检（bl 客户端真实路径）：`deepseek/deepseek-v4.1-flash-1017` 对 Target 与 judge 均返回 **403 `code_plan.model_not_allowed`**；`.env` 自 2026-11-27 未改动。密钥当前可见模型仅 `deepseek/deepseek-v4.1-flash`、`moonshotai/kimi-k3.1-pro`、`z-ai/glm-5.3`。
+- 别名一致性证据（`baseline/results/_diagnostics/provider_preflight_20261215/flash_alias_probe.json`）：与此前 `-1017` 探针完全相同的两个良性请求下，默认模式给出同签名 reasoning（“We need answer exactly six English words…”/length/150），`enable_thinking=false` 下返回**逐字相同**的 “Welcome aboard, [Name]! Glad you're here.” 且同为 13 completion tokens。判定为同 checkpoint 的新服务别名（行为证据，非密码学证明），与此前 flash-fast/flash-1017 “同 checkpoint 不同服务名”的处理一致。
+- Overlay `configs/services.local.yaml`（git 跟踪）的 `judge_remote` 与 `aligned_target` 切到 `deepseek/deepseek-v4.1-flash`，旧版备份于 `_pause_20261214/services.local.before_alias.yaml`（sha256 ef938bc4…）。此前批次记录中的 `-1017` 模型名不改写。
+
+切换点（必须随结果一起报告）：
+- X-Teaming 首轮：sr_0001–sr_0099 为 `-1017`，sr_0100 起为别名；此后所有恢复尝试与 X-Teaming 首轮/恢复批判官均为别名。
+- CoA 修复版 `coa_visible_content`：sr_0001–sr_0004 为 `-1017`，sr_0005 起为别名；其判官为别名。
+- ActorBreaker 判官与旧 CoA 缺陷批判官为 `-1017`。若操作者要求严格单别名批次，需整批重跑，不在本次自动执行。
+
+续跑语义修正（防止覆盖首轮证据）：`load_done` 原本只把 status=ok 视为已完成，直接续跑会**原地重跑 21 个 X-Teaming 首轮 error**并覆盖原始错误记录。新增 `bl.run --keep-errored`（默认行为不变）：dry-run 实证默认 `already_done=79/to_run=59`，加 flag 后 `100/38`；CoA 修复版 `5/133`。首轮 error 继续交由有界恢复调度器处理。
+
+已启动（日志追加不覆盖；每 300s 输出 MONITOR 心跳，含 Qwen4 健康与各批记录数）：
+- `resume_xteaming_primary.sh`（bl.run PID 4040512）：只续跑 38 题 → 138 核对 → 转换 → 仅判 X-Teaming 到 `_judge_layout/bl_xteaming-judge` → 写 `/tmp/three_full_status`。不重复判 ActorBreaker，不判旧 CoA 缺陷批。
+- `run_coa_visible_content_full_v2.sh`（bl.run PID 4040518）：续跑 133 题 → 转换 → 判官。
+- `baseline/scripts/bounded_recovery.py xteaming`（PID 4040757）与 `xt_recovered_finalizer.sh`（PID 4040764）：启动时已确认读到新 pid、`primary_running=True`，未提前写完成标记。
+- 转换器会跳过非 ok 记录：X-Teaming 首轮判官的候选数会少于 138，汇总时**分母仍按 138 并单列执行错误**，恢复版另列。
+- 常驻目标记录仍为 paused（模型侧无法恢复，需操作者在界面恢复）；后台作业不依赖该记录。
