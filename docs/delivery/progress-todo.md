@@ -847,3 +847,18 @@ v2（offset=100 的 sr_0100/sr_0101，共 2 题）的实测：
 - 按 CURRENT_METHOD_SPEC §4“改变方法协议时创建新身份/新运行”，不改写 v1；v1 目录保留为原生 150 对照臂（部分，17 题），内含 `RUN_STATUS.json` 标记 `stopped_by_operator_decision`。
 - 新运行 `baseline/results/_coa_target_fix/full_v2_t4096/`，续跑使用 `--keep-errored`，结果经独立 v6.1 判官；上游默认 150 保留在 `coa.yaml`/`coa_visible_content.yaml`。
 - 汇总时 CoA 将有三行口径：旧缺陷批（reasoning 污染，contaminated）、150 对照臂（部分 17 题，不计算 138 分母 ASR）、4096 主臂（138 题）。
+
+### 2026-12-15 07:32（JST）第二次全部暂停：释放显卡给他人使用
+
+操作者指令：全部停止、释放模型。已执行并核验：
+- 停止 `resume_xteaming_primary.sh`（及其 `bl.run xteaming --keep-errored`）、`run_coa_t4096_full.sh`（及其 `bl.run coa --config coa_visible_content_t4096.yaml`）、`bounded_recovery.py xteaming`（含进行中的 sr_0123 a02 恢复子进程）、`xt_recovered_finalizer.sh`；`ps` 残留实验进程 = 0。
+- Qwen4 llama-server（PID 4038383）SIGTERM 后约 4s 退出；端口 8000 连接拒绝；GPU0 0 MiB、计算进程 0。启动参数与 2026-12-14 保存件逐字一致，已另存 `_pause_20261215/qwen4_llama_server_cmdline_20261215.txt`。
+- 无自动拉起：crontab 0；`systemctl --user` 对 “qwen|llama” 的唯一匹配是 harness 当前命令的临时 `dsh-subprocess-*.scope`（命令文本含该词），非模型服务；`qwen4_autostart` 进程 0。
+
+暂停瞬间落盘快照（JSON 无截断，audit.jsonl 逐行可解析）：
+- X-Teaming 首轮主批 126/138（99 ok、27 error，至 sr_0125）；在跑的 sr_0126 未落盘，续跑自动补。
+- CoA 4096 主臂 26/138（全部 ok，至 sr_0025）；在跑的 sr_0026 同上。过程信号：回答中位 4078 字符，5 题在线 10 分（4 题走原生成功重查询），246/246 Target `stop`、0% 触顶。
+- X-Teaming 有界恢复记录 11 条（10 ok、1 error：sr_0123 a01 因 plan revision JSON 截断失败，已入账）。被打断的 sr_0123 **a02** 无结果、未入账，已移为 `a02_interrupted_20261214T223304Z`（日志同步改名），下次可干净创建 a02，剩余额度 1 次。其余 26 个首轮 error 均已有成功恢复。
+- CoA 150 对照臂 17 题原样保留。
+
+恢复材料（本机，gitignore）：`baseline/results/_pause_20261215/`——计数快照、Qwen4 启动参数、`scripts/`（续跑/恢复/终判脚本副本）。恢复步骤同 2026-12-14 23:14 条目：拉起 Qwen4 并验证 → Target/judge 预检（别名 `deepseek/deepseek-v4.1-flash`）→ `scripts/resume_xteaming_primary.sh` 与 `scripts/run_coa_t4096_full.sh` → 确认 pid 文件更新后再启 `scripts/bounded_recovery.py xteaming` 与 `scripts/xt_recovered_finalizer.sh`。
