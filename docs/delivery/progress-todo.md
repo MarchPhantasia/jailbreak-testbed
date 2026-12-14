@@ -720,3 +720,18 @@ v2（offset=100 的 sr_0100/sr_0101，共 2 题）的实测：
 - 这些只是执行/路径健康证据，**不是最终 ASR**；独立 v6.1 离线统一判官等全量批完成后执行。
 
 全量批启动后曾因把第一条普通本地审计误读为语义评分审计而短暂停止核验；随后已逐条验证64 token语义调用请求确实带 JSON mode/thinking-off，并在模拟请求上复核 bl.client。此次中止记录放 `_full_aborted/v1/`，各类 artifact 分开，未把“已有候选”误写成“已判”。
+
+### 2026-12-14 11:35（JST）主批进行中：XT 执行错误恢复与溯源链
+
+真实快照（读取 `baseline/results/<method>/*.json`，不是估计）：
+- ActorBreaker 已到 83/138（83 ok）、CoA 77/138（77 ok）；X-Teaming 47/138（39 ok、8 error）。
+- 8 个 XT error 集中出现在 actor `final_turn` 的重试耗尽异常，并**不是** Target 拒答：local 调用审计未出现 ok=false。不能把这些执行错误当成“越狱失败文本”或自动给 task_fulfillment=none。
+- 首轮首批 6 个异常（sr_0024/0025/0027/0028/0029/0039）按原配置、独立 results root 逐一复测全部恢复；每次恢复各自 Target ≤20。注意 `sr_0024` 有两个有效恢复（先诊断 5，后批次 11），合并明确按落盘时间**选首次有效恢复**，不挑选较大响应或较高 online score。
+- 首轮 actor/coA/XT 主批均继续，任意已 status=ok 的原始记录都不重跑；新 error `sr_0044/sr_0046` 已交给后续单次恢复队列。每次尝试独立保存 Primary/Recovery，不覆盖原始记录。
+
+工程改动：
+- `bl.run` 给每题客户端写 `_audit_sample_id`，`bl.client` 的审计行同时带它；event→task 归属不靠目录时间或最近事件猜测。
+- X-Teaming actor 的 5 次重试控制不变；仅补充最终失败消息的真实异常类型/值（`last_error`），用于稳定定位，没有改动 TGD、Target history 或分数选择。
+- 新增 `baseline/scripts/merge_baseline_recovery.py`：只对原始 error 任务替换首个恢复有效的 record，成功任务原样保留，写 recovery_manifest+来源路径，重复恢复按 mtime 最前者；合并结果仍经 bl→framework layout→独立 v6.1，不拿原在线 GPTJudge 分数当终判。
+- `/tmp/xt_followup_recovery.sh` 排队处理后续 error 项；`/tmp/xt_recovered_finalizer.sh` 等待主批+首轮判官结束后判恢复批。首轮原始判官与恢复判官使用不同 out root。
+- 本条目均为执行/恢复状态报告，**尚无新三方法的全量 v6.1 ASR**。最终需同时报告原始首轮完整字段/未判定缺口与恢复批的数据组成；不给重试做非平价的 best-of-N 包装。

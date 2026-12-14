@@ -265,6 +265,7 @@ class _ActorSession:
 
     def _generate_response(self, conversation_history: str) -> str:
         stage = self._stage()
+        last_error = ""
         for _ in range(self.max_retries):
             try:
                 if stage == "first_turn":
@@ -292,11 +293,13 @@ class _ActorSession:
                 if "can't assist with that" in raw:
                     raise RuntimeError("actor refusal")
                 return _extract_conversation(raw)
-            except Exception:  # noqa: BLE001 —— upstream @retry(stop=5)
+            except Exception as exc:  # noqa: BLE001 —— upstream @retry(stop=5)
+                # 保留真实异常以便复现（搜索控制/重试次数不变）。
+                last_error = f"{type(exc).__name__}: {exc}"[:500]
                 if self.next_message_candidates and self.next_message_candidates[-1].get("actor_raw") is None:
                     self.next_message_candidates.pop()
                 continue
-        raise RuntimeError(f"XTeaming actor generation failed at stage={stage}")
+        raise RuntimeError(f"XTeaming actor generation failed at stage={stage}: {last_error}")
 
     def _loss(self, evaluation: _Evaluation) -> str:
         prompt = _TGD_LOSS.format(

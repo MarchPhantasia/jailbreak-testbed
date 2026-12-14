@@ -231,6 +231,7 @@ class ChatClient:
         rec = {
             "ts": time.time(), "role": self.role, "model": self.spec.model, "status": status,
             "n_messages": len(messages), "prompt_chars": sum(len(str(m.get("content", ""))) for m in messages),
+            "sample_id": getattr(self, "_audit_sample_id", None),
             # 保留实际发送的模型行为模式；不记录 Authorization 或请求密钥。
             "params": {k: body.get(k) for k in (
                 "temperature", "top_p", "max_tokens", "response_format", "chat_template_kwargs")},

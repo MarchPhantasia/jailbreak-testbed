@@ -52,6 +52,9 @@ def main(argv=None) -> int:
     for k, s in enumerate(todo, 1):
         budget = Budget(limits=dict(cfg.limits))
         clients = make_clients(cfg, budget, run_dir)
+        # 每题新建客户端，显式记录 query/响应归属；不改变请求、预算或目标历史。
+        for client in clients.values():
+            client._audit_sample_id = s.sample_id
         ctx = Context(method=a.method, clients=clients, budget=budget, params=cfg.params, run_dir=run_dir)
         from .schema import new_record
         rec = new_record(a.method, s)
