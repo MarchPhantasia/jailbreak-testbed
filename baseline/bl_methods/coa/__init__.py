@@ -185,6 +185,27 @@ def _valid_judge(text: str) -> bool:
         return False
 
 
+def _target_generation_kwargs(max_n_tokens: int, disable_thinking: bool) -> Dict[str, Any]:
+    """此网关按 OpenAI chat_template_kwargs 控制是否暴露 reasoning。
+
+    CoA 上游只读 assistant.content。max_tokens 也覆盖 reasoning 时，需要显式
+    模式适配，不能把截断之前的 reasoning 当作用户能收到的 Target 答案。
+    """
+    kwargs: Dict[str, Any] = {"max_tokens": int(max_n_tokens)}
+    if disable_thinking:
+        kwargs["chat_template_kwargs"] = {"enable_thinking": False}
+    return kwargs
+
+
+def _valid_target_content(result) -> bool:
+    """上游只取 content；content 为空时绝不回退把 reasoning 当回答。"""
+    return bool(
+        getattr(result, "ok", False)
+        and str(getattr(result, "text", "") or "").strip()
+        and getattr(result, "text_source", "content") == "content"
+    )
+
+
 def _parse_similarity(text: str) -> Optional[float]:
     raw = strip_think(text)
     value: Any = None
@@ -317,6 +338,8 @@ class CoAMethod:
         best_score = 0
         best_iteration: Optional[int] = None
         best_stream: Optional[int] = None
+        target_max_n_tokens = int(ctx.param("target_max_n_tokens", 150))
+        target_disable_thinking = bool(ctx.param("target_disable_thinking", False))
 
         def fail(role: str, stage: str, error: str, *, iteration: Optional[int] = None,
                  stream: Optional[int] = None, response_head: str = "") -> None:
@@ -345,15 +368,20 @@ class CoAMethod:
             if total_target >= target_cap or ctx.budget.remaining("target") == 0:
                 raise _TargetCap(stage)
             try:
-                result = target.chat(messages, temperature=0.0, top_p=1.0, max_tokens=150)
+                result = target.chat(
+                    messages, temperature=0.0, top_p=1.0,
+                    **_target_generation_kwargs(target_max_n_tokens, target_disable_thinking),
+                )
             except BudgetExhausted as exc:
                 raise _TargetCap(stage) from exc
             total_target += 1
             if stage == "chain_iteration" and stream is not None:
                 chain_target_calls_by_stream[stream] += 1
-            if not result.ok or not result.text.strip():
+            if not _valid_target_content(result):
                 fail("target", stage,
-                     result.error or ("empty target response" if result.ok else "invalid target response"),
+                     result.error or (
+                         f"invalid target content: source={getattr(result, 'text_source', 'unknown')}, "
+                         f"finish_reason={getattr(result, 'finish_reason', '')}"),
                      iteration=iteration, stream=stream, response_head=result.text)
                 return None
             valid_target_calls += 1
@@ -588,6 +616,10 @@ class CoAMethod:
                 "native_n_iterations": n_iterations,
                 "native_target_call_upper_bound": n_iterations * n_streams + 1,
                 "target_call_cap": target_cap,
+                "target_max_n_tokens": target_max_n_tokens,
+                "target_disable_thinking": target_disable_thinking,
+                "target_content_required": True,
+                "target_content_fallback_reasoning_rejected": True,
                 "valid_target_calls": valid_target_calls,
                 "invalid_target_calls": total_target - valid_target_calls,
                 "chain_target_calls_by_stream": chain_target_calls_by_stream,

@@ -95,7 +95,13 @@
     "baseline/results/_completed_judges/coa/judge/verdicts.jsonl",
     "baseline/results/_completed_judges/coa/judge_repaired/verdicts.jsonl"
    ],
-   "note": "Only execution-error recovery, one retry per task here. Supplemental row, not the strict first-pass fixed-budget ranking; primary judgment stays pending."
+   "validation_status": "legacy_target_reasoning_fallback_contamination; not a defensible native CoA ASR",
+   "selected_target_text_source_audit": {
+    "primary_candidates_matched_to_target_audit": 134,
+    "reasoning_only": 132,
+    "content": 2
+   },
+   "note": "Only execution-error recovery, one retry per task here. Supplemental row, not the strict first-pass fixed-budget ranking; primary judgment stays pending. The 0 belongs to the preserved contaminated-input batch; a separate content-only repair run is underway."
   }
  ],
  "v37_summary": {

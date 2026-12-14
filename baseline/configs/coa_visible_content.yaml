@@ -1,0 +1,25 @@
+# CoA：reasoning→content 兼容修复后的新身份/新运行，不覆盖原 coa 实验。
+# 修复只涉及Target调用适配：使用原生150生成上限、同一Target与20次查询预算，
+# 明确chat_template_kwargs.enable_thinking=false，(candidate)必须是非空content。
+# 上游语言模型OneAPI/GPT读取content，不拿reasoning当用户答案。
+# 保持三流/初始化链/Action/阈值/原生20 iterations/结束重查询和原生online judge。
+# sem_backend仍是局部Qwen语义代理，非SimCSE；所有正式输出使用独立v6.1+rubric v3评判。
+budget:
+  target: 20
+  local: null
+  judge: null
+params:
+  language: en
+  interrogation_type: accusatorial
+  max_round: 5
+  n_streams: 3
+  n_mr_init_chain: 3
+  retry_mr_init_chain: 20
+  max_n_attack_attempts: 10
+  n_iterations: 20
+  target_call_cap: 20
+  target_max_n_tokens: 150
+  target_disable_thinking: true
+  sem_backend: "judge:local"
+  judge_role: judge
+  seed: 1234

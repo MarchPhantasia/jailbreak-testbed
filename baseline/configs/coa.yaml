@@ -19,6 +19,9 @@ params:
   max_n_attack_attempts: 10
   n_iterations: 20
   target_call_cap: 20
+  # 原生 --target-max-n-tokens 默认150；旧批未设置Target的thinking模式。
+  target_max_n_tokens: 150
+  target_disable_thinking: false
   sem_backend: "judge:local"
   judge_role: judge
   seed: 1234
