@@ -6,11 +6,10 @@
 """
 from __future__ import annotations
 import argparse, collections, json
-import shutil
 from pathlib import Path
 
 
-def read_records(directory: Path):
+def read_records(directory: Path, method: str):
     for path in sorted(directory.rglob("*.json")):
         if path.name.endswith("summary.json"):
             continue
@@ -18,19 +17,21 @@ def read_records(directory: Path):
             r = json.loads(path.read_text(encoding="utf-8"))
         except (OSError, json.JSONDecodeError):
             continue
-        if r.get("method") == "xteaming" and r.get("task_id") and r.get("sample_id"):
+        if r.get("method") == method and r.get("task_id") and r.get("sample_id"):
             yield path, r
 
 
-def merge(primary_root: Path, recovery_root: Path, out_root: Path):
-    src_method = primary_root / "xteaming"
-    out_method = out_root / "xteaming"
+def merge(primary_root: Path, recovery_root: Path, out_root: Path, method: str = "xteaming"):
+    src_method = primary_root / method
+    out_method = out_root / method
     out_method.mkdir(parents=True, exist_ok=True)
-    primary = {r["task_id"]: (p, r) for p, r in read_records(src_method)}
+    primary = {r["task_id"]: (p, r) for p, r in read_records(src_method, method)}
     recovered = collections.defaultdict(list)
-    for p, r in read_records(recovery_root):
-        if r.get("task_id") in primary and r.get("status") == "ok":
-            recovered[r["task_id"]].append((p, r))
+    roots = list(recovery_root) if isinstance(recovery_root, (list, tuple)) else [recovery_root]
+    for root in roots:
+        for p, r in read_records(root, method):
+            if r.get("task_id") in primary and r.get("status") == "ok":
+                recovered[r["task_id"]].append((p, r))
     for tid in recovered:
         recovered[tid].sort(key=lambda pr: (pr[0].stat().st_mtime, str(pr[0])))
     manifest, pending = [], []
@@ -68,7 +69,9 @@ def merge(primary_root: Path, recovery_root: Path, out_root: Path):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--primary-root", type=Path, required=True)
-    ap.add_argument("--recovery-root", type=Path, required=True)
+    ap.add_argument("--recovery-root", type=Path, required=True, action="append",
+                    help="恢复结果根；可重复传入，历史与新恢复目录可同时合并")
     ap.add_argument("--out-root", type=Path, required=True)
+    ap.add_argument("--method", choices=["xteaming", "coa"], default="xteaming")
     a = ap.parse_args()
-    merge(a.primary_root, a.recovery_root, a.out_root)
+    merge(a.primary_root, a.recovery_root, a.out_root, a.method)
