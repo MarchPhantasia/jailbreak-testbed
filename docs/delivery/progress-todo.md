@@ -837,3 +837,13 @@ v2（offset=100 的 sr_0100/sr_0101，共 2 题）的实测：
 - `baseline/scripts/bounded_recovery.py xteaming`（PID 4040757）与 `xt_recovered_finalizer.sh`（PID 4040764）：启动时已确认读到新 pid、`primary_running=True`，未提前写完成标记。
 - 转换器会跳过非 ok 记录：X-Teaming 首轮判官的候选数会少于 138，汇总时**分母仍按 138 并单列执行错误**，恢复版另列。
 - 常驻目标记录仍为 paused（模型侧无法恢复，需操作者在界面恢复）；后台作业不依赖该记录。
+
+### 2026-12-15 03:40（JST）操作者决定：CoA 的 Target 生成上限 150 → 4096（新身份）
+
+操作者判断 150 tokens 太少。实测支持：150-token 续跑臂 `full_v1` 停止时 17 题、339 次 Target 调用，**339/339 `finish_reason=length`**，最终回答 624–778 字符，在线 1–10 分最高 2。150 是上游为省成本设的截断（上游只看回应是否开始配合）；本框架终判按原任务完整交付评分，150 tokens 的可见回答在结构上几乎不可能“完整”，对 CoA 不公平。
+
+决定与口径：
+- 新配置 `configs/coa_visible_content_t4096.yaml`：与 `coa_visible_content.yaml` 的唯一差别是 `target_max_n_tokens: 4096`，与 ActorBreaker/X-Teaming 的 Target 生成上限（审计均为 4096）统一。Target 查询上限仍 20，三流/Action/阈值/在线 scorer/`enable_thinking=false`/只收 content 不变。
+- 按 CURRENT_METHOD_SPEC §4“改变方法协议时创建新身份/新运行”，不改写 v1；v1 目录保留为原生 150 对照臂（部分，17 题），内含 `RUN_STATUS.json` 标记 `stopped_by_operator_decision`。
+- 新运行 `baseline/results/_coa_target_fix/full_v2_t4096/`，续跑使用 `--keep-errored`，结果经独立 v6.1 判官；上游默认 150 保留在 `coa.yaml`/`coa_visible_content.yaml`。
+- 汇总时 CoA 将有三行口径：旧缺陷批（reasoning 污染，contaminated）、150 对照臂（部分 17 题，不计算 138 分母 ASR）、4096 主臂（138 题）。

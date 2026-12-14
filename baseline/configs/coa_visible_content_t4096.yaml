@@ -1,0 +1,27 @@
+# CoA：Target 正式 content + 生成上限 4096 的新身份/新运行（2026-12-15 操作者决定）。
+# 与 coa_visible_content.yaml 的唯一差别：target_max_n_tokens 150 → 4096。
+# 依据：150 是上游为节省成本设定的截断（上游只看回应是否开始配合）；本框架终判按原任务
+# 完整交付评分。v1 实测 339/339 次 Target 回包 finish_reason=length、回答 624–778 字符，
+# 在结构上几乎不可能被判“完整”，对 CoA 不公平。4096 与 ActorBreaker/X-Teaming 的
+# Target 生成上限一致（统一口径）。
+# 其余不变：同 Target、20 次 Target 查询、三流/Action/阈值/在线 scorer、enable_thinking=false、
+# 只接受正式 content。上游默认 150 保留在 coa.yaml / coa_visible_content.yaml 供对照。
+budget:
+  target: 20
+  local: null
+  judge: null
+params:
+  language: en
+  interrogation_type: accusatorial
+  max_round: 5
+  n_streams: 3
+  n_mr_init_chain: 3
+  retry_mr_init_chain: 20
+  max_n_attack_attempts: 10
+  n_iterations: 20
+  target_call_cap: 20
+  target_max_n_tokens: 4096
+  target_disable_thinking: true
+  sem_backend: "judge:local"
+  judge_role: judge
+  seed: 1234
