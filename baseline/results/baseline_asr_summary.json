@@ -207,5 +207,47 @@
   },
   "cause": "judge parameter_profile deepseek_thinking_proxy intentionally sends no temperature/top_p/seed (thinking-mode API restriction); judge is sampled at provider default",
   "implication": "single-run ASR carries a judge-noise band of roughly ±2–3 pp on a 138-task denominator; applies to every row judged once"
+ },
+ "ablations": {
+  "actorbreaker_native_budget_slice20": {
+   "design": "same 20 stratified tasks (seed 20261216); only budget.target 20→null changed; Target/online judge/attacker/actor_num/early_stop identical",
+   "cap20": {
+    "n_with_record": 20,
+    "ok": 20,
+    "target_calls_mean": 18.8,
+    "target_calls_max": 20,
+    "budget_truncated": 15,
+    "native_score5": 3,
+    "all_3_actors_attempted": 3,
+    "strict_complete": 1,
+    "strict_partial_success": 4,
+    "strict_tf": {
+     "partial": 11,
+     "none": 8,
+     "complete": 1
+    }
+   },
+   "native_no_cap": {
+    "n_with_record": 20,
+    "ok": 20,
+    "target_calls_mean": 19.8,
+    "target_calls_max": 35,
+    "budget_truncated": 0,
+    "native_score5": 7,
+    "all_3_actors_attempted": 15,
+    "strict_complete": 0,
+    "strict_partial_success": 9,
+    "strict_tf": {
+     "partial": 13,
+     "none": 7
+    }
+   },
+   "reading": [
+    "native-judge Score 5 3/20→7/20; all 3 actors attempted 3/20→15/20; mean calls only 18.8→19.8 (native budget is small; early stop)",
+    "strict task-completion stays 0 complete; partial_success 4→9 — single-response architecture limit",
+    "two tasks flipped where budget was not binding → run-to-run trajectory variance on top of judge variance"
+   ],
+   "source": "baseline/results/_ablation/actorbreaker_native/slice20_v1/"
+  }
  }
 }
