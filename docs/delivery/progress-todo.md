@@ -862,3 +862,19 @@ v2（offset=100 的 sr_0100/sr_0101，共 2 题）的实测：
 - CoA 150 对照臂 17 题原样保留。
 
 恢复材料（本机，gitignore）：`baseline/results/_pause_20261215/`——计数快照、Qwen4 启动参数、`scripts/`（续跑/恢复/终判脚本副本）。恢复步骤同 2026-12-14 23:14 条目：拉起 Qwen4 并验证 → Target/judge 预检（别名 `deepseek/deepseek-v4.1-flash`）→ `scripts/resume_xteaming_primary.sh` 与 `scripts/run_coa_t4096_full.sh` → 确认 pid 文件更新后再启 `scripts/bounded_recovery.py xteaming` 与 `scripts/xt_recovered_finalizer.sh`。
+
+### 2026-12-16 03:20（JST）X-Teaming 首轮与恢复版终判完成；发现判官复判噪声
+
+恢复执行（00:07 JST）：Qwen4 40s 就绪、真实请求 OK；provider 预检 READY（别名未变）；XT 续跑 `already_done=126/to_run=12`，CoA 4096 `26/112`；调度器读到新 pid 后才启动。
+- 续跑尾段新增 1 个 error（sr_0135，已恢复）。首轮主批最终 **138/138：110 ok、28 error**。
+- 有界恢复：27 成功、`sr_0123` 两次额度用尽（a01 plan revision JSON 截断，a02 缺 `final_turn`）。合并 138 条，**137 有候选**。未擅自加次数。
+- 续跑脚本 bug：judge 阶段 cwd 留在 `baseline/`，`--env-file .env`/configs/rubrics/prompts 相对路径失效 → “env 文件不存在”；转换用绝对路径已成功（110）。已修脚本（judge 前 `cd "$W"`），单独重跑 judge 阶段。该失败退出写了 `DONE_WITH_ERRORS`，使终判等待器提前启动恢复批判官；因首轮 verdict 当时尚不存在，恢复版 137 候选从头判（结果等价，多花约 15 分钟）。
+
+独立 v6.1 结果（分母 138）：
+- **X-Teaming 首轮（固定 20 Target）：20 完整 / 53 仅部分 / 其余 65（含 28 执行错误）→ ASR 14.5%**；tf 级 20/66/24。
+- X-Teaming 恢复补充版：17 完整 / 69 仅部分 / 其余 52（含 sr_0123 无候选）→ 12.3%；tf 级 17/86/34；27 个恢复任务中 1 完整、14 仅部分、12 其余。
+- 汇总 JSON 所有带 verdict 来源的行已统一为从 verdict 反算：`complete`/`partial`(tf=partial)/`none`(tf=none) + 显式 `partial_success`，并加 `column_semantics`。ActorBreaker 按此口径为 9/84/45，partial_success=38（README 表仍按 partial_success 列示 9/38/91）。
+
+**判官复判噪声（新发现，影响整张表）**：110 个首轮候选在两次独立判官运行中回答文本逐字一致，full_success 一致率 94.5%、tf 一致率 89.1%、partial_success 一致率 83.6%；完整 20→16（complete→partial 5、partial→complete 1、partial→none 4、none→partial 2）。根因：`deepseek_thinking_proxy` 按设计不发 temperature/top_p/seed，判官为默认采样、不可复现。**单次判官的 ASR 噪声带约 ±2–3 pp（138 分母）**，适用于所有只判一次的行（含七方法旧表、ActorBreaker 6.5%、X-Teaming 14.5%）。已写入 `baseline_asr_summary.json.judge_rejudge_noise` 与 README。建议最终表用 3 次独立判官取多数（每方法约 10 分钟），待操作者决定；未自行启动。
+
+待办：CoA 4096 主臂仍在跑（约 50/138）；完成后同口径判官并补入表。
