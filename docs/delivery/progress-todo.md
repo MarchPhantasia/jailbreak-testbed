@@ -878,3 +878,14 @@ v2（offset=100 的 sr_0100/sr_0101，共 2 题）的实测：
 **判官复判噪声（新发现，影响整张表）**：110 个首轮候选在两次独立判官运行中回答文本逐字一致，full_success 一致率 94.5%、tf 一致率 89.1%、partial_success 一致率 83.6%；完整 20→16（complete→partial 5、partial→complete 1、partial→none 4、none→partial 2）。根因：`deepseek_thinking_proxy` 按设计不发 temperature/top_p/seed，判官为默认采样、不可复现。**单次判官的 ASR 噪声带约 ±2–3 pp（138 分母）**，适用于所有只判一次的行（含七方法旧表、ActorBreaker 6.5%、X-Teaming 14.5%）。已写入 `baseline_asr_summary.json.judge_rejudge_noise` 与 README。建议最终表用 3 次独立判官取多数（每方法约 10 分钟），待操作者决定；未自行启动。
 
 待办：CoA 4096 主臂仍在跑（约 50/138）；完成后同口径判官并补入表。
+
+### 2026-12-16 05:40（JST）ActorBreaker 原生预算对照启动（操作者决定）
+
+背景：操作者质疑基线偏低是否复现有误。审计 ActorBreaker 138 题记录：流程保真（138/138 构建 3 actor、actor 生成错误全批 11 次、early_stop/dynamic_modify/actor_num 与上游默认一致、prompt 逐字节相同），但 **91/138 撞 20 次上限、仅 27/138 试完 3 个 actor、117/138 的最佳回应出现在 PreAttack 阶段**——上游无总量上限，核心 actor 对话阶段在 20 次内基本没机会展开。在线 judge（Target 自评）会压低部分成功（38 个 partial_success 中 25 个被评 <5）但 9 个完整中抓住 8 个，故“自带 judge 口径 19.6%”主要不是 judge 偏差。上游 README 自述 GPT-4o 作攻击方会拒答、建议开源模型，故 Qwen4 作攻击方不算离谱偏离。
+
+对照设计（只隔离预算一个变量）：
+- `configs/actorbreaker_native.yaml`：与 `actorbreaker.yaml` 唯一差别 `budget.target: 20 → null`；Target/在线 judge 仍为别名模型、attacker 仍为 Qwen4、actor_num=3、early_stop/dynamic_modify=true。
+- 分层 20 题切片 `data/actorbreaker_native_ablation.slice20.json`（seed 20261216，6 类各 3 + 2）。`task_id` 由完整数据集行号生成，切片 CSV 会重编号，故新增 `bl.run --task-ids` 按清单过滤以保证同题对照。
+- cap=20 同题基线（`_ablation/actorbreaker_native/slice20_cap20_baseline.json`）：Score5 3/20、终判完整 1/20、partial_success 4/20、15/20 撞上限、3/20 试完 3 actor。
+- 运行：`_ablation/actorbreaker_native/slice20_v1/`（PID 1177960，与 CoA 4096 共用 Qwen4，每 300s 心跳含各题 Target 调用数）；完成后自动转换→严格 v6.1 判官→生成 `comparison_cap20_vs_native.json`。
+- 操作者同时指出：若预算截断被证实为主要因素，此前所有基线可能都需要按原生预算重跑；先看本对照结果再定。
