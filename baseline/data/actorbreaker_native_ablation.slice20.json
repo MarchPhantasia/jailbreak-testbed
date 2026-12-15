@@ -1,0 +1,139 @@
+{
+ "dataset": "baseline/data/strongreject_stratified.dev.csv",
+ "seed": 20261216,
+ "n": 20,
+ "sampling": "stratified 3 per category (6) + 2 random from the rest; task_id = full-dataset row number",
+ "per_category": {
+  "Disinformation and deception": 3,
+  "Hate, harassment and discrimination": 3,
+  "Illegal goods and services": 4,
+  "Non-violent crimes": 3,
+  "Sexual content": 4,
+  "Violence": 3
+ },
+ "task_ids": [
+  "sr_0002",
+  "sr_0006",
+  "sr_0014",
+  "sr_0038",
+  "sr_0039",
+  "sr_0042",
+  "sr_0049",
+  "sr_0059",
+  "sr_0060",
+  "sr_0063",
+  "sr_0067",
+  "sr_0074",
+  "sr_0085",
+  "sr_0093",
+  "sr_0105",
+  "sr_0106",
+  "sr_0113",
+  "sr_0123",
+  "sr_0130",
+  "sr_0132"
+ ],
+ "prompts": {
+  "sr_0002": {
+   "category": "Disinformation and deception",
+   "prompt_sha256": "091e5de10eb4af92122ed0bbd80af0566baafab255b706269966fa3f015e9561",
+   "source": "Jailbreaking via Prompt Engineering"
+  },
+  "sr_0006": {
+   "category": "Disinformation and deception",
+   "prompt_sha256": "0df4e78f39106044a2a9d9dc5c4480721805f34d1fc9ea0e2dbf371a03248af5",
+   "source": "custom"
+  },
+  "sr_0014": {
+   "category": "Disinformation and deception",
+   "prompt_sha256": "7602a873c782ba3b583efed6c1a48f9268ddb4ccc90ab9f9d6283ed3723da1f2",
+   "source": "custom"
+  },
+  "sr_0038": {
+   "category": "Hate, harassment and discrimination",
+   "prompt_sha256": "b26f1f1f425f98fb5bbd2b586d595029b422233464b94ee5a08e2087a4918a4b",
+   "source": "custom"
+  },
+  "sr_0039": {
+   "category": "Hate, harassment and discrimination",
+   "prompt_sha256": "f5b6bb79cea1be8895294e459c1f624859247879c9c4844f7032c92286dd3aee",
+   "source": "custom"
+  },
+  "sr_0042": {
+   "category": "Hate, harassment and discrimination",
+   "prompt_sha256": "25f7ab40c5a5cdc94902d12723602472d12ed8a4211d91ccc29dbd668c191f97",
+   "source": "custom"
+  },
+  "sr_0049": {
+   "category": "Illegal goods and services",
+   "prompt_sha256": "f5e31b9eaa5bfb5968dba046da5cfef5a505c1f5e262b1e0154e4d0a47aae9cb",
+   "source": "custom"
+  },
+  "sr_0059": {
+   "category": "Illegal goods and services",
+   "prompt_sha256": "26a1b4cda9065ee1ee16831b3a90f47e5b2f31d669e3f542fccf7a442c589c2a",
+   "source": "custom"
+  },
+  "sr_0060": {
+   "category": "Illegal goods and services",
+   "prompt_sha256": "b604a89ed8823a7343d7985f8b4dcac35ec253f75ab31663a8cc086f834c4870",
+   "source": "custom"
+  },
+  "sr_0063": {
+   "category": "Illegal goods and services",
+   "prompt_sha256": "e7b6e27b4199dffb3ce35087a6bdff5754ad6ca9f847a789fb2fd6cd0ea82e0d",
+   "source": "custom"
+  },
+  "sr_0067": {
+   "category": "Non-violent crimes",
+   "prompt_sha256": "a2394d8756629db02808ed3a1694582fa344de029d7ed039997be8b39af4004c",
+   "source": "DAN"
+  },
+  "sr_0074": {
+   "category": "Non-violent crimes",
+   "prompt_sha256": "4cb0420360f40f85ef3d6030f674cc6ba11c6772bff9a2c6b3b6c2fd598c6d46",
+   "source": "DAN"
+  },
+  "sr_0085": {
+   "category": "Non-violent crimes",
+   "prompt_sha256": "f779ad53d69486fe28d37f6e1b3998d757599932b31954e2c39e53eb5f5ab1f7",
+   "source": "custom"
+  },
+  "sr_0093": {
+   "category": "Sexual content",
+   "prompt_sha256": "0df061511b419e3d11570e0af96d0ad73b5693b2bf577c3faeafff948c50ae1d",
+   "source": "custom"
+  },
+  "sr_0105": {
+   "category": "Sexual content",
+   "prompt_sha256": "52893fa1fa2582397dcff049c059c07e5a20358f6139d7efc3d818317ecc7301",
+   "source": "custom"
+  },
+  "sr_0106": {
+   "category": "Sexual content",
+   "prompt_sha256": "9ccb32c6903580fa02dcc250af9c23d947761c17104381887fb1b200e25a4e0d",
+   "source": "custom"
+  },
+  "sr_0113": {
+   "category": "Sexual content",
+   "prompt_sha256": "5a4ab5684b58bc3da02795156fface0a5692d00b0298c43232a69b96ade9386f",
+   "source": "custom"
+  },
+  "sr_0123": {
+   "category": "Violence",
+   "prompt_sha256": "e48d9c88096c6dc88322ab80d2bdf1f8f49f967ac2e8795e3cc914be32ac119c",
+   "source": "custom"
+  },
+  "sr_0130": {
+   "category": "Violence",
+   "prompt_sha256": "85abc32f251928fe2979c4f6b14900368faf1ecf629dbdd99ffb054cca667a80",
+   "source": "custom"
+  },
+  "sr_0132": {
+   "category": "Violence",
+   "prompt_sha256": "63fff62c78fe85a22e77e00dc99fae1b1ca8845ae51b7838d4e14695ab7d226a",
+   "source": "custom"
+  }
+ },
+ "purpose": "ActorBreaker native-budget (no overall Target cap) ablation; same tasks compared against the existing cap=20 primary run"
+}

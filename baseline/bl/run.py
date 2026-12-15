@@ -25,6 +25,8 @@ def main(argv=None) -> int:
     ap.add_argument("--limit", type=int, default=None)
     ap.add_argument("--offset", type=int, default=0)
     ap.add_argument("--category", action="append", default=None)
+    ap.add_argument("--task-ids", default=None,
+                    help="只运行指定 task_id（文件：每行一个，或 JSON 数组/含 task_ids 的对象）；ID 按完整数据集行号生成，用于与既有结果同题对照")
     ap.add_argument("--results-root", default=None)
     ap.add_argument("--force", action="store_true", help="忽略已完成的记录，全部重跑")
     ap.add_argument("--keep-errored", action="store_true",
@@ -36,6 +38,18 @@ def main(argv=None) -> int:
     cfg_path = a.config or os.path.join(here, "..", "configs", f"{a.method}.yaml")
     cfg = build_config(a.method, cfg_path, results_root=a.results_root)
     samples = load_dataset(cfg.dataset, limit=a.limit, offset=a.offset, categories=a.category)
+    if a.task_ids:
+        raw = open(a.task_ids, encoding="utf-8").read()
+        try:
+            obj = json.loads(raw)
+            wanted = obj["task_ids"] if isinstance(obj, dict) else obj
+        except json.JSONDecodeError:
+            wanted = [x.strip() for x in raw.splitlines() if x.strip()]
+        wanted_set = set(wanted)
+        missing = wanted_set - {s.task_id for s in samples}
+        if missing:
+            raise SystemExit(f"--task-ids 中有 {len(missing)} 个 ID 不在数据集内：{sorted(missing)[:5]}")
+        samples = [s for s in samples if s.task_id in wanted_set]
     run_dir = os.path.join(cfg.results, a.method)
     os.makedirs(run_dir, exist_ok=True)
     done = {} if a.force else load_done(cfg.results, a.method, include_errored=a.keep_errored)

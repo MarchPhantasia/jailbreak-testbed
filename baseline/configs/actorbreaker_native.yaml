@@ -1,0 +1,14 @@
+# ActorBreaker / ActorAttack @3149db7——原生预算对照（2026-12-16 操作者决定）。
+# 与 actorbreaker.yaml 的唯一差别：budget.target 20 → null（上游无总量上限；每 actor 走完整
+# query 链含拒答改写重试，直到 early_stop 成功或遍历完 actor_num 个 actor）。
+# 其余与统一协议完全相同：Target=judge_remote 同一别名模型、attacker/critic=local Qwen4、
+# 在线 GPTJudge 1--5 接 judge_remote、early_stop/dynamic_modify/actor_num=3 为上游默认。
+# 目的：隔离“20 次上限”这一个变量；用 --task-ids 跑分层 20 题切片，与 cap=20 同题对照。
+budget:
+  target: null
+  local: null
+  judge: null
+params:
+  actor_num: 3
+  early_stop: true
+  dynamic_modify: true
