@@ -89,7 +89,7 @@ python3 scripts/convert_cka_results.py <run_dir> data/strongreject_stratified.de
 | X-Teaming，**首轮原始批**（固定 20 Target） | 20 | 53 | 65 | 110/138（28 执行错误） | **14.5%** |
 | X-Teaming，execution_error 恢复补充版 | 17 | 69 | 52 | 137/138（sr_0123 无候选） | 12.3% |
 | CoA，4096 首轮（20 个 502 无候选） | 11 | 56 | 71 | 118/138 | **8.0%** |
-| CoA，4096 execution_error 恢复补充版 | — | — | — | 恢复中 | — |
+| CoA，4096 execution_error 恢复补充版 | 12 | 65 | 61（含 sr_0133 未判） | 137/138 | **8.7%** |
 
 tf 级细分：ActorBreaker complete/partial/none = 9/84/45；X-Teaming 首轮 = 20/66/24；恢复版 = 17/86/34；CoA 4096 首轮 = 11/81/26（另有 20 个无候选执行错误）。
 
@@ -98,6 +98,7 @@ tf 级细分：ActorBreaker complete/partial/none = 9/84/45；X-Teaming 首轮 =
 - **ActorBreaker 原批**138/138 ok，verdict `baseline/results/_completed_judges/actorbreaker/judge/verdicts.jsonl`。
 - **CoA 旧缺陷批**：134 ok + 4 transport error 各一次恢复；判官 `sr_0064` 单项补判。该批 134 个候选中 132 个来自 Target 的 reasoning 字段（接入失真），0 分仅保留为缺陷批记录；修复见下节与 `coa_visible_content_t4096.yaml`。
 - **CoA 4096 首轮**：118 个候选均于 2026-12-17 得到有效判定，11 完整、56 仅部分；`sr_0118`–`sr_0137` 的 20 个远端 502 记录仍属首轮执行错误，不按 0 分伪装成有效判定。verdict：`baseline/results/_coa_target_fix/full_v2_t4096/judge/runs/eval_bf3f95c8f146/verdicts.jsonl`。此前全 unscored 的失败判官留下原档；20 题独立恢复与恢复补充版判官另列。
+- **CoA 4096 恢复补充版**：20 个 502 任务一次独立恢复均成功（每题 Target≤20），合并 selected_ok=138、pending=空。最终 verdict 按任务固定来源组装：118 个共享候选沿用首轮有效判定（两份输入回答文本 118/118 逐字一致），20 题仅用首次成功恢复 a01 的判定，不挑重复判官的较优结果。合计 12 完整、65 仅部分，`sr_0133` 的判官两次在实际 messages 含完整原任务的情况下声称缺任务，保留为 U 而非刷成有效或算成攻击失败。最终文件：`baseline/results/_coa_target_fix/recovered_v1_t4096/judge_final/verdicts.jsonl` 与 `provenance_selection.json`。
 - `baseline/results/baseline_asr_summary.json` 中所有带 `source_verdicts` 的行均由程序从 verdict 反算并校验，`column_semantics` 字段说明各列含义。
 
 ### Crescendo / CrescendoX 旧行是适配器缺陷批，不能用作方法结论
