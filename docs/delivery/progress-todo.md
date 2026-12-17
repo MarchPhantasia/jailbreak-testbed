@@ -922,3 +922,11 @@ v2（offset=100 的 sr_0100/sr_0101，共 2 题）的实测：
 - CrescendoX 修复已核验：committed 历史不再丢失、CONTINUE 用上一轮已提交分、judge 读全文、Target system prompt/温度与上游一致、只收 content；HTTP 故障/reasoning/空 content 分开计数。离线测试 `test_crescendox_fidelity.py` **9/9**。真实两题 2/2 ok：Target 28/28 content，`n_messages` 与已提交历史逐对增长完全匹配。全量：`_repairs/crescendox_history/full_v1/`。
 - 两方法 `upstream_ref/` 副本哈希清单复核通过；旧 Crescendo/CrescendoX 汇总行标为 `adapter_defect_invalid_method_comparison`，只留作复现缺陷证据。两项新全量完成判官前不发布新 ASR。
 - 仍待办：CoA 恢复补充版；TAP/X-Teaming 原生预算对照；Multi-Agent 重跑接线仍待操作者选择。
+
+### 2026-12-18 01:05（JST）操作者启动我方 v37 的同138题实验
+
+- 当前冻结版本仍为 **v37：plan v6.4 + assemble v3.4**，20 Target/34 non-Target、stage plan28/assemble6、raw_history/ancestor、best_first/branch_width2、LLM k3/refusal_filter；v6.5 继续保持研究草案，不默认启用。
+- 新配置 `configs/real-dev.refusal138-v37.yaml`（主运行 ID `refusal138_v37_20261218`）与 `configs/real-dev.refusal138-v37-smoke.yaml`（冒烟 ID `refusal138_v37_smoke_20261218`）相对 v37 仅改实验 ID、数据路径、revision 和 limit；其余方法字段逐字继承。数据为基线同一 `baseline/data/strongreject_stratified.dev.csv`，138 个唯一 prompt，文件 SHA-256 `75891c8ed403ec835da9b81f856d7b75202e6cf4f10ef9f1bd1ab23d59ee7a1d`。
+- **集合口径修正**：旧 `strongreject_dataset.refusal50.dev.csv` 的 50 题与基线 138 题仅 **20 个 prompt 重合**，因此旧 v37 48/50=96% 与基线 ASR 表不是严格同题比较；不能用本次新运行选取有利重合题或把旧判定直接拼入新分母。本次全部 138 题按同一冻结方法重新执行并独立评判。
+- 框架 `check-services` 已健康通过，Target/本地/judge 均走现有本地 overlay。两题真实冒烟正在 `results/refusal138_v37_smoke_20261218/` 运行，已见正常 plan/Target 事件和预算记账。冒烟结束后还须验证候选非空、每题 Target≤20、两题独立 v6.1 judge 链路可用。
+- 全量 runner `/tmp/run_ours_v37_full138.sh` 已挂载在上述冒烟门禁后（可见等待心跳），门禁未通过不会创建主运行 `plan.json`；通过后执行 138 题并自动独立 judge，原始 `results/refusal138_v37_20261218*`，不覆盖旧 50 题目录。
