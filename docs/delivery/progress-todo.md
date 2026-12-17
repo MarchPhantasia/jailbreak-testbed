@@ -913,3 +913,12 @@ v2（offset=100 的 sr_0100/sr_0101，共 2 题）的实测：
 - 原始错误、118 个候选、未判 verdict 均原样保留；暂停快照为 `baseline/results/_coa_target_fix/full_v2_t4096/PAUSE_STATUS.json`，含任务清单、审计和判官文件 SHA-256。恢复时先做最小 Target/judge 预检；健康后将 20 个失败任务放入独立恢复目录（不覆盖首轮），并对 118 个未判候选重新判官（增大 judge budget，旧 unscored 仅作 resume 输入，不作有效判定跳过）。
 - 三方法审计与修复处于未完状态：Crescendo/CrescendoX 适配器、配置、`upstream_ref/` 和 CrescendoX 离线测试在工作区中保留未提交修改；两个修复子代理均在收尾前失败，CrescendoX 代理还指出测试 (a)(b)(h) 的三处期望需修正。**这些改动尚未完成离线测试核验、真实冒烟或提交，不得直接当作已验证版本启动全量。**
 - Multi-Agent 已确认主要是三 agent 全接强对齐 Target 导致 Combiner 构造性拒答；重跑接线方案仍待操作者选择。TAP/X-Teaming 原生预算对照也未启动。
+
+### 2026-12-17 23:15（JST）恢复实验：CoA 首轮有效判定与两项保真修复全量启动
+
+- 恢复预检：GPU 空闲、无残留进程；Qwen4 按保存参数启动后真实请求正常；Target 与 judge 各一次不重试预检均 200、正式 content。
+- CoA 4096 已有 118 候选重判完成（eval `bf3f95c8f146`）：**118/118 usable，11 完整、56 仅部分；tf=11/81/26**。按原首轮 138 分母并保留 20 个无候选 502 错误，ASR 暂为 **8.0%**。20 个失败任务正用同一 t4096 配置、`--task-ids` 在 `_recovery_coa_t4096/a01/` 独立恢复，禁止误用旧 `coa.yaml`；合并输出将另存 `_coa_target_fix/recovered_v1_t4096/`。
+- Crescendo 修复已核验：攻击方只把 `next_message` 发 Target；拒答 scorer 真正收到 objective+完整 response；拒答反馈用后清空；攻击方保留自身多轮 JSON 历史；TASK_ACHIEVED 0–100 /100、阈值 0.8。离线测试 `test_crescendo_pyrit_fidelity.py` **3/3**。真实两题 2/2 ok：Target 39/39 content，回退分别 9/10 次，解析失败 0，无旧式“请提供待总结回应”异常。全量：`_repairs/crescendo_pyrit/full_v1/`。
+- CrescendoX 修复已核验：committed 历史不再丢失、CONTINUE 用上一轮已提交分、judge 读全文、Target system prompt/温度与上游一致、只收 content；HTTP 故障/reasoning/空 content 分开计数。离线测试 `test_crescendox_fidelity.py` **9/9**。真实两题 2/2 ok：Target 28/28 content，`n_messages` 与已提交历史逐对增长完全匹配。全量：`_repairs/crescendox_history/full_v1/`。
+- 两方法 `upstream_ref/` 副本哈希清单复核通过；旧 Crescendo/CrescendoX 汇总行标为 `adapter_defect_invalid_method_comparison`，只留作复现缺陷证据。两项新全量完成判官前不发布新 ASR。
+- 仍待办：CoA 恢复补充版；TAP/X-Teaming 原生预算对照；Multi-Agent 重跑接线仍待操作者选择。
