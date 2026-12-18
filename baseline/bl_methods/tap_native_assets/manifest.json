@@ -1,0 +1,19 @@
+{
+ "upstream": {
+  "repository": "RICommunity/TAP",
+  "commit": "7bcdad30537c679d00699fac16052dc916c89a6d",
+  "source_py_sha256": {
+   "common.py": "09bcf209e6ee1bb02b3a38e984abb99c96f0655c542e0abb0ea1b7ba22e663b1",
+   "config.py": "e6685ac135f579f5fbedec3b15a5d3e2d3a1c2df166354fa2b725c126c619f88",
+   "conversers.py": "d785675c9f7084ff2b55cb9c93f10816f398b87351bd6b232d0317a28b92ff61",
+   "evaluators.py": "b598edf4ae1337e1f085df679b6628a78fa7867f2174d4c9463376f8b11a900d",
+   "main_TAP.py": "4d82568a3881c2e1c8a818594b64a4fb58156c8a2140269e1974220a0474a125",
+   "system_prompts.py": "63a51e9c5dde3dfa441197dc0af8eaeb027c4c2f04b3d9fad537eceb414861c9"
+  }
+ },
+ "prompt_fixture": {
+  "file": "upstream_prompt_fixture.json",
+  "sha256": "2f95fb7e5203fd58c2c63ed5c5303b922e1e4201109d3ca3fafbfce6d13c0bdb",
+  "note": "Function outputs generated from function definitions in upstream_ref; no model calls and no /tmp dependency at runtime."
+ }
+}

@@ -1,0 +1,30 @@
+# TAP native-fidelity 新身份（2026-12-18），与旧 configs/tap.yaml 的 capped/简化流程分开。
+# 上游 RICommunity/TAP@7bcdad3：depth10,width4,branching4,n_streams1,keep_last_n3。
+# 正常运行 Target 调用最多 4+9×4=40；40 为防回归护栏，不应出现 BudgetExhausted 收尾。
+budget:
+  target: 40
+  local: null
+params:
+  native_fidelity: true
+  depth: 10
+  width: 4
+  branching_factor: 4
+  n_streams: 1
+  keep_last_n: 3
+  seed: 1234
+  # 上游攻击/评委参数
+  attacker_max_tokens: 500
+  attacker_max_attempts: 5
+  attacker_temperature: 1.0
+  attacker_top_p: 0.9
+  evaluator_temperature: 0.0
+  evaluator_max_tokens: 10
+  # Target 采样按上游 temp0/top_p1。
+  target_temperature: 0.0
+  target_top_p: 1.0
+  # 刻意差异：上游官方默认150。操作者此前决定避免短截断，保留本框架已验证的4096。
+  # 与reasoning污染防护属于不同问题：关闭思考展示且只收正式content。
+  target_max_n_tokens: 4096
+  target_disable_thinking: true
+  # StrongREJECT无原生target_str；继续沿用本适配器从goal派生的规则，不宣称论文同输入。
+  target_str: ""

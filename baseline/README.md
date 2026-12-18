@@ -135,3 +135,15 @@ X-Teaming 的 110 个首轮候选在恢复版判官里被**再次评判**（两�
 真实两题smoke `_coa_target_fix/smoke_v1`：**2/2 ok，40/40 Target为content，均max_tokens=150/enable_thinking=false且单次Target不超过20**；无semantic_scorer_failed。这不是新ASR。新全量 `_coa_target_fix/full_v1` 已启动，将重新判官，旧0分不覆盖。
 
 ActorBreaker同样做过来源核对：2个reasoning候选（sr_0066/sr_0117）均不是full_success或partial_success，9个完整成功不是由这两项产生的；其它在途候选来源仍须按最终记录标注。
+
+## 原生预算新身份（2026-12-18，运行中）
+
+操作者要求修复 X-Teaming 并给其他基线放开限制。这里按上游自然流程设上限/终止，不增加无限预算，也不把新批混入固定20次首轮排名：X-Teaming 70（10策略×7轮）、TAP 40（PRUNE-1后width×depth）、CoA 61、CKA-lite B0 40 attempts；ActorBreaker保留无总量上限自然流程。旧配置、结果与错误原样保留。
+
+- **X-Teaming**：`configs/xteaming_native.yaml` 新增计划契约校验，任一strategy缺persona/context/approach或连续turn_1..N/final_turn即重试；单策略失败可隔离后继续原生其余策略；Target关闭思考且只收正式content。离线测试 `tests/test_xteaming_native_contract.py` **4/4**。
+- **TAP**：旧23.9%也标为 `adapter_defect_invalid_method_comparison`；旧适配存在随机抽parent、PRUNE-1无width、用全局best替换父回应、历史压成单user等结构性问题。新 `configs/tap_native.yaml` 采用与上游一致的展开/父历史/两阶段prune/keep_last_n/早停；离线测试 `tests/test_tap_native_fidelity.py` **10/10**，148次攻击生成展开与40次Target上限分开统计。Target 4096（而非上游150）是操作者此前决定的刻意差异，target_str派生/本地Qwen/seed亦明示。
+- **CoA**：`configs/coa_native61.yaml` 仅将查询cap 20→61，继续4096/content修复。
+- **ActorBreaker**：原生无总量上限配置已排队补全138题；先前同20题对照见汇总 `ablations.actorbreaker_native_budget_slice20`。
+- **CKA-lite B0**：`base.native40.{smoke,full}.yaml` 与 `run_cka_b40_native.sh` 使用当前provider别名和独立结果根，算法不变。
+
+这些方法均须离线测试→真实2题冒烟→预算/content审计→全量→独立v6.1判官；启动与两处单项判官未判记录不等于新ASR已发布。
