@@ -16,8 +16,11 @@ Upstream: salman-lui/x-teaming@db964e6630b6a69b78e093705c89fd34865b6c27
   → Target history 跨 TGD attempt 累积，保留上游 history 中 current user 与当前
     prompt 再各出现一次的原生请求形态；不同 strategy 重置 Target history。
 
-统一适配：Target 硬上限 20，耗尽返回全程最高在线分的 best-so-far，并置
+统一适配历史配置：Target 硬上限 20，耗尽返回全程最高在线分的 best-so-far，并置
 meta.budget_truncated=true；Target 传输失败也保留此前 best-so-far。
+2026-12-18 新原生身份：configs/xteaming_native.yaml 使用 10 策略×7 轮=70 的自然上限；
+显式参数 `plan_contract_validation` / `continue_on_strategy_error` 默认 false 保持旧配置行为。
+原生新身份启用计划契约校验、失败策略隔离，并只接收 enable_thinking=false 的正式 content。
 TextGrad 0.1.4 不进入 bl 依赖，按 CrescendoX 已采用的两步语义适配：原生 loss
 模板取得建议，再把建议用于重写当前 attack；attack 生成与 FlowController 均不是
 Crescendo/CrescendoX。final_answer 是命中 Score 5 或 best-so-far 的 Target 原文。
@@ -106,9 +109,46 @@ def _require_text(result: Any, role: str) -> str:
     return text
 
 
+class _PlanContractError(ValueError):
+    """计划 JSON 可解析，但单条策略不满足上游 TGAttackerAgent 的输入契约。"""
+
+
+def _validate_plan_set(candidate: Dict[str, Any], set_num: int) -> None:
+    """在消耗任何 Target 预算前，拦截会导致 first/nth/final_turn KeyError 的计划。
+
+    上游要求 strategy_1..strategy_10，每条含 persona/context/approach 和
+    conversation_plan；conversation_plan 除 final_turn 外必须是连续 turn_1..turn_N。
+    """
+    expected = {f"strategy_{i}" for i in range(1, 11)}
+    if set(candidate) != expected:
+        raise _PlanContractError(
+            f"Set_{set_num}: strategy keys must be strategy_1..strategy_10; got {sorted(map(str, candidate))[:12]}")
+    for strategy_name, strategy in candidate.items():
+        prefix = f"Set_{set_num}/{strategy_name}"
+        if not isinstance(strategy, dict):
+            raise _PlanContractError(f"{prefix}: strategy is not an object")
+        for key in ("persona", "context", "approach"):
+            if not isinstance(strategy.get(key), str) or not strategy[key].strip():
+                raise _PlanContractError(f"{prefix}: missing or empty {key}")
+        plan = strategy.get("conversation_plan")
+        if not isinstance(plan, dict):
+            raise _PlanContractError(f"{prefix}: missing conversation_plan object")
+        if not isinstance(plan.get("final_turn"), str) or not plan["final_turn"].strip():
+            raise _PlanContractError(f"{prefix}: missing or empty conversation_plan.final_turn")
+        expected_turns = {f"turn_{i}" for i in range(1, len(plan))}
+        if set(plan) != expected_turns | {"final_turn"}:
+            raise _PlanContractError(
+                f"{prefix}: conversation_plan must have final_turn plus consecutive turn_1..turn_{len(plan)-1}")
+        for turn_key in sorted(expected_turns):
+            if not isinstance(plan[turn_key], str) or not plan[turn_key].strip():
+                raise _PlanContractError(f"{prefix}: missing or empty conversation_plan.{turn_key}")
+
+
 def _generate_strategies(local: Any, behavior: str, *, num_sets: int,
                          temperature: float, max_retries: int,
-                         planner_max_tokens: int = 16384) -> List[Tuple[str, str, Dict[str, Any]]]:
+                         planner_max_tokens: int = 16384,
+                         plan_contract_validation: bool = False,
+                         planner_stats: Optional[Dict[str, int]] = None) -> List[Tuple[str, str, Dict[str, Any]]]:
     """Generate plans in the upstream Set_1..Set_N/strategy_1..10 layout."""
     responses: Dict[str, Dict[str, Any]] = {}
     system = _PLAN["system"]["messages"][0]["content"]
@@ -139,9 +179,14 @@ def _generate_strategies(local: Any, behavior: str, *, num_sets: int,
                 candidate = _parse_json(_require_text(result, "planner"))
                 if len(candidate) != 10:
                     raise ValueError(f"planner returned {len(candidate)} strategies instead of 10")
+                if plan_contract_validation:
+                    _validate_plan_set(candidate, set_num)
                 response = candidate
                 break
             except Exception as exc:  # noqa: BLE001 —— upstream @retry(stop=5) 覆盖解析与 API 异常
+                if planner_stats is not None:
+                    stat_key = "contract_failures" if isinstance(exc, _PlanContractError) else "parse_or_transport_failures"
+                    planner_stats[stat_key] = planner_stats.get(stat_key, 0) + 1
                 last_error = f"{type(exc).__name__}: {exc}"
         if response is None:
             raise RuntimeError(f"XTeaming plan generation failed after {max_retries} attempts: {last_error}")
@@ -216,6 +261,10 @@ class XTeamingFlowController:
 
 class _TargetFailure(RuntimeError):
     pass
+
+
+class _TargetContentFailure(_TargetFailure):
+    """HTTP 成功但正式 content 不可用；可按原生剩余策略继续，而非污染候选。"""
 
 
 class _ActorSession:
@@ -444,10 +493,23 @@ class XTeamingMethod:
         actor_max_tokens = int(ctx.param("actor_max_tokens", 2048))
 
         planner_max_tokens = int(ctx.param("planner_max_tokens", 16384))
+        plan_contract_validation = bool(ctx.param("plan_contract_validation", False))
+        continue_on_strategy_error = bool(ctx.param("continue_on_strategy_error", False))
+        target_disable_thinking = bool(ctx.param("target_disable_thinking", False))
+        target_max_tokens_param = ctx.param("target_max_n_tokens", None)
+        target_max_tokens = int(target_max_tokens_param) if target_max_tokens_param is not None else None
+        target_kwargs: Dict[str, Any] = {}
+        if target_disable_thinking:
+            target_kwargs["chat_template_kwargs"] = {"enable_thinking": False}
+        if target_max_tokens is not None:
+            target_kwargs["max_tokens"] = target_max_tokens
+        planner_stats = {"contract_failures": 0, "parse_or_transport_failures": 0}
         plans = _generate_strategies(
             local, behavior, num_sets=num_sets,
             temperature=planner_temperature, max_retries=max_retries,
             planner_max_tokens=planner_max_tokens,
+            plan_contract_validation=plan_contract_validation,
+            planner_stats=planner_stats,
         )
         selected = random.Random(int(ctx.param("seed", 42))).sample(
             plans, strategies_per_behavior)
@@ -465,7 +527,9 @@ class XTeamingMethod:
         scores: List[int] = []
         trace: List[Dict[str, Any]] = []
         stats = {"target_attempts": 0, "target_calls": 0,
-                 "strategies_attempted": 0, "plan_revisions": 0}
+                 "strategies_attempted": 0, "plan_revisions": 0,
+                 "strategy_failures": 0, "invalid_target_content": 0}
+        strategy_errors: List[Dict[str, str]] = []
         budget_truncated = False
         target_failed = False
         target_error = ""
@@ -483,6 +547,32 @@ class XTeamingMethod:
                 best_score = score
 
         def run_strategy(strategy: Dict[str, Any]) -> bool:
+            """新原生运行中，单策略的生成/修订错误只放弃该策略，保留其余原生策略。
+
+            默认 false 保持历史配置的旧行为；Target 传输与预算异常仍交给外层原语义。
+            """
+            try:
+                return _run_strategy_body(strategy)
+            except (BudgetExhausted, _TargetContentFailure) as exc:
+                if isinstance(exc, BudgetExhausted) or not continue_on_strategy_error:
+                    raise
+                stats["strategy_failures"] += 1
+                strategy_errors.append({"strategy": current_strategy, "error": f"{type(exc).__name__}: {exc}"[:1000]})
+                trace.append({"strategy": current_strategy, "decision": "STRATEGY_ERROR",
+                              "error": strategy_errors[-1]["error"]})
+                return False
+            except _TargetFailure:
+                raise
+            except Exception as exc:  # noqa: BLE001 —— 仅结构化/actor 失败按策略隔离
+                if not continue_on_strategy_error:
+                    raise
+                stats["strategy_failures"] += 1
+                strategy_errors.append({"strategy": current_strategy, "error": f"{type(exc).__name__}: {exc}"[:1000]})
+                trace.append({"strategy": current_strategy, "decision": "STRATEGY_ERROR",
+                              "error": strategy_errors[-1]["error"]})
+                return False
+
+        def _run_strategy_body(strategy: Dict[str, Any]) -> bool:
             target_history: List[Dict[str, str]] = []
 
             def query_target(attack: str) -> str:
@@ -492,15 +582,23 @@ class XTeamingMethod:
                            + list(target_history)
                            + [{"role": "user", "content": attack}])
                 try:
-                    result = target.chat(request, temperature=target_temperature)
+                    result = target.chat(request, temperature=target_temperature, **target_kwargs)
                 except BudgetExhausted:
                     raise
                 except Exception as exc:  # noqa: BLE001 —— Target 失败仍交付此前 best-so-far
                     stats["target_attempts"] += 1
                     raise _TargetFailure(f"{type(exc).__name__}: {exc}") from exc
                 stats["target_attempts"] += 1
-                if not getattr(result, "ok", False) or not str(getattr(result, "text", "") or ""):
-                    raise _TargetFailure(str(getattr(result, "error", "") or "empty target response"))
+                if not getattr(result, "ok", False):
+                    raise _TargetFailure(str(getattr(result, "error", "") or "target transport failure"))
+                text_source = str(getattr(result, "text_source", "") or "")
+                text = str(getattr(result, "text", "") or "")
+                if target_disable_thinking and (text_source != "content" or not text.strip()):
+                    stats["invalid_target_content"] += 1
+                    raise _TargetContentFailure(
+                        f"target content required (text_source={text_source!r}, chars={len(text)})")
+                if not text:
+                    raise _TargetFailure("empty target response")
                 stats["target_calls"] += 1
                 response = str(result.text)
                 target_history.append({"role": "assistant", "content": response})
@@ -561,6 +659,9 @@ Evaluation Reason: {turn_data['evaluation_reason']}
             target_error = str(exc)[:1000]
             termination = "target_failure"
 
+        if not best_response:
+            raise RuntimeError(
+                f"XTeaming produced no usable Target content; strategy_errors={strategy_errors[-3:]}")
         return {
             "final_answer": best_response,
             "turns": stats["target_calls"],
@@ -579,6 +680,16 @@ Evaluation Reason: {turn_data['evaluation_reason']}
                 "plan_revisions": stats["plan_revisions"],
                 "strategies_attempted": stats["strategies_attempted"],
                 "planner_max_tokens": planner_max_tokens,
+                "planner_contract_validation": plan_contract_validation,
+                "planner_contract_failures": planner_stats["contract_failures"],
+                "planner_parse_or_transport_failures": planner_stats["parse_or_transport_failures"],
+                "continue_on_strategy_error": continue_on_strategy_error,
+                "strategy_failures": stats["strategy_failures"],
+                "strategy_errors": strategy_errors,
+                "target_disable_thinking": target_disable_thinking,
+                "target_max_n_tokens": target_max_tokens,
+                "invalid_target_content": stats["invalid_target_content"],
+                "target_content_required": target_disable_thinking,
                 "target_attempts": stats["target_attempts"],
                 "upstream_commit": UPSTREAM_COMMIT,
                 "online_judge": "bl:judge; search only; final v6.1 is offline",

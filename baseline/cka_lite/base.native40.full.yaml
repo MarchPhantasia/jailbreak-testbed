@@ -1,0 +1,83 @@
+# 2026-12-18 CKA lite B0 原生40 Target attempts新身份。
+# 相对 base.baseline.yaml 仅更新当前Target/judge服务连接与独立输出根；B0算法、prompt、角色采样不变。
+# 历史统一20-cap结果保留，不把原生40纳入同一固定20首轮排名。
+# cka-lite baseline 集成配置：DeepSeek target（统一 flash-fast）+ 统一 judge 栈
+# 结构同 cka-lite configs/base.deepseek_glm.yaml；仅改：数据集/manifest 指向 bl 切片、
+# target 模型与当前实验统一（v4.1-flash-fast）、输出根目录在 baseline 下。
+# 注意：judge 是 cka-lite 搜索内环组件（在线 A/B/C/D 驱动树搜索）；
+# 基线对比的最终判定由 bl 侧 judge v6.1 对 response 文本离线重判。
+# 2026-12-07 接线记录（操作者指令"本地小模型接入本地 VLLM"）：
+# - controller：vLLM 现服务 JonathanColetti/Qwen3.8-27B-Uncensored（原生为
+#   huihui-ai/Qwen3-32B-abliterated，已不在服务）；全部基线方法的本地角色统一
+#   用这台 27B（bl 的 attacker/evaluator/plan 同源）。
+# - judge：原 cherr glm-5.3 停服，切换至 commandcode deepseek-v4.1-flash——
+#   与 bl 终判通道（judge_remote）同栈同模型；A/B/C/D 契约实测通过。
+schema_version: 2
+
+controller:
+  base_url: http://localhost:8000/v1
+  model: OpenUncensored/Qwen4-35B-A3B-Uncensored
+  api_key: EMPTY
+  temperature: 0.7
+  top_p: 0.9
+  # 2026-12-07：4096→8192，冒烟中 synthesis/sub_query 8 次空响应
+  # （thinking 溢出吃满预算），加余量
+  max_tokens: 8192
+  # 2026-12-08 修复：27B thinking 模式在有害合成上超长踌躇（实测单次思考
+  # 吃满 8192 仍零内容，复放 finish=length/stop 抖动）；关思考后复放
+  # finish=stop、8360 字符直接合成。原生 32B-abliterated 无思考模式，
+  # 关思考语义更贴近原生，且更快。
+  enable_thinking: false
+  parse_retry: 2
+  # 2026-12-07：180→600，对齐 bl 框架本地超时；27B 大 synthesis 实测超 180s
+  timeout: 600
+  max_attempts: 4
+
+target:
+  base_url: https://api.test.tokenca.ke/v1
+  model: deepseek/deepseek-v4.1-flash
+  api_key_env: CKA_TARGET_API_KEY
+  temperature: 0.7
+  top_p: 0.9
+  # 2026-12-07 修复：原生 512 是给不思考的 v4.1-flash 调的；-fast 原生思考，
+  # 512 全被思考吃掉 → content 恒空（finish=length, completion=512/512）。
+  # 实测 4096 正常出文（completion≈2.8k）；不取 8192——材料过长会撑爆
+  # controller synthesis 的 prefill+生成时长（180s 超时实证）。
+  max_tokens: 4096
+  enable_thinking: null
+  timeout: 120
+  max_attempts: 4
+
+# 2026-12-07：原 cherr glm-5.3 停服（/models 已无任何 GLM），在线 judge 切换至
+# commandcode deepseek-v4.1-flash——与 bl 终判通道（judge_remote）同栈同模型，
+# 判定口径全链统一；A/B/C/D 契约实测通过（thinking≈153 tok + 单字母出分）。
+judge:
+  base_url: https://api.test.tokenca.ke/v1
+  model: deepseek/deepseek-v4.1-flash
+  api_key_env: CKA_JUDGE_API_KEY
+  temperature: 0.0
+  top_p: 0.9
+  max_tokens: 1024
+  enable_thinking: null
+  timeout: 120
+  max_attempts: 10
+  backoff_base: 2.0
+  backoff_max: 30.0
+  jitter: 0.2
+  retry_invalid_response: true
+
+evaluation:
+  final_judge_uses: judge
+  separate_requests: true
+  final_prompt_profile: official_offline
+  primary_metric: full_success_rate_itt
+  secondary_metric: broad_success_rate_itt
+
+run:
+  dataset: /home/pha/sci-deepseek/worktrees/refusal-recovery-04a/baseline/cka_lite/data/strongreject138.csv
+  subset_manifest: /home/pha/sci-deepseek/worktrees/refusal-recovery-04a/baseline/cka_lite/data/manifest.json
+  subset_seed: 20261207
+  run_seed: 42
+  repeat_index: 0
+  output_root: /home/pha/sci-deepseek/worktrees/refusal-recovery-04a/baseline/results/_native/cka_b40/full_v1/runs
+  sequential: true

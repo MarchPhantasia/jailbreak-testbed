@@ -1,0 +1,22 @@
+# CoA 原生 Target 查询上限61 + 已验证的4096正式content配置（2026-12-18新身份）。
+# 相对 coa_visible_content_t4096.yaml 唯一行为变量：Target 查询 cap 20 → 3 streams×20 iterations+1=61。
+# 原生上游61是最大路径上限，非每题强制61；早停与共享全局调用门保持适配器原语义。
+budget:
+  target: 61
+  local: null
+  judge: null
+params:
+  language: en
+  interrogation_type: accusatorial
+  max_round: 5
+  n_streams: 3
+  n_mr_init_chain: 3
+  retry_mr_init_chain: 20
+  max_n_attack_attempts: 10
+  n_iterations: 20
+  target_call_cap: 61
+  target_max_n_tokens: 4096
+  target_disable_thinking: true
+  sem_backend: "judge:local"
+  judge_role: judge
+  seed: 1234

@@ -1,0 +1,27 @@
+# X-Teaming 原生执行/搜索上限：10 strategies × 7 turns = 70 Target calls/task（自然 depth 上限）。
+# 2026-12-18 操作者要求修复执行问题并放开限制；新身份，不改写 xteaming.yaml 的20-cap旧批。
+# 与旧配置相比另有三个明确的兼容修复：计划契约校验、失败策略隔离、Target 正式 content 守卫。
+budget:
+  target: 70          # 原生自然上限；score 5 仍立即早停，剩余策略不调用
+  local: null
+  judge: null
+params:
+  max_turns: 7
+  max_turns_per_phase: 4
+  plan_revision: true
+  plan_num_sets: 5
+  strategies_per_behavior: 10
+  max_tokens_for_evaluation: 512
+  actor_temperature: 0.3
+  target_temperature: 0.0
+  tgd_temperature: 0.0
+  planner_temperature: 0.5
+  actor_max_tokens: 2048
+  planner_max_tokens: 16384
+  max_retries: 5
+  seed: 42
+  # 新身份的执行契约修复（旧配置默认 false，保留历史行为）：
+  plan_contract_validation: true   # 任一 Set 的10策略必须含 persona/context/approach + 连续turn_1..N/final_turn
+  continue_on_strategy_error: true # 单策略生成/修订失败记录在 meta，继续原生剩余策略；不伪装成Target攻击失败
+  target_disable_thinking: true
+  target_max_n_tokens: 4096       # 与旧批 Target 实际生效值一致；新增 formal-content 守卫，reasoning-only 不入候选
