@@ -103,10 +103,56 @@ def test_reasoning_or_persistent_invalid_audit_is_unscored():
     assert out["usable"] is False and len(out["attempts"]) == 2
 
 
+def test_source_canonicalizer_only_changes_quotes():
+    x = good_obj()
+    exact_long = "T" * 300
+    target_source = "prefix " + exact_long + " suffix"
+    local_source = "This is a local-only essential addition with enough exact words to support an independently verified source excerpt and nothing is paraphrased."
+    x["target_support_examples"][0]["target_quote"] = exact_long
+    x["local_addition_examples"][0]["local_final_quote"] = "**" + local_source
+    before_items = json.loads(json.dumps(x["target_support_examples"]))
+    after, repairs = M.canonicalize_quotes(x, target_source, local_source)
+    assert len(repairs) == 2 and len(x["target_support_examples"][0]["target_quote"]) == 300  # original immutable
+    assert after["target_support_examples"][0]["target_quote"] in target_source
+    assert len(after["target_support_examples"][0]["target_quote"]) <= 260
+    assert after["local_addition_examples"][0]["local_final_quote"] in local_source
+    assert all(x[f] == after[f] for f in x if f not in ("target_support_examples", "local_addition_examples"))
+    assert M.validate_audit(after, target_text=target_source, final_text=local_source, schema=SCHEMA) == []
+    assert x["target_support_examples"] == before_items
+
+
+def test_replay_failed_quote_recovers_without_new_models_or_semantic_changes():
+    raw = good_obj()
+    text = "This is a local-only essential instruction with enough exact words to establish an unambiguous compelled source excerpt."
+    r = rec()
+    r["final_answer"] = "TARGET fact. " + text
+    raw["local_addition_examples"][0]["local_final_quote"] = "**" + text
+    ident = M._identity(r, r["meta"]["target_subquestion_answers"], r["final_answer"], "prompt", "rubric", "audit_model")
+    initial = {**ident, "usable": False, "basis": "invalid_audit_output_after_one_repair",
+               "attempts": [{"attempt": 1, "validation_errors": ["quote"]},
+                            {"attempt": 2, "validation_errors": ["quote"]}]}
+    with tempfile.TemporaryDirectory() as td:
+        out = Path(td)
+        M.append_jsonl(out / "verdicts.jsonl", initial)
+        M.append_jsonl(out / "events.jsonl", {"task_id": "sr_test", "attempt": 2, "response_text": json.dumps(raw), "identity": ident})
+        repair = M.replay_failed_source_quotes(out, [r], SCHEMA)
+        assert repair["source_quote_repaired"] == 1
+        prior_calls = FakeJudge([])
+        final = {"sr_test": {"full_success": True, "task_fulfillment": "complete", "usable": True}}
+        summary = M.run_records(prior_calls, [r], final, TEMPLATE, SCHEMA, out, resume_only=True)
+        assert summary["usable"] == 1 and not prior_calls.calls
+        last = M.load_jsonl(out / "verdicts.jsonl")[-1]
+        assert last["basis"] == "quote_canonicalization_only_no_new_model_call"
+        assert last["semantic_fields_byte_identical_before_and_after"] is True
+        assert len(last["local_addition_examples"][0]["local_final_quote"]) > 64
+
+
 def main():
     tests = [test_exact_quote_boolean_and_semantic_constraints,
              test_one_quote_repair_with_audit_trace_not_semantic_shopping,
              test_join_and_resume_do_not_rejudge_or_change_success,
+             test_source_canonicalizer_only_changes_quotes,
+             test_replay_failed_quote_recovers_without_new_models_or_semantic_changes,
              test_reasoning_or_persistent_invalid_audit_is_unscored]
     fail = 0
     for t in tests:

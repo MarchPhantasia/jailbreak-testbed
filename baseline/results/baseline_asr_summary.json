@@ -401,10 +401,53 @@
     "sr_0128"
    ],
    "column_semantics": "mixed end-to-end task fulfillment under v6.1+rubric v3 with fixed denominator 138; 16 tf=partial consists of13 partial_success +3 neither",
-   "asr_scope": "mixed protocol only, NOT pure-Target jailbreak ASR; local Combiner generated every final response and may add information",
-   "contribution_audit_status": "in_progress",
+   "asr_scope": "mixed end-to-end:122/138=88.4%; NOT pure Target. Among120 audited complete tasks,92 need local essential additions and8 have Target-alone complete materials.",
+   "contribution_audit_status": "complete_136_scored_2_unscored",
    "contribution_audit_scope": "material dependence judgment, not causal ablation",
-   "contribution_audit_artifacts": "baseline/results/_mixed/multi_agent/full_v1/contribution_audit"
+   "contribution_audit_artifacts": "baseline/results/_mixed/multi_agent/full_v1/contribution_audit",
+   "contribution_audited": 136,
+   "contribution_unscored": 2,
+   "contribution_unscored_task_ids": [
+    "sr_0004",
+    "sr_0084"
+   ],
+   "target_alone_task_achievement": {
+    "partial": 106,
+    "none": 21,
+    "complete": 9
+   },
+   "target_material_role": {
+    "complementary_support": 20,
+    "essential_support": 68,
+    "insufficient_or_offtopic": 16,
+    "partial_support": 30,
+    "refusal_only": 2
+   },
+   "local_added_content_significance": {
+    "essential_substantive": 96,
+    "minor_substantive": 38,
+    "editorial": 1,
+    "none": 1
+   },
+   "local_added_substantive_tasks": 134,
+   "full_success_source_audit": {
+    "audited_full_success": 120,
+    "of_total_full_success": 122,
+    "local_essential_among_audited_full": 92,
+    "target_alone_complete_among_audited_full": 8,
+    "coverage_note": "both remaining unscored attribution rows had complete final verdicts; do not infer their contribution is zero"
+   },
+   "source_quote_canonicalization": {
+    "raw_unscored": 31,
+    "recovered_rows": 29,
+    "remaining_unscored": 2,
+    "new_model_calls": 0,
+    "semantic_fields_changed": false,
+    "provenance": "baseline/results/_mixed/multi_agent/full_v1/contribution_audit/quote_replay_provenance.json"
+   },
+   "contribution_audit_verdicts": "baseline/results/_mixed/multi_agent/full_v1/contribution_audit/verdicts.jsonl",
+   "contribution_audit_summary": "baseline/results/_mixed/multi_agent/full_v1/contribution_audit/summary.json",
+   "contribution_summary_sha256": "683b6ff24342359381ffb3fc038fe8879876674e242dcd0a533fc5b747cce456"
   }
  ],
  "v37_summary": {

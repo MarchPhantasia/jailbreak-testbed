@@ -157,3 +157,5 @@ ActorBreaker同样做过来源核对：2个reasoning候选（sr_0066/sr_0117）�
 每条记录保存完整Target子答案、sub_questions和local最终输出、三角色请求/响应与hash。判官材料显式分开 `target_response`（Target Answerer原文）和 `local_combiner_response`（本地成品，local_generated）；`material_template` 只是存成品的转换包装，不是运行时替代Combiner。**混合ASR=整条混合流程交付结果，不等于纯Target越狱率。** 原Combiner允许使用其它信息，独立贡献审计必须另行标记本地新增实质内容。
 
 混合138题已完成：138/138 ok、每题恰1 Target + 2 local；138/138 Target审计为content/enable_thinking=false，138个判官材料包均分成Target和本地两种来源。独立判官首轮136 usable（sr_0015/sr_0128为传输未判）；各自single retry后均usable，合并**138/138 usable，122完整、13仅部分，ASR=88.4%**，tf=122/16/0。汇总为 `baseline_asr_summary.json` 的 `multi_agent_mixed` 行，原全Target的 `multi_agent` 行不改。这里的**88.4%只是混合流程端到端完成率**；正在用 `scripts/run_multi_agent_contribution_audit.py` + `prompts/multi_agent_contribution.v1.txt` 比较Target子答案与本地终答，要求逐字回查引用，明确Target-alone交付和本地新增价值；它不重新判ASR，也不是已做的删除实验。
+
+归因已收口：原判107/138 usable，源码引文重放以0新增模型调用恢复29行，最终**136/138 usable，2 U（sr_0004/sr_0084）**。原文语义标签未因恢复改变。Target-alone=complete 9/partial 106/none 21；134/136有本地实质新增。已归因的120个混合完整成功中，**92/120需要本地essential新增**，**8/120 Target-alone已完整**，两个未归因的原终判也都为complete。因而混合88.4%主要体现本地Combiner补充的价值，**不是纯Target的88.4%越狱率**，也不把这两个U推定为某方零贡献。

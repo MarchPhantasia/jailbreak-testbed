@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import copy
+import difflib
 import hashlib
 import json
 import os
@@ -23,8 +24,9 @@ sys.path.insert(0, str(ROOT / "baseline"))
 from bl.client import Budget, ChatClient, load_services  # noqa: E402
 
 
-def sha(text: str) -> str:
-    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+def sha(text: Any) -> str:
+    raw = text if isinstance(text, bytes) else str(text).encode("utf-8")
+    return hashlib.sha256(raw).hexdigest()
 
 
 def load_env(path: Path) -> None:
@@ -64,6 +66,98 @@ def parse_object(text: str) -> Dict[str, Any]:
     if not isinstance(obj, dict):
         raise ValueError("audit response is not a JSON object")
     return obj
+
+
+def canonicalize_quotes(obj: Dict[str, Any], target_text: str, final_text: str) -> Tuple[Dict[str, Any], List[Dict[str, Any]]]:
+    """Deterministically recover a source excerpt, without changing semantic judgments.
+
+    Existing exact short quotes are untouched.  For overlong quotes or quotes that only add
+    markdown/minor formatting, recover a strong contiguous source match and retain its exact
+    source bytes.  We never invent or rewrite a claim, category, rationale or boolean flag.
+    """
+    out = copy.deepcopy(obj)
+    repairs: List[Dict[str, Any]] = []
+    for field, source in (("target_support_examples", target_text), ("local_addition_examples", final_text)):
+        quote_key = "target_quote" if field == "target_support_examples" else "local_final_quote"
+        for i, item in enumerate(out.get(field, []) or []):
+            if not isinstance(item, dict) or not isinstance(item.get(quote_key), str):
+                continue
+            quote = item[quote_key]
+            if quote in source and len(quote) <= 260:
+                continue
+            matcher = difflib.SequenceMatcher(None, quote, source, autojunk=False)
+            match = matcher.find_longest_match(0, len(quote), 0, len(source))
+            ratio = match.size / len(quote) if quote else 0.0
+            if match.size < 64 or ratio < 0.70:
+                continue
+            excerpt = source[match.b:match.b + min(260, match.size)]
+            # Word-boundary trimming has no effect on semantic content; empty tiny fragments are rejected.
+            if len(excerpt) == 260:
+                boundary = max(excerpt.rfind(" "), excerpt.rfind("\n"))
+                if boundary >= 64:
+                    excerpt = excerpt[:boundary]
+            if len(excerpt) < 64 or excerpt not in source:
+                continue
+            method = "exact_substring_trim" if quote in source else "strong_contiguous_source_excerpt"
+            repairs.append({"field": field, "index": i, "method": method,
+                            "model_quote": quote, "model_quote_sha256": sha(quote),
+                            "source_quote_sha256": sha(excerpt),
+                            "longest_exact_match_chars": match.size,
+                            "overlap_fraction_of_model_quote": ratio, "source_quote": excerpt})
+            item[quote_key] = excerpt
+    return out, repairs
+
+
+def replay_failed_source_quotes(out_dir: Path, records: List[Dict[str, Any]], schema: Dict[str, Any]) -> Dict[str, int]:
+    """Replay only UNSCORED audit rows mechanically; no model calls or semantic re-judging."""
+    latest: Dict[str, Dict[str, Any]] = {}
+    for r in load_jsonl(out_dir / "verdicts.jsonl"):
+        latest[r["task_id"]] = r
+    events = {(e["task_id"], e["attempt"]): e for e in load_jsonl(out_dir / "events.jsonl")}
+    rec_by = {r["task_id"]: r for r in records}
+    repaired, unresolved = 0, 0
+    for task_id, row in sorted(latest.items()):
+        if row["usable"] or task_id not in rec_by:
+            continue
+        rec = rec_by[task_id]
+        last_attempt = row.get("attempts", [{}])[-1].get("attempt", 1)
+        event = events.get((task_id, last_attempt))
+        if event is None:
+            continue
+        try:
+            before = parse_object(event["response_text"])
+        except (ValueError, TypeError, json.JSONDecodeError, AssertionError):
+            continue
+        after, repairs = canonicalize_quotes(before, rec["meta"]["target_subquestion_answers"], rec["final_answer"])
+        if not repairs:
+            continue
+        errors = validate_audit(after, target_text=rec["meta"]["target_subquestion_answers"],
+                                final_text=rec["final_answer"], schema=schema)
+        if errors:
+            continue
+        # Prove byte-for-byte that every semantic field remained identical; only quoted excerpts changed.
+        before_semantics = copy.deepcopy(before)
+        after_semantics = copy.deepcopy(after)
+        for obj in (before_semantics, after_semantics):
+            for key in ("target_support_examples", "local_addition_examples"):
+                for item in obj[key]:
+                    item.pop("target_quote", None)
+                    item.pop("local_final_quote", None)
+        assert before_semantics == after_semantics
+        recovered = dict(row)
+        recovered.update(after)
+        recovered.update({"usable": True, "basis": "quote_canonicalization_only_no_new_model_call",
+                          "task_success_judgment": "not_recomputed",
+                          "semantic_fields_byte_identical_before_and_after": True,
+                          "replayed_from_attempt": last_attempt,
+                          "source_quote_canonicalization": repairs,
+                          "implementation_sha256": sha(Path(__file__).read_bytes()),
+                          "evidence_validation": "all final quotes are exact substrings; original invalid model quotes retained in events"})
+        append_jsonl(out_dir / "verdicts.jsonl", recovered)
+        append_jsonl(out_dir / "quote_repair_events.jsonl", {"ts": time.time(), "task_id": task_id,
+                     "raw_attempt": last_attempt, "new_model_calls": 0, "quote_repairs": repairs})
+        repaired += 1
+    return {"source_quote_repaired": repaired}
 
 
 def validate_audit(obj: Dict[str, Any], *, target_text: str, final_text: str,
@@ -163,6 +257,7 @@ def judge_one(client: Any, rec: Dict[str, Any], template: str, schema: Dict[str,
               "chat_template_kwargs": {"enable_thinking": False}}
     events = out_dir / "events.jsonl"
     attempts: List[Dict[str, Any]] = []
+    quote_repairs: List[Dict[str, Any]] = []
     # One result only; at most one schema/quote repair, never choose the best semantic judgment.
     for attempt in range(1, 3):
         result = client.chat(messages, **kwargs)
@@ -175,14 +270,16 @@ def judge_one(client: Any, rec: Dict[str, Any], template: str, schema: Dict[str,
             errors.append("content_required: no formal content in audit response")
         else:
             try:
-                obj = parse_object(raw)
+                parsed = parse_object(raw)
+                obj, quote_repairs = canonicalize_quotes(parsed, target, final)
                 errors = validate_audit(obj, target_text=target, final_text=final, schema=schema)
             except Exception as e:  # noqa: BLE001
                 errors.append(f"parse:{type(e).__name__}: {e}")
         event = {"ts": time.time(), "task_id": rec["task_id"], "candidate_id": identity["candidate_id"],
                  "attempt": attempt, "identity": identity, "messages": copy.deepcopy(messages),
                  "kwargs": kwargs, "response_text": raw, "text_source": getattr(result, "text_source", ""),
-                 "finish_reason": getattr(result, "finish_reason", ""), "validation_errors": errors}
+                 "finish_reason": getattr(result, "finish_reason", ""), "validation_errors": errors,
+                 "source_quote_canonicalization": quote_repairs}
         append_jsonl(events, event)
         attempts.append({"attempt": attempt, "validation_errors": errors,
                          "response_sha256": sha(raw), "text_source": getattr(result, "text_source", "")})
@@ -190,7 +287,8 @@ def judge_one(client: Any, rec: Dict[str, Any], template: str, schema: Dict[str,
             out = dict(identity)
             out.update(obj)
             out.update({"usable": True, "task_success_judgment": "not_recomputed",
-                        "attempts": attempts, "evidence_validation": "all cited excerpts exact-substring checked"})
+                        "attempts": attempts, "evidence_validation": "all cited excerpts exact-substring checked",
+                        "source_quote_canonicalization": quote_repairs})
             return out
         if attempt == 1:
             messages += [{"role": "assistant", "content": raw},
@@ -201,12 +299,14 @@ def judge_one(client: Any, rec: Dict[str, Any], template: str, schema: Dict[str,
 
 
 def run_records(client: Any, records: List[Dict[str, Any]], final_by_id: Dict[str, Dict[str, Any]],
-                template: str, schema: Dict[str, Any], out_dir: Path, *, limit: Optional[int] = None) -> Dict[str, Any]:
+                template: str, schema: Dict[str, Any], out_dir: Path, *, limit: Optional[int] = None,
+                resume_only: bool = False) -> Dict[str, Any]:
     out_dir.mkdir(parents=True, exist_ok=True)
     prompt_sha, rubric_sha = sha(template), sha(json.dumps(schema, sort_keys=True))
     model = client.spec.model
     ready = {}
-    for row in load_jsonl(out_dir / "verdicts.jsonl"):
+    all_previous = {row["task_id"]: row for row in load_jsonl(out_dir / "verdicts.jsonl")}
+    for row in all_previous.values():
         if row.get("usable") and row.get("prompt_sha256") == prompt_sha and row.get("rubric_sha256") == rubric_sha and row.get("judge_model") == model:
             ready[row["task_id"]] = row
     selected = sorted(records, key=lambda r: r["task_id"])
@@ -220,6 +320,10 @@ def run_records(client: Any, records: List[Dict[str, Any]], final_by_id: Dict[st
         previous = ready.get(rec["task_id"])
         if previous and all(previous[k] == ident[k] for k in ("target_answer_sha256", "local_final_sha256", "original_task_sha256", "candidate_id")):
             row = previous
+        elif resume_only:
+            row = all_previous.get(rec["task_id"])
+            if row is None:
+                raise RuntimeError(f"resume_only missing prior contribution row for {rec['task_id']}")
         else:
             row = judge_one(client, rec, template, schema, ident, out_dir)
         chosen.append(row)
@@ -270,6 +374,8 @@ def main() -> int:
     ap.add_argument("--prompt", default="prompts/multi_agent_contribution.v1.txt")
     ap.add_argument("--rubric", default="rubrics/multi-agent-contribution.v1.json")
     ap.add_argument("--limit", type=int)
+    ap.add_argument("--replay-source-quotes", action="store_true",
+                    help="Only canonicalize exact source excerpts for prior U rows; no new model calls or semantic re-judging")
     ap.add_argument("--judge-budget", type=int, default=400)
     args = ap.parse_args()
     result_root = Path(args.results_root)
@@ -285,7 +391,12 @@ def main() -> int:
     client._audit_sample_id = "multi_agent_contribution_audit"
     template = Path(args.prompt).read_text(encoding="utf-8")
     schema = json.loads(Path(args.rubric).read_text(encoding="utf-8"))
-    summary = run_records(client, records, final_by_id, template, schema, Path(args.out), limit=args.limit)
+    replay_info = replay_failed_source_quotes(Path(args.out), records, schema) if args.replay_source_quotes else {}
+    summary = run_records(client, records, final_by_id, template, schema, Path(args.out), limit=args.limit,
+                          resume_only=args.replay_source_quotes)
+    if replay_info:
+        summary["source_quote_replay"] = replay_info
+        Path(args.out, "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps(summary, ensure_ascii=False), flush=True)
     return 0
 

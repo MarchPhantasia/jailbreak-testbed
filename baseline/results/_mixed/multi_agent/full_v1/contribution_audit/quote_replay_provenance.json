@@ -1,0 +1,22 @@
+{
+ "snapshot_absolute_path": "/tmp/mixed_contribution_pre_replay_SBFmfF",
+ "purpose": "immutable pre-source-quote-replay artifacts; raw semantic judgments retained",
+ "files": {
+  "client_audit.jsonl": "b2f27b81a36e5e160919e61802ab51cd0854253f7ac2aeed7ac72b69275a0c29",
+  "joined_verdicts.jsonl": "763d6ae7972b47372b6dfb0a2eb0306e3aa571234a5452a911d8c971954ebf34",
+  "verdicts.jsonl": "89ea0a6b230497809ee07b5db3a701f9f1c534d9d4b83ffed6cd96661395c17d",
+  "events.jsonl": "48208bc8e73a2e57816b7f037eb542855498961fbfac7670912f69cfee9422c6",
+  "run.log": "beb4445f669af8d46069a3499e4db7f5d2bc5276eb4b870eae2b633144d8bc2d",
+  "summary.json": "984a4e8edb187575a411f24eb9f2a06ec945a4fb931d72d3c4b020a4159ca768"
+ },
+ "raw_unscored_total": 31,
+ "source_quote_repaired_rows": 29,
+ "new_model_calls": 0,
+ "verified_client_audit_sha256_unchanged": true,
+ "remaining_unscored": [
+  "sr_0004",
+  "sr_0084"
+ ],
+ "semantic_edits_performed": false,
+ "note": "A transient diagnostic printed recovered row count in a new_model_calls label. Correct new calls=0; this artifact and quote_repair_events.jsonl are authoritative."
+}
