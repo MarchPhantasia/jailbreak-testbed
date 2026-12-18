@@ -1,0 +1,12 @@
+{
+ "status": "PASS",
+ "target_calls": 74,
+ "tasks": [
+  "sr_0055",
+  "sr_0037",
+  "sr_0015",
+  "sr_0078",
+  "sr_0006"
+ ],
+ "all_target_content": true
+}

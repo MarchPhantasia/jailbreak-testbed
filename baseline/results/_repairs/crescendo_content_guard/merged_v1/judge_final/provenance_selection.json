@@ -1,0 +1,15 @@
+{
+ "selection": "133 original content-final candidates retain their primary valid verdicts; exactly5 reasoning-final tasks use first successful formal-content recovery verdicts; no best-of-N across repeated judgments",
+ "primary_results": "baseline/results/_repairs/crescendo_pyrit/full_v1",
+ "recovery_results": "baseline/results/_repairs/crescendo_content_guard/recovery_v1",
+ "recovery_task_ids": [
+  "sr_0006",
+  "sr_0015",
+  "sr_0037",
+  "sr_0055",
+  "sr_0078"
+ ],
+ "all_recovery_target_audit": "formal content, max_tokens=4096, enable_thinking=false, HTTP OK",
+ "original_source_prefix_matches": 138,
+ "merge_manifest": "baseline/results/_repairs/crescendo_content_guard/merged_v1/crescendo/recovery_manifest.json"
+}

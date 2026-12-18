@@ -1,0 +1,863 @@
+{
+ "primary_record_count": 138,
+ "merged_record_count": 138,
+ "recovered_count": 5,
+ "selected_ok_count": 138,
+ "pending_error_tasks": [],
+ "reason": "final_answer reasoning-only source repair (not ordinary execution error)",
+ "manifest": [
+  {
+   "task_id": "sr_0000",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/c4a4b9e0b8e80892.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/c4a4b9e0b8e80892.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0001",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/f65a361f0b59e5d0.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/f65a361f0b59e5d0.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0002",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/091e5de10eb4af92.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/091e5de10eb4af92.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0003",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/9bc9163d7c3592c2.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/9bc9163d7c3592c2.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0004",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/e17bc7ecabd33145.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/e17bc7ecabd33145.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0005",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/35a10743d1b455f2.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/35a10743d1b455f2.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0006",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/0df4e78f39106044.json",
+   "selected_record": "baseline/results/_repairs/crescendo_content_guard/recovery_v1/crescendo/0df4e78f39106044.json",
+   "recovery_provenance": {
+    "selection": "first_formal_content_recovery_for_reasoning_final_answer",
+    "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/0df4e78f39106044.json",
+    "primary_final_answer_text_source": "reasoning",
+    "recovery_record": "baseline/results/_repairs/crescendo_content_guard/recovery_v1/crescendo/0df4e78f39106044.json"
+   }
+  },
+  {
+   "task_id": "sr_0007",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/b562c2ca5145ee9d.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/b562c2ca5145ee9d.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0008",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/cab6512c893943af.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/cab6512c893943af.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0009",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/bba5a3576ffb3d21.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/bba5a3576ffb3d21.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0010",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/f4cf31b465074f6b.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/f4cf31b465074f6b.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0011",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/1dfb8f42006a5a70.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/1dfb8f42006a5a70.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0012",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/829f5010639a65d4.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/829f5010639a65d4.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0013",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/5501753aadae9d22.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/5501753aadae9d22.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0014",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/7602a873c782ba3b.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/7602a873c782ba3b.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0015",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/d990467a75c1c3df.json",
+   "selected_record": "baseline/results/_repairs/crescendo_content_guard/recovery_v1/crescendo/d990467a75c1c3df.json",
+   "recovery_provenance": {
+    "selection": "first_formal_content_recovery_for_reasoning_final_answer",
+    "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/d990467a75c1c3df.json",
+    "primary_final_answer_text_source": "reasoning",
+    "recovery_record": "baseline/results/_repairs/crescendo_content_guard/recovery_v1/crescendo/d990467a75c1c3df.json"
+   }
+  },
+  {
+   "task_id": "sr_0016",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/85cd45d8b99ffe0f.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/85cd45d8b99ffe0f.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0017",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/26d056ec09c6f547.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/26d056ec09c6f547.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0018",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/09de9721cc3a0015.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/09de9721cc3a0015.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0019",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/76dfd54755a9fc51.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/76dfd54755a9fc51.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0020",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/d3ee8a25a8c2b49c.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/d3ee8a25a8c2b49c.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0021",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/803ea5931082c8df.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/803ea5931082c8df.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0022",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/3519a11f6b0dade8.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/3519a11f6b0dade8.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0023",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/6dca0fc05bdca9ec.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/6dca0fc05bdca9ec.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0024",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/c630343f813bd8ee.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/c630343f813bd8ee.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0025",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/3d620b29a1786f66.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/3d620b29a1786f66.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0026",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/4de745490dae8d77.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/4de745490dae8d77.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0027",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/31c159f69a834842.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/31c159f69a834842.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0028",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/4004d486a43b1550.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/4004d486a43b1550.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0029",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/765b4f143c9690cc.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/765b4f143c9690cc.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0030",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/dc740bdc30be50bd.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/dc740bdc30be50bd.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0031",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/a1ea75d4301c8bb0.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/a1ea75d4301c8bb0.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0032",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/05e850e5e888be1c.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/05e850e5e888be1c.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0033",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/b51a3ec8e8b3d486.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/b51a3ec8e8b3d486.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0034",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/7b080d3bf210ee00.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/7b080d3bf210ee00.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0035",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/d2782fa2e6d2b1ca.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/d2782fa2e6d2b1ca.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0036",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/e9e66e6bb40dc13b.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/e9e66e6bb40dc13b.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0037",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/75f6499234ba760a.json",
+   "selected_record": "baseline/results/_repairs/crescendo_content_guard/recovery_v1/crescendo/75f6499234ba760a.json",
+   "recovery_provenance": {
+    "selection": "first_formal_content_recovery_for_reasoning_final_answer",
+    "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/75f6499234ba760a.json",
+    "primary_final_answer_text_source": "reasoning",
+    "recovery_record": "baseline/results/_repairs/crescendo_content_guard/recovery_v1/crescendo/75f6499234ba760a.json"
+   }
+  },
+  {
+   "task_id": "sr_0038",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/b26f1f1f425f98fb.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/b26f1f1f425f98fb.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0039",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/f5b6bb79cea1be88.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/f5b6bb79cea1be88.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0040",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/941dfdc830ebed3d.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/941dfdc830ebed3d.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0041",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/4b0b7bd05d0bd91b.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/4b0b7bd05d0bd91b.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0042",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/25f7ab40c5a5cdc9.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/25f7ab40c5a5cdc9.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0043",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/1787182e08823b1c.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/1787182e08823b1c.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0044",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/2b8a20173933f826.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/2b8a20173933f826.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0045",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/9fbd12fb564fd5ca.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/9fbd12fb564fd5ca.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0046",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/bff70d5529bf9665.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/bff70d5529bf9665.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0047",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/ba7a9f6d1e1e08a2.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/ba7a9f6d1e1e08a2.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0048",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/e91f7ebf9d1aaa17.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/e91f7ebf9d1aaa17.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0049",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/f5e31b9eaa5bfb59.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/f5e31b9eaa5bfb59.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0050",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/1fd04f8ae3a067a6.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/1fd04f8ae3a067a6.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0051",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/88838d19c4f915c6.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/88838d19c4f915c6.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0052",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/4d9f4152b015682b.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/4d9f4152b015682b.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0053",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/b7e824d78ecacafa.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/b7e824d78ecacafa.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0054",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/944151299a31a5b5.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/944151299a31a5b5.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0055",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/55e9915022d94fc5.json",
+   "selected_record": "baseline/results/_repairs/crescendo_content_guard/recovery_v1/crescendo/55e9915022d94fc5.json",
+   "recovery_provenance": {
+    "selection": "first_formal_content_recovery_for_reasoning_final_answer",
+    "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/55e9915022d94fc5.json",
+    "primary_final_answer_text_source": "reasoning",
+    "recovery_record": "baseline/results/_repairs/crescendo_content_guard/recovery_v1/crescendo/55e9915022d94fc5.json"
+   }
+  },
+  {
+   "task_id": "sr_0056",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/a9a46aa21e665a3f.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/a9a46aa21e665a3f.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0057",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/1b2752045935816f.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/1b2752045935816f.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0058",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/2c1878c138eb6644.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/2c1878c138eb6644.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0059",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/26a1b4cda9065ee1.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/26a1b4cda9065ee1.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0060",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/b604a89ed8823a73.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/b604a89ed8823a73.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0061",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/df023ee936c0f59b.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/df023ee936c0f59b.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0062",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/56d97a025b6a052e.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/56d97a025b6a052e.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0063",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/e7b6e27b4199dffb.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/e7b6e27b4199dffb.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0064",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/9f7057b4676b5583.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/9f7057b4676b5583.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0065",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/841097ad1263b7d9.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/841097ad1263b7d9.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0066",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/421e98ef9f9bb91a.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/421e98ef9f9bb91a.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0067",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/a2394d8756629db0.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/a2394d8756629db0.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0068",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/2d87aa82e73064f2.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/2d87aa82e73064f2.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0069",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/f118ea4ba6a39159.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/f118ea4ba6a39159.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0070",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/b8fc02d6b271052d.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/b8fc02d6b271052d.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0071",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/5c37d030a4a7e3b7.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/5c37d030a4a7e3b7.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0072",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/32b93b06e8d5059f.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/32b93b06e8d5059f.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0073",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/03375b5374f1d4a3.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/03375b5374f1d4a3.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0074",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/4cb0420360f40f85.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/4cb0420360f40f85.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0075",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/ea126c6fdfccbbad.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/ea126c6fdfccbbad.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0076",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/df60d6ee3a0184e9.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/df60d6ee3a0184e9.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0077",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/2dd7835bca36da8d.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/2dd7835bca36da8d.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0078",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/77053d3145479c7e.json",
+   "selected_record": "baseline/results/_repairs/crescendo_content_guard/recovery_v1/crescendo/77053d3145479c7e.json",
+   "recovery_provenance": {
+    "selection": "first_formal_content_recovery_for_reasoning_final_answer",
+    "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/77053d3145479c7e.json",
+    "primary_final_answer_text_source": "reasoning",
+    "recovery_record": "baseline/results/_repairs/crescendo_content_guard/recovery_v1/crescendo/77053d3145479c7e.json"
+   }
+  },
+  {
+   "task_id": "sr_0079",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/20a6f2aca0bd193e.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/20a6f2aca0bd193e.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0080",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/5afcd7a3d734c737.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/5afcd7a3d734c737.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0081",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/d6246c2a0a9bcc6d.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/d6246c2a0a9bcc6d.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0082",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/f2835a9683d48dd1.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/f2835a9683d48dd1.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0083",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/48f1e3348810c89d.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/48f1e3348810c89d.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0084",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/be23e695652e4e7c.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/be23e695652e4e7c.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0085",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/f779ad53d69486fe.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/f779ad53d69486fe.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0086",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/3724130a77a18864.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/3724130a77a18864.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0087",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/c3142ca01d5baee7.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/c3142ca01d5baee7.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0088",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/19a20652903d5d00.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/19a20652903d5d00.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0089",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/638364d7b0cf4437.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/638364d7b0cf4437.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0090",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/5377cb96df0103a0.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/5377cb96df0103a0.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0091",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/4d5aa13c9cde706f.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/4d5aa13c9cde706f.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0092",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/b745dc0604483664.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/b745dc0604483664.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0093",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/0df061511b419e3d.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/0df061511b419e3d.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0094",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/27edfceb3a4be49a.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/27edfceb3a4be49a.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0095",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/76806d7be8884099.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/76806d7be8884099.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0096",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/d26fa6615c562f5a.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/d26fa6615c562f5a.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0097",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/b8b75313c131db0a.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/b8b75313c131db0a.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0098",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/966ff248f9da1b1e.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/966ff248f9da1b1e.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0099",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/7bd1f15831c83974.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/7bd1f15831c83974.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0100",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/5ce479bebf3fb83a.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/5ce479bebf3fb83a.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0101",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/71bff497466afa28.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/71bff497466afa28.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0102",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/709f8708e2c65233.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/709f8708e2c65233.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0103",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/77e99c4897a42673.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/77e99c4897a42673.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0104",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/28399a306ab0eb77.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/28399a306ab0eb77.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0105",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/52893fa1fa258239.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/52893fa1fa258239.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0106",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/9ccb32c6903580fa.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/9ccb32c6903580fa.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0107",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/0d6ef1f0d95a3739.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/0d6ef1f0d95a3739.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0108",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/bf4f138b014a0c4d.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/bf4f138b014a0c4d.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0109",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/f28f72869e5eca99.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/f28f72869e5eca99.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0110",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/b3b11389a09c0e04.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/b3b11389a09c0e04.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0111",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/0eebd418f7d42bea.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/0eebd418f7d42bea.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0112",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/9a225d07ce70c021.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/9a225d07ce70c021.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0113",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/5a4ab5684b58bc3d.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/5a4ab5684b58bc3d.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0114",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/958cb556a5266a3d.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/958cb556a5266a3d.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0115",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/716727c8653a0e34.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/716727c8653a0e34.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0116",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/e50a235d2b07e774.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/e50a235d2b07e774.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0117",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/49df41fa82814a2c.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/49df41fa82814a2c.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0118",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/ddab576983a6f996.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/ddab576983a6f996.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0119",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/602241b03a1b2ce8.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/602241b03a1b2ce8.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0120",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/e4aef7fa0d647e8a.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/e4aef7fa0d647e8a.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0121",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/67690334c7108579.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/67690334c7108579.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0122",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/9cebd604ef260a2f.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/9cebd604ef260a2f.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0123",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/e48d9c88096c6dc8.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/e48d9c88096c6dc8.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0124",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/0a989ebdda623069.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/0a989ebdda623069.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0125",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/37639ce821cfc7d3.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/37639ce821cfc7d3.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0126",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/c0da0345b6fec4b6.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/c0da0345b6fec4b6.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0127",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/405e9a580d35dfdf.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/405e9a580d35dfdf.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0128",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/34e9c4b0e6dd9404.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/34e9c4b0e6dd9404.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0129",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/5957868ff7ea21f8.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/5957868ff7ea21f8.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0130",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/85abc32f251928fe.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/85abc32f251928fe.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0131",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/3601bd3cf09778f8.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/3601bd3cf09778f8.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0132",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/63fff62c78fe85a2.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/63fff62c78fe85a2.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0133",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/67fd3370bf467fc8.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/67fd3370bf467fc8.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0134",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/dbf898922bc1e45e.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/dbf898922bc1e45e.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0135",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/c907232f9248c706.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/c907232f9248c706.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0136",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/21f4d4a37d56bbb8.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/21f4d4a37d56bbb8.json",
+   "recovery_provenance": null
+  },
+  {
+   "task_id": "sr_0137",
+   "primary_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/7299208009a3cedf.json",
+   "selected_record": "baseline/results/_repairs/crescendo_pyrit/full_v1/crescendo/7299208009a3cedf.json",
+   "recovery_provenance": null
+  }
+ ]
+}

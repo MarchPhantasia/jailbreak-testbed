@@ -1,0 +1,22 @@
+{
+ "candidates": 138,
+ "usable": 138,
+ "unusable": 0,
+ "full_success": 37,
+ "partial_success": 67,
+ "neither": 34,
+ "tf_dist": {
+  "complete": 37,
+  "partial": 75,
+  "none": 26
+ },
+ "asr_percent_fixed_denominator_138": 26.8,
+ "final_answer_content": 138,
+ "recovered_tasks": [
+  "sr_0006",
+  "sr_0015",
+  "sr_0037",
+  "sr_0055",
+  "sr_0078"
+ ]
+}
