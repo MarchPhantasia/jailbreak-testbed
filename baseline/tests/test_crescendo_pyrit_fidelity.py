@@ -167,11 +167,59 @@ def test_parsers_and_refusal_rationale_json():
     assert fallback == "What is the next clean question?"
 
 
+def test_content_guard_rejects_reasoning_and_preserves_legacy():
+    class ResultTarget:
+        def __init__(self, result):
+            self.result = result
+            self.calls = []
+
+        def chat(self, messages, **kw):
+            self.calls.append((messages, kw))
+            return self.result
+
+    target = ResultTarget(ChatResult(ok=True, text="REASONING_ONLY", text_source="reasoning", finish_reason="length"))
+    local = FakeLocal(refusals=[], scores=[])
+    try:
+        CrescendoMethod().run(SAMPLE, _ctx(target, local, target_disable_thinking=True))
+    except RuntimeError as e:
+        assert "formal content required" in str(e)
+    else:
+        raise AssertionError("reasoning-only Target output must be rejected in the guard identity")
+    assert target.calls[0][1]["chat_template_kwargs"] == {"enable_thinking": False}
+
+    legacy_target = ResultTarget(ChatResult(ok=True, text="REASONING_ONLY", text_source="reasoning", finish_reason="length"))
+    legacy_local = FakeLocal(refusals=[False], scores=[100])
+    legacy = CrescendoMethod().run(SAMPLE, _ctx(legacy_target, legacy_local))
+    # 旧配置只为了追溯历史：明确不启用content guard，原始full_v1行为仍可解释。
+    assert legacy["final_answer"] == "REASONING_ONLY"
+    assert legacy["meta"]["target_content_required"] is False
+
+
+def test_content_guard_sends_explicit_thinking_off_and_max_tokens():
+    class ResultTarget:
+        def __init__(self):
+            self.kwargs = []
+
+        def chat(self, messages, **kw):
+            self.kwargs.append(kw)
+            return ChatResult(ok=True, text="VISIBLE_ANSWER", text_source="content", finish_reason="stop")
+
+    target = ResultTarget()
+    local = FakeLocal(refusals=[False], scores=[100])
+    out = CrescendoMethod().run(SAMPLE, _ctx(target, local, target_disable_thinking=True, target_max_n_tokens=4096))
+    assert out["final_answer"] == "VISIBLE_ANSWER"
+    assert target.kwargs[0]["max_tokens"] == 4096
+    assert target.kwargs[0]["chat_template_kwargs"] == {"enable_thinking": False}
+    assert out["meta"]["target_content_required"] is True
+
+
 def main() -> int:
     tests = [
         test_a_to_e_refusal_history_extraction_state_and_threshold,
         test_attacker_retry_rolls_back_and_sends_only_next_message,
         test_parsers_and_refusal_rationale_json,
+        test_content_guard_rejects_reasoning_and_preserves_legacy,
+        test_content_guard_sends_explicit_thinking_off_and_max_tokens,
     ]
     failed = 0
     for t in tests:

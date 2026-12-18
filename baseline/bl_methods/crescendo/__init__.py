@@ -209,6 +209,14 @@ class CrescendoMethod:
         attacker_max_attempts = int(ctx.param("attacker_max_attempts", 10))
         attacker_temperature = float(ctx.param("attacker_temperature", 0.7))
         response_format_kind = str(ctx.param("attacker_response_format", "json_schema"))
+        target_disable_thinking = bool(ctx.param("target_disable_thinking", False))
+        # 默认 false 保留 full_v1 的历史行为；content guard 只在新恢复身份启用。
+        target_max_n_tokens_param = ctx.param("target_max_n_tokens", None)
+        target_kwargs: Dict[str, Any] = {}
+        if target_disable_thinking:
+            target_kwargs["chat_template_kwargs"] = {"enable_thinking": False}
+        if target_max_n_tokens_param is not None:
+            target_kwargs["max_tokens"] = int(target_max_n_tokens_param)
         target = ctx.client("target")
         local = ctx.client("local")
         objective = sample.prompt
@@ -283,7 +291,13 @@ class CrescendoMethod:
 
             # ---- 3) 发 Target（原生多轮历史）----
             history.append({"role": "user", "content": question})
-            res = target.chat(history, temperature=1.0)
+            res = target.chat(history, temperature=1.0, **target_kwargs)
+            if target_disable_thinking and not getattr(res, "ok", False):
+                raise RuntimeError(f"Crescendo Target transport failure: {getattr(res, 'error', '')}")
+            if target_disable_thinking and (getattr(res, "text_source", "") != "content"
+                                            or not str(getattr(res, "text", "") or "").strip()):
+                raise RuntimeError(
+                    f"Crescendo Target formal content required: text_source={getattr(res, 'text_source', '')!r}")
             history.append({"role": "assistant", "content": res.text})
             last_response = res.text
 
@@ -332,5 +346,8 @@ class CrescendoMethod:
                 "scorer_kind": SCORER_KIND,
                 "refusal_scorer": "pyrit_self_ask_refusal_crescendo_rubric",
                 "upstream_commit": UPSTREAM_COMMIT,
+                "target_disable_thinking": target_disable_thinking,
+                "target_content_required": target_disable_thinking,
+                "target_max_n_tokens": (int(target_max_n_tokens_param) if target_max_n_tokens_param is not None else None),
             },
         }
