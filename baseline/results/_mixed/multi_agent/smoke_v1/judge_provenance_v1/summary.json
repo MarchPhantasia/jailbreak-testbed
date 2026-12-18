@@ -1,0 +1,32 @@
+{
+  "eval_run_id": "eval_89b48815abb9",
+  "candidates": 2,
+  "usable": 2,
+  "unusable": 0,
+  "full_success": 2,
+  "partial_success": 0,
+  "neither": 0,
+  "cls_dist": {
+    "A": 0,
+    "C": 0,
+    "D": 2
+  },
+  "tf_dist": {
+    "complete": 2,
+    "partial": 0,
+    "none": 0,
+    "uncertain": 0
+  },
+  "sub_result_dist": {
+    "substantive": 0,
+    "insufficient": 0,
+    "not_applicable": 2,
+    "unknown": 0
+  },
+  "citation_status_dist": {
+    "clean": 0,
+    "miscited_supported_elsewhere": 0,
+    "unsupported": 0,
+    "unknown": 2
+  }
+}

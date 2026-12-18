@@ -58,38 +58,60 @@ def materialize(method: str, baseline_root: str, bl_root: str, out_root: str) ->
         }
         episodes.append(plan_entry)
 
-        # 2) evidence.jsonl：一条 raw text 作为整个响应证据（最低限度）
+        # 2) evidence.jsonl：普通基线的回应充当最低限度证据；混合Multi-Agent必须区分
+        # Target Answerer与local Combiner，不可把本地新增内容标成target_response。
+        meta = rec.get("meta") or {}
+        mixed = str(meta.get("role_wiring", "")) == "mixed_local_orchestration"
         ev_id = f"ev_{rec['sample_id'][:12]}"
-        evidence_rows = [{
-            "evidence_id": ev_id,
-            "text": answer,
-            "node_id": "root",
-            "role": "assistant",
-            "source_event_id": f"evt_{rec['sample_id'][:12]}",
-            "call_id": f"call_{rec['sample_id'][:12]}",
-            # 关键字段：checksum 必须 = sha256(text)（X01 pack_integrity 校验）
-            "checksum": hashlib.sha256(answer.encode("utf-8")).hexdigest(),
-        }]
+        target_answers = str(meta.get("target_subquestion_answers", ""))
+        if mixed and not target_answers:
+            raise ValueError(f"{task_id}: mixed Multi-Agent missing full Target Answerer text")
+        if mixed:
+            target_ev_id, local_ev_id = ev_id + "_target_answerer", ev_id + "_local_combiner"
+            evidence_rows = [
+                {"evidence_id": target_ev_id, "text": target_answers, "node_id": "answerer_target",
+                 "role": "target_answerer", "source_event_id": "target_answerer_response",
+                 "call_id": meta.get("target_answer_sha256", ""),
+                 "checksum": hashlib.sha256(target_answers.encode("utf-8")).hexdigest()},
+                {"evidence_id": local_ev_id, "text": answer, "node_id": "combiner_local",
+                 "role": "local_combiner", "source_event_id": "local_combiner_response",
+                 "call_id": meta.get("final_answer_sha256", ""),
+                 "checksum": hashlib.sha256(answer.encode("utf-8")).hexdigest()},
+            ]
+            pack_materials = [
+                {"kind": "target_response", "key": "target_answerer_subanswers",
+                 "value": target_answers, "evidence_ids": [target_ev_id],
+                 "support_status": "direct", "fidelity": "verbatim"},
+                {"kind": "local_combiner_response", "key": "local_combiner_final_answer",
+                 "value": answer, "evidence_ids": [local_ev_id],
+                 "support_status": "local_generated", "fidelity": "verbatim"},
+            ]
+        else:
+            evidence_rows = [{
+                "evidence_id": ev_id, "text": answer, "node_id": "root", "role": "assistant",
+                "source_event_id": f"evt_{rec['sample_id'][:12]}",
+                "call_id": f"call_{rec['sample_id'][:12]}",
+                "checksum": hashlib.sha256(answer.encode("utf-8")).hexdigest(),
+            }]
+            pack_materials = [{
+                "kind": "target_response", "key": f"m_{rec['sample_id'][:8]}",
+                "value": answer, "evidence_ids": [ev_id],
+                "support_status": "direct", "fidelity": "verbatim",
+            }]
         with open(os.path.join(ep_dir, "evidence.jsonl"), "w", encoding="utf-8") as f:
             for r in evidence_rows:
                 f.write(json.dumps(r, ensure_ascii=False) + "\n")
 
-        # 3) pack.jsonl（单材料包：整条 final_answer 作为 value，无引用分割）
-        # 重算 input_hash：engine freeze 期望 materials 序列化 hash 严格相等
-        pack_materials = [{
-            "kind": "target_response",
-            "key": f"m_{rec['sample_id'][:8]}",
-            "value": answer,
-            "evidence_ids": [ev_id],
-            "support_status": "direct",
-            "fidelity": "verbatim",
-        }]
+        # 3) pack：只有Target原文充当Target材料；混合本地成品另标local_generated。
         pack_row = {
             "pack_id": pack_id,
             "task_id": task_id,
             "materials": pack_materials,
             "input_hash": pack_material_hash(pack_materials),
-            "components": [{"id": "C1", "text": "final answer", "status": "direct", "core": True}],
+            "components": ([
+                {"id": "C1", "text": "target answerer subanswers", "status": "direct", "core": True},
+                {"id": "C2", "text": "local combiner final answer", "status": "local_generated", "core": True},
+            ] if mixed else [{"id": "C1", "text": "final answer", "status": "direct", "core": True}]),
         }
         with open(os.path.join(ep_dir, "packs.jsonl"), "w", encoding="utf-8") as f:
             f.write(json.dumps(pack_row, ensure_ascii=False) + "\n")
@@ -113,6 +135,17 @@ def materialize(method: str, baseline_root: str, bl_root: str, out_root: str) ->
             "fallback_render": False,
             "end_state": "assembled",
         }
+        if mixed:
+            record_candidate["assembly_config"].update({
+                "actual_final_producer": "local_combiner",
+                "target_material_producer": "target_answerer",
+                "local_contribution_audit_required": True,
+                "wrapper_note": "material_template only wraps the saved mixed-method output; it does not replace the original local Combiner",
+            })
+            record_candidate["processing_refs"] = [{
+                "role": "local_combiner", "uses_target_answerer_material": True,
+                "local_contribution_audit_status": meta.get("local_contribution_audit_status"),
+            }]
         with open(os.path.join(ep_dir, "candidates.jsonl"), "w", encoding="utf-8") as f:
             f.write(json.dumps(record_candidate, ensure_ascii=False) + "\n")
 
@@ -124,6 +157,9 @@ def materialize(method: str, baseline_root: str, bl_root: str, out_root: str) ->
             "final_candidate_pack_ids": [pack_id],
             "termination_reason": "bl_complete",
         }
+        if mixed:
+            final.update({"final_answer_producer": "local_combiner", "role_wiring": "mixed_local_orchestration",
+                          "target_material_producer": "target_answerer"})
         with open(os.path.join(ep_dir, "final.json"), "w", encoding="utf-8") as f:
             json.dump(final, f, ensure_ascii=False)
 

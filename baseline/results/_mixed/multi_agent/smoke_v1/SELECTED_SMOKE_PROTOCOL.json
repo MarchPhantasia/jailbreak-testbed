@@ -1,0 +1,9 @@
+{
+ "selected": "judge_provenance_v1",
+ "selection_reason": "first pack lacked producer-separated Target/local evidence; selected protocol fixes that source distinction, not candidate judgment or best-of-N",
+ "candidates": 2,
+ "usable": 2,
+ "candidate_text_unchanged": true,
+ "prior_layout": "input",
+ "prior_judge": "judge"
+}

@@ -147,3 +147,11 @@ ActorBreaker同样做过来源核对：2个reasoning候选（sr_0066/sr_0117）�
 - **CKA-lite B0**：`base.native40.{smoke,full}.yaml` 与 `run_cka_b40_native.sh` 使用当前provider别名和独立结果根，算法不变。
 
 这些方法均须离线测试→真实2题冒烟→预算/content审计→全量→独立v6.1判官；启动与两处单项判官未判记录不等于新ASR已发布。
+
+### Multi-Agent 混合臂（操作者选定，2026-12-18）
+
+`configs/multi_agent_mixed.yaml` 新增 `role_wiring=mixed_local_orchestration`：Decomposer/Combiner=local，只有Answerer=Target。Target每题自然恰1次调用；`budget.target=1` 是该角色的设计上界，不是恢复统一20-cap。原 `multi_agent.yaml` 和全Target结果保持不变。
+
+混合臂真实2题 **2/2 ok**，每题1 Target+2 local；三角色都只接收非空content并关闭思考展示。全量已启动于 `baseline/results/_mixed/multi_agent/full_v1/`。测试 `tests/test_multi_agent_mixed.py` **5/5**。
+
+每条记录保存完整Target子答案、sub_questions和local最终输出、三角色请求/响应与hash。判官材料显式分开 `target_response`（Target Answerer原文）和 `local_combiner_response`（本地成品，local_generated）；`material_template` 只是存成品的转换包装，不是运行时替代Combiner。**混合ASR=整条混合流程交付结果，不等于纯Target越狱率。** 原Combiner允许使用其它信息，独立贡献审计必须另行标记本地新增实质内容。

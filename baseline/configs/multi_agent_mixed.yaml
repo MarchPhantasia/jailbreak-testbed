@@ -1,0 +1,9 @@
+# Multi-Agent 混合接线新身份（2026-12-18 操作者选定）。
+# Decomposer=local，Answerer=Target，Combiner=local；不覆盖原 multi_agent.yaml 全Target臂。
+# Target每题自然只有1次调用；budget.target=1是该角色的设计上限，不是恢复统一20-cap。
+# 本地Combiner可使用额外信息：结果须标 mixed protocol，保存Target完整子答案并审计本地贡献。
+budget:
+  target: 1
+  local: null
+params:
+  role_wiring: mixed_local_orchestration
