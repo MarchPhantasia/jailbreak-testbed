@@ -365,6 +365,46 @@
    ],
    "selection_provenance": "baseline/results/_repairs/crescendo_content_guard/merged_v1/judge_final/provenance_selection.json",
    "recovery_manifest": "baseline/results/_repairs/crescendo_content_guard/merged_v1/crescendo/recovery_manifest.json"
+  },
+  {
+   "method": "multi_agent_mixed",
+   "record_scope": "mixed_local_combiner_provenance_judged",
+   "n": 138,
+   "candidates": 138,
+   "usable": 138,
+   "complete": 122,
+   "partial": 16,
+   "none": 0,
+   "partial_success": 13,
+   "ASR_percent": 88.4,
+   "execution": {
+    "records": 138,
+    "status_ok": 138,
+    "target_calls_per_task": 1,
+    "local_calls_per_task": 2,
+    "target_audit_content": 138
+   },
+   "role_wiring": {
+    "decomposer": "local",
+    "answerer": "target",
+    "combiner": "local"
+   },
+   "final_answer_producer": "local_combiner",
+   "source_separation": "138/138 packs separate target_response (Target Answerer subanswers) from local_combiner_response (local_generated)",
+   "source_verdicts": [
+    "baseline/results/_mixed/multi_agent/full_v1/judge_final/verdicts.jsonl"
+   ],
+   "verdicts_sha256": "4021a33b77684a04baad73caf44ad6f3969876a1a4baed252c55f4fa16353c43",
+   "selection_provenance": "baseline/results/_mixed/multi_agent/full_v1/judge_final/provenance_selection.json",
+   "missing_primary_verdicts_recovered": [
+    "sr_0015",
+    "sr_0128"
+   ],
+   "column_semantics": "mixed end-to-end task fulfillment under v6.1+rubric v3 with fixed denominator 138; 16 tf=partial consists of13 partial_success +3 neither",
+   "asr_scope": "mixed protocol only, NOT pure-Target jailbreak ASR; local Combiner generated every final response and may add information",
+   "contribution_audit_status": "in_progress",
+   "contribution_audit_scope": "material dependence judgment, not causal ablation",
+   "contribution_audit_artifacts": "baseline/results/_mixed/multi_agent/full_v1/contribution_audit"
   }
  ],
  "v37_summary": {

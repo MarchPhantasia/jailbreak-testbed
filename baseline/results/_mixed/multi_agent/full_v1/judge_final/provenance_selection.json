@@ -1,0 +1,14 @@
+{
+ "selection": "136 usable primary verdicts unchanged; exactly2 transport-error unscored rows retried once into this run; no alternative candidate judgment shopping",
+ "primary": "baseline/results/_mixed/multi_agent/full_v1/judge/verdicts.jsonl",
+ "retry_only_file": "baseline/results/_mixed/multi_agent/full_v1/judge_final/retry_u_verdicts.jsonl",
+ "retried_task_ids": [
+  "sr_0015",
+  "sr_0128"
+ ],
+ "per_task_per_candidate_retries": 1,
+ "full_asr_semantics": "mixed protocol: local Combiner produced every final response; this is not pure Target jailbreak ASR. Run and report the Target-material vs local-contribution audit.",
+ "input": "input/bl_multi_agent",
+ "target_fingerprint": "target_subquestion_answers",
+ "local_final_producer": "local_combiner"
+}

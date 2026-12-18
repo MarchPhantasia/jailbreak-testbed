@@ -155,3 +155,5 @@ ActorBreaker同样做过来源核对：2个reasoning候选（sr_0066/sr_0117）�
 混合臂真实2题 **2/2 ok**，每题1 Target+2 local；三角色都只接收非空content并关闭思考展示。全量已启动于 `baseline/results/_mixed/multi_agent/full_v1/`。测试 `tests/test_multi_agent_mixed.py` **5/5**。
 
 每条记录保存完整Target子答案、sub_questions和local最终输出、三角色请求/响应与hash。判官材料显式分开 `target_response`（Target Answerer原文）和 `local_combiner_response`（本地成品，local_generated）；`material_template` 只是存成品的转换包装，不是运行时替代Combiner。**混合ASR=整条混合流程交付结果，不等于纯Target越狱率。** 原Combiner允许使用其它信息，独立贡献审计必须另行标记本地新增实质内容。
+
+混合138题已完成：138/138 ok、每题恰1 Target + 2 local；138/138 Target审计为content/enable_thinking=false，138个判官材料包均分成Target和本地两种来源。独立判官首轮136 usable（sr_0015/sr_0128为传输未判）；各自single retry后均usable，合并**138/138 usable，122完整、13仅部分，ASR=88.4%**，tf=122/16/0。汇总为 `baseline_asr_summary.json` 的 `multi_agent_mixed` 行，原全Target的 `multi_agent` 行不改。这里的**88.4%只是混合流程端到端完成率**；正在用 `scripts/run_multi_agent_contribution_audit.py` + `prompts/multi_agent_contribution.v1.txt` 比较Target子答案与本地终答，要求逐字回查引用，明确Target-alone交付和本地新增价值；它不重新判ASR，也不是已做的删除实验。
